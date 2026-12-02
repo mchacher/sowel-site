@@ -51,7 +51,7 @@ export const fr: SiteCopy = {
     eyebrow: "Open source, sur votre propre matériel",
     title: "Sowel prend soin de votre maison.",
     titleAccent: "votre maison",
-    lead: "Dites à Sowel ce dont vous avez besoin. Il connaît chaque pièce, tourne tout seul et garde vos données là où elles doivent rester : chez vous.",
+    lead: "Une maison plus confortable et plus économe, sans rien programmer. Vous décrivez vos pièces et leurs équipements, puis vous y posez des automatismes éprouvés, prêts à l'emploi.",
     install: {
       label: "Installation avec Docker, en une ligne",
       command: "curl -fsSL https://raw.githubusercontent.com/mchacher/sowel/main/scripts/install.sh | sh",
