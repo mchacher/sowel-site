@@ -253,9 +253,9 @@ export interface SiteCopy {
   };
 }
 
-/** One of the three ways (spec 006): a server, a key, or the two linked. */
+/** One of the three ways (spec 006): a server, a dongle, or the two linked. */
 export interface WayCard {
-  kind: "server" | "key" | "both";
+  kind: "server" | "dongle" | "both";
   title: string;
   who: string;
   facts: string[];
@@ -275,7 +275,7 @@ export interface SolitePage {
     title: string;
     titleAccent: string;
     lead: string;
-    key: { name: string; price: string; source: string };
+    dongle: { name: string; price: string; source: string };
     note: string;
     image: Img;
     windowTitle: string;

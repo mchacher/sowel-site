@@ -4,12 +4,12 @@ Guidance for Claude Code (and any AI agent) working on `sowel-site`. First file 
 
 ## What this is
 
-The showcase site of Sowel, served at `sowel.org`, in English (`/en/`) and French (`/fr/`). Sowel comes in two forms: Sowel on a server, and Solite, Sowel in a Zigbee key (spec 006). The home page says what Sowel is, shows it, lets a visitor install it and shows the three ways to use it (Sowel, Solite, both); `/en/solite/` and `/fr/solite/` present Solite, labelled « Preview » while its install needs a terminal. It reads public facts only and adds nothing to the product. The manual stays on `docs.sowel.org` (core repository).
+The showcase site of Sowel, served at `sowel.org`, in English (`/en/`) and French (`/fr/`). Sowel comes in two forms: Sowel on a server, and Solite, Sowel in a Zigbee dongle (spec 006). The home page says what Sowel is, shows it, lets a visitor install it and shows the three ways to use it (Sowel, Solite, both); `/en/solite/` and `/fr/solite/` present Solite, labelled « Preview » while its install needs a terminal. It reads public facts only and adds nothing to the product. The manual stays on `docs.sowel.org` (core repository).
 
 | Repository               | Nature                       |
 | ------------------------ | ---------------------------- |
 | `sowel`                  | The product and its manual   |
-| `solite`                 | Sowel in a Zigbee key        |
+| `solite`                 | Sowel in a Zigbee dongle     |
 | `sowel-site`             | This one, the showcase       |
 | `sowel-showroom` and kin | The public demo, second wave |
 

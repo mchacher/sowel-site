@@ -4,7 +4,7 @@
 
 - `src/content/types.ts`: `SiteCopy` gains `ways` (id, eyebrow, title, titleAccent, lead, three cards, `thread`)
   and `solite` (meta, badge, head, does, doesNot, withSowel, install, privacy; each with its title, body or items,
-  links and images as `Img`). A card is `{ kind, title, who, facts, badge?, link }`, `kind` being `server`, `key`
+  links and images as `Img`). A card is `{ kind, title, who, facts, badge?, link }`, `kind` being `server`, `dongle`
   or `both`. `nav` gains `solite: Link`; the footer's links gain it too.
 - `src/content/en.ts`, `fr.ts`: the copy. External URLs as constants beside `REPO` and `DOCS`:
   `SOLITE_REPO = "https://github.com/mchacher/solite"`, its README anchor `#install-from-a-release`, its

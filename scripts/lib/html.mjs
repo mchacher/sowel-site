@@ -376,8 +376,8 @@ export function checkNoArticlesZone(html) {
 }
 
 /**
- * The three ways (spec 006): a section `#ways` with three cards (a server, a key, both), each with one link and a
- * named drawing; the key's card, and only it, carries the « Preview » badge.
+ * The three ways (spec 006): a section `#ways` with three cards (a server, a dongle, both), each with one link and a
+ * named drawing; the dongle's card, and only it, carries the « Preview » badge.
  */
 export function checkWays(html) {
   const p = [];
@@ -391,14 +391,14 @@ export function checkWays(html) {
     sec[1].slice(m.index, i + 1 < starts.length ? starts[i + 1].index : undefined),
   ]);
   const kinds = cards.map((c) => c[1]).join(",");
-  if (kinds !== "server,key,both")
-    p.push(`expected the cards server,key,both, found ${kinds || "none"}`);
+  if (kinds !== "server,dongle,both")
+    p.push(`expected the cards server,dongle,both, found ${kinds || "none"}`);
   for (const [, kind, body] of cards) {
     const links = body.match(/\bdata-way-link\b/g)?.length ?? 0;
     if (links !== 1) p.push(`the ${kind} card has ${links} links, not one`);
     const badge = /\bdata-way-badge\b/.test(body);
-    if (kind === "key" && !badge) p.push("the key card has no Preview badge");
-    if (kind !== "key" && badge) p.push(`the ${kind} card carries a badge`);
+    if (kind === "dongle" && !badge) p.push("the dongle card has no Preview badge");
+    if (kind !== "dongle" && badge) p.push(`the ${kind} card carries a badge`);
     const drawing = /<div\b[^>]*\brole="img"[^>]*\baria-label="([^"]+)"/i.exec(body);
     if (!drawing) p.push(`the ${kind} card's drawing has no name`);
     // The badge must be read: inside the drawing (role="img") a screen reader never reaches it.

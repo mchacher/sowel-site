@@ -1,5 +1,5 @@
 ---
-// Three ways to use Sowel (spec 006): on a server, in a key (Solite), or the two linked. Right after the hero.
+// Three ways to use Sowel (spec 006): on a server, in a dongle (Solite), or the two linked. Right after the hero.
 import type { SiteCopy, WayCard } from "../content/types";
 import Icon from "./Icon.astro";
 import Accent from "./Accent.astro";
@@ -12,7 +12,7 @@ const { ways } = Astro.props.copy;
 // The drawing of each way: the pieces of hardware, and a link between them for the third.
 const PIECES: Record<WayCard["kind"], ("server" | "usb")[]> = {
   server: ["server"],
-  key: ["usb"],
+  dongle: ["usb"],
   both: ["server", "usb"],
 };
 ---

@@ -347,9 +347,9 @@ export const en: SiteCopy = {
   ways: {
     id: "ways",
     eyebrow: "Three ways",
-    title: "Sowel on a server, in a key, or both",
+    title: "Sowel on a server, in a dongle, or both",
     titleAccent: "or both",
-    lead: "One model of the home, in two forms. Sowel runs on your server and looks after the whole home. Solite fits in a Zigbee key and looks after an annex on its own. Linked, they make one home.",
+    lead: "One model of the home, in two forms. Sowel runs on your server and looks after the whole home. Solite fits in a Zigbee dongle and looks after an annex on its own. Linked, they make one home.",
     cards: [
       {
         kind: "server",
@@ -360,13 +360,13 @@ export const en: SiteCopy = {
         drawing: "A small server running Sowel",
       },
       {
-        kind: "key",
+        kind: "dongle",
         badge: "Preview",
-        title: "An annex, in a Zigbee key",
+        title: "An annex, in a Zigbee dongle",
         who: "For a garage, a workshop, a pool house or a small home, with no server.",
         facts: ["The Sonoff Dongle Max, about 43 $", "No server, no Docker, no cloud", "It proposes the recipes of each room itself"],
         link: { label: "Discover Solite", href: withBase("/en/solite/") },
-        drawing: "A Zigbee key running Solite",
+        drawing: "A Zigbee dongle running Solite",
       },
       {
         kind: "both",
@@ -374,24 +374,24 @@ export const en: SiteCopy = {
         who: "For a home that has Sowel, and an annex at the end of the garden.",
         facts: ["Solite's equipments show up live in Sowel", "Sowel orders them, Solite applies its own rules", "If the link drops, Solite carries on alone"],
         link: { label: "See how they link", href: withBase("/en/solite/#with-sowel") },
-        drawing: "A server running Sowel linked to a key running Solite",
+        drawing: "A server running Sowel linked to a dongle running Solite",
       },
     ],
     thread: "The same zones, equipments, recipes and modes on both sides. No Sowel cloud, no telemetry: your data stays at home.",
   },
   solite: {
     meta: {
-      title: "Solite: Sowel in a Zigbee key",
+      title: "Solite: Sowel in a Zigbee dongle",
       description:
-        "Solite runs Sowel in an off-the-shelf Zigbee key, the Sonoff Dongle Max. It looks after an annex or a small home on its own, with no server and no cloud, and joins your Sowel when there is one.",
+        "Solite runs Sowel in an off-the-shelf Zigbee dongle, the Sonoff Dongle Max. It looks after an annex or a small home on its own, with no server and no cloud, and joins your Sowel when there is one.",
     },
     badge: "Preview",
     head: {
       eyebrow: "Solite",
-      title: "Sowel in a Zigbee key",
-      titleAccent: "Zigbee key",
-      lead: "Solite looks after a garage, a workshop, a pool house or a small home on its own. No server, no Docker, no cloud: one key, powered over USB or PoE, and that is all.",
-      key: { name: "Sonoff Dongle Max", price: "about 43 $", source: "Sonoff store price, December 2026" },
+      title: "Sowel in a Zigbee dongle",
+      titleAccent: "Zigbee dongle",
+      lead: "Solite looks after a garage, a workshop, a pool house or a small home on its own. No server, no Docker, no cloud: one dongle, powered over USB or PoE, and that is all.",
+      dongle: { name: "Sonoff Dongle Max", price: "about 43 $", source: "Sonoff store price, December 2026" },
       note: "Solite is a preview: it works today, but installing it still takes a terminal.",
       image: {
         src: withBase("/img/en/solite/home.webp"),
@@ -409,7 +409,7 @@ export const en: SiteCopy = {
         { icon: "wifi", title: "On your network in minutes", body: "It joins your Wi-Fi from your phone, or takes an Ethernet cable." },
         { icon: "radio", title: "Your Zigbee devices", body: "You pair sensors, plugs, switches and bulbs from its pages. It recognises each one and proposes the right equipment type." },
         { icon: "sparkles", title: "Recipes it proposes", body: "Place an equipment in its room: Solite proposes the recipes that fit it, and you accept them." },
-        { icon: "chef-hat", title: "Sowel's recipes", body: "Motion light, switch light, schedule, presence thermostat and heater, state watch: Sowel's own recipes, inside the key." },
+        { icon: "chef-hat", title: "Sowel's recipes", body: "Motion light, switch light, schedule, presence thermostat and heater, state watch: Sowel's own recipes, inside the dongle." },
         { icon: "sun-moon", title: "Modes and a dashboard", body: "Its modes, its dashboard and its rooms, in the browser of your computer or your phone." },
         { icon: "shield-check", title: "Backed up, up to date", body: "Accounts with a password, a full backup to a file, and signed updates: it looks for them every hour, you install them from its pages." },
       ],
@@ -449,15 +449,15 @@ export const en: SiteCopy = {
       eyebrow: "Install",
       title: "Install it today",
       titleAccent: "today",
-      lead: "For now, installing Solite is for people at ease with a terminal: you download the image of a published release and write it to the key with esptool. An install from the browser comes later.",
+      lead: "For now, installing Solite is for people at ease with a terminal: you download the image of a published release and write it to the dongle with esptool. An install from the browser comes later.",
       steps: [
         { title: "Download", body: "The image of the latest release and its checksums, from GitHub." },
-        { title: "Write it", body: "To the key with esptool, as the README shows." },
+        { title: "Write it", body: "To the dongle with esptool, as the README shows." },
         { title: "Connect it", body: "To your network from your phone, or with a cable, then open its pages." },
       ],
       primary: { label: "Install from a release", href: `${SOLITE_REPO}#install-from-a-release` },
       secondary: { label: "The releases", href: `${SOLITE_REPO}/releases` },
-      note: "A key that already runs Solite updates itself from its own pages.",
+      note: "A dongle that already runs Solite updates itself from its own pages.",
     },
     privacy: {
       title: "Your data stays at home",

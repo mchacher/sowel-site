@@ -1,5 +1,5 @@
 ---
-// The Solite page (spec 006): Sowel in a Zigbee key. What it does today, what it does not, how it joins a Sowel, and
+// The Solite page (spec 006): Sowel in a Zigbee dongle. What it does today, what it does not, how it joins a Sowel, and
 // how to install it while it is a preview.
 import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
@@ -49,8 +49,8 @@ const jsonLd = {
           <p class="lead">{s.head.lead}</p>
           <p class="sol__key">
             <Icon name="usb" class="icon" />
-            <span><strong>{s.head.key.name}</strong>, {s.head.key.price}</span>
-            <span class="sol__source">({s.head.key.source})</span>
+            <span><strong>{s.head.dongle.name}</strong>, {s.head.dongle.price}</span>
+            <span class="sol__source">({s.head.dongle.source})</span>
           </p>
           <p class="sol__note">{s.head.note}</p>
         </div>

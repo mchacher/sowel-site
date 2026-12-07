@@ -347,9 +347,9 @@ export const fr: SiteCopy = {
   ways: {
     id: "ways",
     eyebrow: "Trois façons",
-    title: "Sowel sur un serveur, dans une clé, ou les deux",
+    title: "Sowel sur un serveur, dans un dongle, ou les deux",
     titleAccent: "ou les deux",
-    lead: "Un seul modèle de maison, sous deux formes. Sowel tourne sur votre serveur et prend soin de toute la maison. Solite tient dans une clé Zigbee et s'occupe seul d'une dépendance. Reliés, ils ne font qu'une maison.",
+    lead: "Un seul modèle de maison, sous deux formes. Sowel tourne sur votre serveur et prend soin de toute la maison. Solite tient dans un dongle Zigbee et s'occupe seul d'une dépendance. Reliés, ils ne font qu'une maison.",
     cards: [
       {
         kind: "server",
@@ -360,13 +360,13 @@ export const fr: SiteCopy = {
         drawing: "Un petit serveur qui fait tourner Sowel",
       },
       {
-        kind: "key",
+        kind: "dongle",
         badge: "Aperçu",
-        title: "Une dépendance, dans une clé Zigbee",
+        title: "Une dépendance, dans un dongle Zigbee",
         who: "Pour un garage, un atelier, un pool house ou une petite maison, sans serveur.",
         facts: ["Le Sonoff Dongle Max, environ 43\u00a0$", "Pas de serveur, pas de Docker, pas de cloud", "Il propose lui-même les recettes de chaque pièce"],
         link: { label: "Découvrir Solite", href: withBase("/fr/solite/") },
-        drawing: "Une clé Zigbee qui fait tourner Solite",
+        drawing: "Un dongle Zigbee qui fait tourner Solite",
       },
       {
         kind: "both",
@@ -374,24 +374,24 @@ export const fr: SiteCopy = {
         who: "Pour une maison qui a déjà Sowel, et une dépendance au fond du jardin.",
         facts: ["Les équipements de Solite apparaissent en direct dans Sowel", "Sowel les pilote, Solite applique ses propres règles", "Si le lien tombe, Solite continue tout seul"],
         link: { label: "Voir comment ils se relient", href: withBase("/fr/solite/#avec-sowel") },
-        drawing: "Un serveur qui fait tourner Sowel, relié à une clé qui fait tourner Solite",
+        drawing: "Un serveur qui fait tourner Sowel, relié à un dongle qui fait tourner Solite",
       },
     ],
     thread: "Les mêmes zones, équipements, recettes et modes des deux côtés. Pas de cloud Sowel, pas de télémétrie\u00a0: vos données restent chez vous.",
   },
   solite: {
     meta: {
-      title: "Solite\u00a0: Sowel dans une clé Zigbee",
+      title: "Solite\u00a0: Sowel dans un dongle Zigbee",
       description:
-        "Solite fait tourner Sowel dans une clé Zigbee du commerce, le Sonoff Dongle Max. Il s'occupe seul d'une dépendance ou d'une petite maison, sans serveur ni cloud, et rejoint votre Sowel s'il y en a un.",
+        "Solite fait tourner Sowel dans un dongle Zigbee du commerce, le Sonoff Dongle Max. Il s'occupe seul d'une dépendance ou d'une petite maison, sans serveur ni cloud, et rejoint votre Sowel s'il y en a un.",
     },
     badge: "Aperçu",
     head: {
       eyebrow: "Solite",
-      title: "Sowel dans une clé Zigbee",
-      titleAccent: "clé Zigbee",
-      lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: une clé, alimentée en USB ou en PoE, et c'est tout.",
-      key: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
+      title: "Sowel dans un dongle Zigbee",
+      titleAccent: "dongle Zigbee",
+      lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: un dongle, alimenté en USB ou en PoE, et c'est tout.",
+      dongle: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
       note: "Solite est en aperçu\u00a0: il fonctionne aujourd'hui, mais son installation demande encore un terminal.",
       image: {
         src: withBase("/img/fr/solite/home.webp"),
@@ -409,7 +409,7 @@ export const fr: SiteCopy = {
         { icon: "wifi", title: "Sur votre réseau en quelques minutes", body: "Il rejoint votre Wi-Fi depuis votre téléphone, ou se branche sur un câble Ethernet." },
         { icon: "radio", title: "Vos appareils Zigbee", body: "Vous associez capteurs, prises, interrupteurs et ampoules depuis ses pages. Il reconnaît chacun et propose le bon type d'équipement." },
         { icon: "sparkles", title: "Des recettes proposées", body: "Placez un équipement dans sa pièce\u00a0: Solite propose les recettes qui lui conviennent, et vous les acceptez." },
-        { icon: "chef-hat", title: "Les recettes de Sowel", body: "Lumière sur présence, interrupteur, programmation, thermostat et chauffage sur présence, surveillance d'état\u00a0: les recettes de Sowel, dans la clé." },
+        { icon: "chef-hat", title: "Les recettes de Sowel", body: "Lumière sur présence, interrupteur, programmation, thermostat et chauffage sur présence, surveillance d'état\u00a0: les recettes de Sowel, dans le dongle." },
         { icon: "sun-moon", title: "Modes et tableau de bord", body: "Ses modes, son tableau de bord et ses pièces, dans le navigateur de votre ordinateur ou de votre téléphone." },
         { icon: "shield-check", title: "Sauvegardé, à jour", body: "Des comptes protégés par mot de passe, une sauvegarde complète dans un fichier, et des mises à jour signées\u00a0: il les cherche toutes les heures, vous les installez depuis ses pages." },
       ],
@@ -449,15 +449,15 @@ export const fr: SiteCopy = {
       eyebrow: "Installation",
       title: "L'installer aujourd'hui",
       titleAccent: "aujourd'hui",
-      lead: "Pour l'instant, l'installation de Solite s'adresse aux personnes à l'aise avec un terminal\u00a0: on télécharge l'image d'une version publiée et on l'écrit sur la clé avec esptool. Une installation depuis le navigateur viendra ensuite.",
+      lead: "Pour l'instant, l'installation de Solite s'adresse aux personnes à l'aise avec un terminal\u00a0: on télécharge l'image d'une version publiée et on l'écrit sur le dongle avec esptool. Une installation depuis le navigateur viendra ensuite.",
       steps: [
         { title: "Télécharger", body: "L'image de la dernière version et ses sommes de contrôle, sur GitHub." },
-        { title: "L'écrire", body: "Sur la clé avec esptool, comme le montre le README." },
+        { title: "L'écrire", body: "Sur le dongle avec esptool, comme le montre le README." },
         { title: "La connecter", body: "À votre réseau depuis votre téléphone, ou par un câble, puis ouvrir ses pages." },
       ],
       primary: { label: "Installer depuis une version publiée", href: `${SOLITE_REPO}#install-from-a-release` },
       secondary: { label: "Les versions", href: `${SOLITE_REPO}/releases` },
-      note: "Une clé qui fait déjà tourner Solite se met à jour depuis ses propres pages.",
+      note: "Un dongle qui fait déjà tourner Solite se met à jour depuis ses propres pages.",
     },
     privacy: {
       title: "Vos données restent chez vous",

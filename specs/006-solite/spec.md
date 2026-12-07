@@ -7,7 +7,7 @@
 ## Context
 
 The site says what Sowel is: an engine on the visitor's own server. Solite now exists beside it: Sowel's model
-(zones, equipments, recipes, modes) in an off-the-shelf Zigbee key, the Sonoff Dongle Max. Solite is not only an
+(zones, equipments, recipes, modes) in an off-the-shelf Zigbee dongle, the Sonoff Dongle Max. Solite is not only an
 add-on of Sowel. It runs a garage, a workshop, a pool house or a small home **on its own**, with no server, no
 Docker and no cloud; and when a Sowel exists, it becomes part of it. A visitor has three ways in, and the site
 shows only one.
@@ -20,14 +20,18 @@ This spec makes the site present the three, and gives Solite a page of its own. 
 - A visitor sees, right after the hero, that there are three ways to use Sowel and which one fits them:
   - **Sowel alone**: the whole home, on a small server (mini PC, NAS or Raspberry Pi) with Docker. About twenty
     integrations, energy, long history, plugins.
-  - **Solite alone**: an annex or a small home, in a Zigbee key of about 43 $. No server, no Docker, no cloud.
+  - **Solite alone**: an annex or a small home, in a Zigbee dongle of about 43 $. No server, no Docker, no cloud.
   - **Sowel and Solite together**: the annex's equipments appear live in Sowel and are ordered from it; Solite
     stays in charge of what it runs, and keeps running when the link drops.
 - A page for Solite says what it does today, what it does not, how it joins a Sowel, and how to install it.
 - Solite is labelled **Preview** (« Aperçu ») on its card, at the head of its page and on its install section, while
   its install needs a terminal.
-- The common thread is said once: the same model in a server or in a key; no Sowel cloud, no telemetry, your data
+- The common thread is said once: the same model in a server or in a dongle; no Sowel cloud, no telemetry, your data
   stays at home.
+
+## Wording (maintainer, 2026-12-07)
+
+- The object is a **dongle** (« un dongle »), never a « key » / « clé ».
 
 ## Review notes (agent review, 2026-12-07)
 
@@ -55,13 +59,13 @@ This spec makes the site present the three, and gives Solite a page of its own. 
 - Placed right after the hero, before « The model ». Anchor `#ways`, listed first in the section nav (the dots and
   the phone dock). The header's section links leave it out: the section sits right under the hero, and the header
   has no room for it once the Solite link is there.
-- Three cards, same layout, each: a small drawing (a server; a key; the two linked), a title, who it is for, two
+- Three cards, same layout, each: a small drawing (a server; a dongle; the two linked), a title, who it is for, two
   or three facts, one link.
 
 | Card            | Title (fr / en)                                                                | Link                                               |
 | --------------- | ------------------------------------------------------------------------------ | -------------------------------------------------- |
 | Sowel           | « Toute la maison, sur votre serveur » / "The whole home, on your server"      | `#install` (the existing install section)          |
-| Solite, Preview | « Une dépendance, dans une clé Zigbee » / "An annex, in a Zigbee key"          | `/fr/solite/`, `/en/solite/`                       |
+| Solite, Preview | « Une dépendance, dans un dongle Zigbee » / "An annex, in a Zigbee dongle"     | `/fr/solite/`, `/en/solite/`                       |
 | Both            | « La dépendance dans votre maison Sowel » / "The annex inside your Sowel home" | `/fr/solite/#avec-sowel`, `/en/solite/#with-sowel` |
 
 - Under the cards, one line for the common thread: the same zones, equipments, recipes and modes in both; no Sowel
@@ -71,13 +75,13 @@ This spec makes the site present the three, and gives Solite a page of its own. 
 
 In this order:
 
-1. **Head**: the « Preview » badge, the title (« Sowel dans une clé Zigbee » / "Sowel in a Zigbee key"), a lead
-   (an annex or a small home that runs itself, no server, no Docker, no cloud), the key and its price: the Sonoff
+1. **Head**: the « Preview » badge, the title (« Sowel dans un dongle Zigbee » / "Sowel in a Zigbee dongle"), a lead
+   (an annex or a small home that runs itself, no server, no Docker, no cloud), the dongle and its price: the Sonoff
    Dongle Max, about 43 $ (see « Facts and sources »). A screenshot of Solite's home page.
 2. **What it does today**: you join it to Wi-Fi from your phone, or plug in an Ethernet cable; you pair Zigbee
    devices from its pages; it proposes the equipment type of each, and the recipes that fit each room; you accept
    them. Sowel's recipes (motion light, switch light, schedule, presence thermostat and heater, state watch) run in
-   the key, with its modes and a dashboard. Local accounts with a password, a full backup to a file, signed updates
+   the dongle, with its modes and a dashboard. Local accounts with a password, a full backup to a file, signed updates
    that it looks for every hour and that you install from its pages (the hourly check never installs).
 3. **What it does not do** (said plainly, not hidden): Zigbee only (no Wi-Fi devices, no cloud integrations);
    standard Zigbee devices and a list of tested models, not all of Zigbee; 24 hours of history for at most 8
