@@ -10,13 +10,13 @@
   `SOLITE_REPO = "https://github.com/mchacher/solite"`, its README anchor `#install-from-a-release`, its
   `/releases`, and the manual's `user/annexes/`.
 - Images in `public/img/{fr,en}/solite/`: `home.webp` (Solite's home page) and `in-sowel.webp` (a Solite room in
-  Sowel, from the manual's `annex-zone-{fr,en}.png`).
+  Sowel, from the manual's `annex-runs-on-box-{fr,en}.png`).
 
 ## Rendering
 
 - `src/components/Ways.astro`: the section, three cards in a grid (one column on a phone), a drawing per `kind` in
   inline SVG drawn with the site's tokens, the badge in a neutral chip (not amber). Inserted in `Page.astro` after
-  `Hero`. Its anchor is added to `nav.links` and to `SectionNav`.
+  `Hero`. Its anchor is added to `nav.links` and to `SectionNav`; `Header.astro` filters it out of its links.
 - `src/components/SolitePage.astro`: the Solite page in `Base.astro` with `Header` and `Footer`; reuses
   `SectionTag`, `Accent`, `Icon`, `ProductWindow` (the screenshots) and the existing section styles. No new script.
 - Routes: `src/pages/fr/solite/index.astro`, `src/pages/en/solite/index.astro`.

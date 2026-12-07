@@ -4,11 +4,12 @@ Guidance for Claude Code (and any AI agent) working on `sowel-site`. First file 
 
 ## What this is
 
-The showcase site of Sowel, served at `sowel.org`: one bilingual page (`/en/`, `/fr/`) that says what Sowel is, shows it and lets a visitor install it. It reads public facts only and adds nothing to the product. The manual stays on `docs.sowel.org` (core repository).
+The showcase site of Sowel, served at `sowel.org`, in English (`/en/`) and French (`/fr/`). Sowel comes in two forms: Sowel on a server, and Solite, Sowel in a Zigbee key (spec 006). The home page says what Sowel is, shows it, lets a visitor install it and shows the three ways to use it (Sowel, Solite, both); `/en/solite/` and `/fr/solite/` present Solite, labelled « Preview » while its install needs a terminal. It reads public facts only and adds nothing to the product. The manual stays on `docs.sowel.org` (core repository).
 
 | Repository               | Nature                       |
 | ------------------------ | ---------------------------- |
 | `sowel`                  | The product and its manual   |
+| `solite`                 | Sowel in a Zigbee key        |
 | `sowel-site`             | This one, the showcase       |
 | `sowel-showroom` and kin | The public demo, second wave |
 
@@ -19,6 +20,7 @@ The launch plan this site belongs to is spec 209 in the core: `specs/209-launch-
 | You want to know...                       | Read this                                                         |
 | ----------------------------------------- | ----------------------------------------------------------------- |
 | What the page contains and why            | `specs/001-the-showcase-page/spec.md`                             |
+| The three ways and the Solite page        | `specs/006-solite/spec.md`                                        |
 | Stack, layout, content model, deploy, DNS | `specs/001-the-showcase-page/architecture.md`                     |
 | Steps and the test plan                   | `specs/001-the-showcase-page/plan.md`                             |
 | The product's visual identity             | `src/styles/tokens.css` (copied from the core's `design-system/`) |

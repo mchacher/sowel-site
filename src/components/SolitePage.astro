@@ -1,0 +1,389 @@
+---
+// The Solite page (spec 006): Sowel in a Zigbee key. What it does today, what it does not, how it joins a Sowel, and
+// how to install it while it is a preview.
+import Base from "../layouts/Base.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import Icon from "./Icon.astro";
+import Accent from "./Accent.astro";
+import SectionTag from "./SectionTag.astro";
+import ProductWindow from "./ProductWindow.astro";
+import type { SiteCopy } from "../content/types";
+import { withBase } from "../lib/url";
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+const lang = copy.lang;
+const other = lang === "en" ? "fr" : "en";
+const s = copy.solite;
+const path = `/${lang}/solite/`;
+const abs = (p: string) => new URL(withBase(p), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Solite",
+  applicationCategory: "HomeAutomationApplication",
+  operatingSystem: "ESP32 (Sonoff Dongle Max)",
+  description: s.meta.description,
+  url: abs(path),
+  inLanguage: lang,
+  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+  codeRepository: "https://github.com/mchacher/solite",
+  isPartOf: { "@type": "WebSite", name: "Sowel", url: abs(`/${lang}/`) },
+};
+---
+
+<Base copy={copy} path={path} page={{ meta: s.meta, alternates: { en: "/en/solite/", fr: "/fr/solite/" }, jsonLd, ogType: "website" }}>
+  <Header copy={copy} inner={{ home: `/${lang}/`, switchHref: withBase(`/${other}/solite/`), current: path }} />
+  <main id="main" class="sol">
+    <section class="section sol__head">
+      <div class="container sol__split">
+        <div>
+          <div class="sol__tagrow">
+            <SectionTag text={s.head.eyebrow} icon="usb" />
+            <p class="sol__badge" data-solite-badge>{s.badge}</p>
+          </div>
+          <h1 class="sol__title"><Accent text={s.head.title} accent={s.head.titleAccent} /></h1>
+          <p class="lead">{s.head.lead}</p>
+          <p class="sol__key">
+            <Icon name="usb" class="icon" />
+            <span><strong>{s.head.key.name}</strong>, {s.head.key.price}</span>
+            <span class="sol__source">({s.head.key.source})</span>
+          </p>
+          <p class="sol__note">{s.head.note}</p>
+        </div>
+        <ProductWindow title={s.head.windowTitle} image={s.head.image} eager />
+      </div>
+    </section>
+
+    <section class="section section--band">
+      <div class="container">
+        <div class="section-head">
+          <SectionTag text={s.does.eyebrow} icon="sparkles" />
+          <h2 class="h2"><Accent text={s.does.title} accent={s.does.titleAccent} /></h2>
+        </div>
+        <ul class="sol__grid">
+          {
+            s.does.items.map((it) => (
+              <li class="sol__item">
+                <span class="sol__tile">
+                  <Icon name={it.icon} class="icon" />
+                </span>
+                <h3>{it.title}</h3>
+                <p>{it.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="sol__limits">
+          <h3>{s.doesNot.title}</h3>
+          <ul>
+            {s.doesNot.items.map((t) => <li>{t}</li>)}
+          </ul>
+          <a class="sol__more" href={s.doesNot.link.href}>
+            {s.doesNot.link.label}
+            <Icon name="arrow-right" class="icon" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id={s.withSowel.id}>
+      <div class="container sol__split sol__split--rev">
+        <div>
+          <SectionTag text={s.withSowel.eyebrow} icon="link" />
+          <h2 class="h2"><Accent text={s.withSowel.title} accent={s.withSowel.titleAccent} /></h2>
+          <p class="lead">{s.withSowel.lead}</p>
+          <ul class="sol__list">
+            {
+              s.withSowel.items.map((t) => (
+                <li>
+                  <Icon name="check" class="icon sol__check" />
+                  {t}
+                </li>
+              ))
+            }
+          </ul>
+          <a class="sol__more" href={s.withSowel.manual.href}>
+            {s.withSowel.manual.label}
+            <Icon name="arrow-right" class="icon" />
+          </a>
+        </div>
+        <ProductWindow title={s.withSowel.windowTitle} image={s.withSowel.image} />
+      </div>
+    </section>
+
+    <section class="section section--band">
+      <div class="container">
+        <div class="section-head">
+          <div class="sol__tagrow">
+            <SectionTag text={s.install.eyebrow} icon="hard-drive-download" />
+            <p class="sol__badge">{s.badge}</p>
+          </div>
+          <h2 class="h2"><Accent text={s.install.title} accent={s.install.titleAccent} /></h2>
+          <p class="lead">{s.install.lead}</p>
+        </div>
+        <ol class="sol__steps">
+          {
+            s.install.steps.map((st, i) => (
+              <li>
+                <span class="sol__num">{i + 1}</span>
+                <h3>{st.title}</h3>
+                <p>{st.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="sol__ctas">
+          <a class="btn btn--fill" href={s.install.primary.href}>{s.install.primary.label}</a>
+          <a class="btn btn--ghost" href={s.install.secondary.href}>{s.install.secondary.label}</a>
+        </div>
+        <p class="sol__note">{s.install.note}</p>
+      </div>
+    </section>
+
+    <section class="section sol__privacy">
+      <div class="container">
+        <div class="sol__privacy-inner">
+          <span class="sol__tile"><Icon name="cloud-off" class="icon" /></span>
+          <div>
+            <h2 class="sol__privacy-title">{s.privacy.title}</h2>
+            <p>{s.privacy.body}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer copy={copy} />
+</Base>
+
+<style>
+  .sol__head {
+    padding-top: clamp(40px, 6vw, 80px);
+  }
+  .sol__split {
+    display: grid;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  @media (min-width: 1024px) {
+    .sol__split {
+      grid-template-columns: 5fr 7fr;
+    }
+    .sol__split--rev {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+  .sol__title {
+    margin-top: 14px;
+    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+    line-height: 1.02;
+    font-weight: 750;
+    letter-spacing: -0.038em;
+    color: var(--text-strong);
+    text-wrap: balance;
+  }
+  /* The section's name and the Preview badge on one line; the row keeps the name's distance to the title. */
+  .sol__tagrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .sol__tagrow :global(.section-tag) {
+    margin-bottom: 0;
+  }
+  .sol__badge {
+    display: inline-block;
+    margin: 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text-2);
+    vertical-align: middle;
+  }
+  .sol__key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 12px 16px;
+    border-radius: var(--r-md);
+    background: var(--surface-sunk);
+    border: 1px solid var(--border);
+    font-size: 15.5px;
+    color: var(--text);
+  }
+  .sol__key :global(.icon) {
+    color: var(--accent-ink);
+  }
+  .sol__source {
+    font-size: 13.5px;
+    color: var(--text-3);
+  }
+  .sol__note {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .sol__grid {
+    list-style: none;
+    margin: clamp(32px, 4vw, 48px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 640px) {
+    .sol__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .sol__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .sol__item {
+    padding: 24px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .sol__tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--accent-mark) 16%, var(--surface));
+    color: var(--accent-ink);
+  }
+  .sol__item h3,
+  .sol__steps h3 {
+    margin-top: 16px;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--text-strong);
+  }
+  .sol__item p,
+  .sol__steps p {
+    margin-top: 6px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .sol__limits {
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: var(--r-lg);
+    border: 1px dashed var(--border-strong);
+  }
+  .sol__limits h3 {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-strong);
+  }
+  .sol__limits ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .sol__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  .sol__more :global(.icon) {
+    width: 18px;
+    height: 18px;
+  }
+  .sol__list {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .sol__list li {
+    display: flex;
+    gap: 10px;
+  }
+  .sol__list :global(.sol__check) {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--accent-ink);
+  }
+  .sol__steps {
+    list-style: none;
+    margin: clamp(28px, 4vw, 40px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 768px) {
+    .sol__steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .sol__steps li {
+    padding: 22px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .sol__num {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--p-fill);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .sol__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .sol__privacy-inner {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    max-width: 760px;
+  }
+  .sol__privacy-title {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-strong);
+  }
+  .sol__privacy p {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+</style>

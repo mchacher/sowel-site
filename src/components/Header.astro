@@ -31,6 +31,11 @@ const groups = [
   { id: "manual", label: docs.manual, icon: "book-open" as const },
 ];
 const activeGroup = tuts.some((t) => t.path === inner?.current) ? "tutorials" : "articles";
+// The section links, without « Three ways »: it sits right under the hero, and the header has no room for it once
+// the Solite link is there (spec 006). The section nav keeps it.
+const sectionLinks = copy.nav.links.filter((l) => l.href !== "#ways");
+// The Solite page (spec 006): its path, to mark the header link as the current page there.
+const soliteHref = `/${copy.lang}/solite/`;
 const readingTime = (n: number) => copy.articlePage.readingTime.replace("{n}", String(n));
 ---
 
@@ -42,9 +47,10 @@ const readingTime = (n: number) => copy.articlePage.readingTime.replace("{n}", S
       <span class="brand__word">sowel</span>
     </a>
     <nav class="nav" aria-label={copy.a11y.nav}>
-      {copy.nav.links.map((l) => <a href={to(l.href)}>{l.label}</a>)}
+      {sectionLinks.map((l) => <a href={to(l.href)}>{l.label}</a>)}
     </nav>
     <div class="header__actions">
+      <a class="solite" href={copy.nav.solite.href} aria-current={inner?.current === soliteHref ? "page" : undefined} data-solite-link>{copy.nav.solite.label}</a>
       <a class="lang" href={switchHref} hreflang={copy.nav.switch.lang} lang={copy.nav.switch.lang} aria-label={copy.nav.switch.aria}>{copy.nav.switch.label}</a>
       <!-- The Docs menu (spec 002): a disclosure, a details element so it opens without script; the script below only
            adds Escape, a click outside and focus leaving it to the ways it closes. -->
@@ -271,6 +277,21 @@ const readingTime = (n: number) => copy.articlePage.readingTime.replace("{n}", S
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+  .solite {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding-inline: 10px;
+    border-radius: var(--r-sm);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+  .solite:hover,
+  .solite[aria-current="page"] {
+    color: var(--text-strong);
+    background: var(--surface-sunk);
   }
   .lang {
     display: inline-flex;
@@ -675,9 +696,16 @@ const readingTime = (n: number) => copy.articlePage.readingTime.replace("{n}", S
     display: none;
   }
   /* The section menu needs room: from 1200px (the French one is the longest). Below, the rail or the dock lead. */
-  @media (min-width: 1200px) {
+  /* 1280, not 1200, since the Solite link (spec 006) joined the header. */
+  @media (min-width: 1280px) {
     .nav {
       display: flex;
+    }
+  }
+  /* On a narrow phone the Solite link gives way: the three ways and the footer lead there. */
+  @media (max-width: 479.98px) {
+    .solite {
+      display: none;
     }
   }
   @media (min-width: 1360px) {

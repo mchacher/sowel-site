@@ -33,7 +33,11 @@ export type IconName =
   | "box"
   | "warehouse"
   | "rocket"
-  | "code-xml";
+  | "code-xml"
+  | "usb"
+  | "wifi"
+  | "link"
+  | "hard-drive-download";
 
 export interface Link {
   label: string;
@@ -77,6 +81,8 @@ export interface SiteCopy {
       links: { icon: IconName; title: string; body: string; href: string }[];
     };
     switch: { label: string; aria: string; href: string; lang: "en" | "fr" };
+    /** The Solite page (spec 006), linked from the header of every page. */
+    solite: Link;
   };
   hero: {
     eyebrow: string;
@@ -191,6 +197,19 @@ export interface SiteCopy {
     lead: string;
     links: { icon: IconName; title: string; body: string; href: string }[];
   };
+  /** Three ways to use Sowel (spec 006): right after the hero. */
+  ways: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    cards: WayCard[];
+    /** The one line under the cards: what the two forms share. */
+    thread: string;
+  };
+  /** The Solite page (spec 006): /{lang}/solite/. */
+  solite: SolitePage;
   footer: { tagline: string; licence: string; privacy: string; links: Link[] };
   /** The interface around a tutorial (spec 005), where it differs from an article's. */
   tutorialPage: {
@@ -232,4 +251,62 @@ export interface SiteCopy {
     /** The call at the foot of each entry. */
     read: string;
   };
+}
+
+/** One of the three ways (spec 006): a server, a key, or the two linked. */
+export interface WayCard {
+  kind: "server" | "key" | "both";
+  title: string;
+  who: string;
+  facts: string[];
+  /** « Preview » while Solite needs a terminal to install. */
+  badge?: string;
+  link: Link;
+  /** The accessible name of the drawing. */
+  drawing: string;
+}
+
+/** The words of the Solite page (spec 006). */
+export interface SolitePage {
+  meta: { title: string; description: string };
+  badge: string;
+  head: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    key: { name: string; price: string; source: string };
+    note: string;
+    image: Img;
+    windowTitle: string;
+  };
+  does: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    items: { icon: IconName; title: string; body: string }[];
+  };
+  doesNot: { title: string; items: string[]; link: Link };
+  withSowel: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    items: string[];
+    image: Img;
+    windowTitle: string;
+    manual: Link;
+  };
+  install: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    steps: { title: string; body: string }[];
+    primary: Link;
+    secondary: Link;
+    note: string;
+  };
+  privacy: { title: string; body: string };
 }

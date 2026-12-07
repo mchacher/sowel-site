@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
 import Hero from "./Hero.astro";
+import Ways from "./Ways.astro";
 import Home from "./Home.astro";
 import Rooms from "./Rooms.astro";
 import Dashboard from "./Dashboard.astro";
@@ -26,6 +27,7 @@ const { copy, path } = Astro.props;
   <Header copy={copy} />
   <main id="main">
     <Hero copy={copy} />
+    <Ways copy={copy} />
     <Home copy={copy} />
     <Rooms copy={copy} />
     <Dashboard copy={copy} />

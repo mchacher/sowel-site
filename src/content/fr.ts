@@ -3,6 +3,7 @@ import { withBase } from "../lib/url.ts";
 
 const REPO = "https://github.com/mchacher/sowel";
 const DOCS = "https://docs.sowel.org/fr/";
+const SOLITE_REPO = "https://github.com/mchacher/solite";
 
 export const fr: SiteCopy = {
   lang: "fr",
@@ -21,6 +22,7 @@ export const fr: SiteCopy = {
   },
   nav: {
     links: [
+      { label: "Trois façons", href: "#ways" },
       { label: "Le modèle", href: "#home" },
       { label: "Zones", href: "#rooms" },
       { label: "Tableau de bord", href: "#dashboard" },
@@ -46,6 +48,7 @@ export const fr: SiteCopy = {
       ],
     },
     switch: { label: "EN", aria: "EN, read this site in English", href: withBase("/en/"), lang: "en" },
+    solite: { label: "Solite", href: withBase("/fr/solite/") },
   },
   hero: {
     eyebrow: "Open source, sur votre propre matériel",
@@ -341,12 +344,133 @@ export const fr: SiteCopy = {
       { icon: "scroll-text", title: "Notes de version", body: "Ce qui change à chaque version", href: `${DOCS}release-notes/` },
     ],
   },
+  ways: {
+    id: "ways",
+    eyebrow: "Trois façons",
+    title: "Sowel sur un serveur, dans une clé, ou les deux",
+    titleAccent: "ou les deux",
+    lead: "Un seul modèle de maison, sous deux formes. Sowel tourne sur votre serveur et prend soin de toute la maison. Solite tient dans une clé Zigbee et s'occupe seul d'une dépendance. Reliés, ils ne font qu'une maison.",
+    cards: [
+      {
+        kind: "server",
+        title: "Toute la maison, sur votre serveur",
+        who: "Pour une maison entière, avec un petit serveur chez vous.",
+        facts: ["Un mini PC, un NAS ou un Raspberry Pi, avec Docker", "Une vingtaine d'intégrations, l'énergie, l'historique", "Installé en une ligne de commande"],
+        link: { label: "Installer Sowel", href: "#install" },
+        drawing: "Un petit serveur qui fait tourner Sowel",
+      },
+      {
+        kind: "key",
+        badge: "Aperçu",
+        title: "Une dépendance, dans une clé Zigbee",
+        who: "Pour un garage, un atelier, un pool house ou une petite maison, sans serveur.",
+        facts: ["Le Sonoff Dongle Max, environ 43\u00a0$", "Pas de serveur, pas de Docker, pas de cloud", "Il propose lui-même les recettes de chaque pièce"],
+        link: { label: "Découvrir Solite", href: withBase("/fr/solite/") },
+        drawing: "Une clé Zigbee qui fait tourner Solite",
+      },
+      {
+        kind: "both",
+        title: "La dépendance dans votre maison Sowel",
+        who: "Pour une maison qui a déjà Sowel, et une dépendance au fond du jardin.",
+        facts: ["Les équipements de Solite apparaissent en direct dans Sowel", "Sowel les pilote, Solite applique ses propres règles", "Si le lien tombe, Solite continue tout seul"],
+        link: { label: "Voir comment ils se relient", href: withBase("/fr/solite/#avec-sowel") },
+        drawing: "Un serveur qui fait tourner Sowel, relié à une clé qui fait tourner Solite",
+      },
+    ],
+    thread: "Les mêmes zones, équipements, recettes et modes des deux côtés. Pas de cloud Sowel, pas de télémétrie\u00a0: vos données restent chez vous.",
+  },
+  solite: {
+    meta: {
+      title: "Solite\u00a0: Sowel dans une clé Zigbee",
+      description:
+        "Solite fait tourner Sowel dans une clé Zigbee du commerce, le Sonoff Dongle Max. Il s'occupe seul d'une dépendance ou d'une petite maison, sans serveur ni cloud, et rejoint votre Sowel s'il y en a un.",
+    },
+    badge: "Aperçu",
+    head: {
+      eyebrow: "Solite",
+      title: "Sowel dans une clé Zigbee",
+      titleAccent: "clé Zigbee",
+      lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: une clé, alimentée en USB ou en PoE, et c'est tout.",
+      key: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
+      note: "Solite est en aperçu\u00a0: il fonctionne aujourd'hui, mais son installation demande encore un terminal.",
+      image: {
+        src: withBase("/img/fr/solite/home.webp"),
+        alt: "Le tableau de bord de Solite dans le navigateur\u00a0: les équipements d'un garage et d'un atelier, et leur état en direct.",
+        width: 1600,
+        height: 1000,
+      },
+      windowTitle: "Solite",
+    },
+    does: {
+      eyebrow: "Ce qu'il fait",
+      title: "Ce que Solite fait aujourd'hui",
+      titleAccent: "aujourd'hui",
+      items: [
+        { icon: "wifi", title: "Sur votre réseau en quelques minutes", body: "Il rejoint votre Wi-Fi depuis votre téléphone, ou se branche sur un câble Ethernet." },
+        { icon: "radio", title: "Vos appareils Zigbee", body: "Vous associez capteurs, prises, interrupteurs et ampoules depuis ses pages. Il reconnaît chacun et propose le bon type d'équipement." },
+        { icon: "sparkles", title: "Des recettes proposées", body: "Placez un équipement dans sa pièce\u00a0: Solite propose les recettes qui lui conviennent, et vous les acceptez." },
+        { icon: "chef-hat", title: "Les recettes de Sowel", body: "Lumière sur présence, interrupteur, programmation, thermostat et chauffage sur présence, surveillance d'état\u00a0: les recettes de Sowel, dans la clé." },
+        { icon: "sun-moon", title: "Modes et tableau de bord", body: "Ses modes, son tableau de bord et ses pièces, dans le navigateur de votre ordinateur ou de votre téléphone." },
+        { icon: "shield-check", title: "Sauvegardé, à jour", body: "Des comptes protégés par mot de passe, une sauvegarde complète dans un fichier, et des mises à jour signées\u00a0: il les cherche toutes les heures, vous les installez depuis ses pages." },
+      ],
+    },
+    doesNot: {
+      title: "Ce qu'il ne fait pas",
+      items: [
+        "Zigbee seulement\u00a0: pas d'appareils Wi-Fi, pas d'intégrations cloud. C'est le rôle de Sowel.",
+        "Les appareils Zigbee standard et une liste de modèles testés, pas tout Zigbee.",
+        "24 heures d'historique pour 8 mesures au plus (température, humidité, puissance...), perdues au redémarrage.",
+        "Pas de page Énergie\u00a0: un compteur montre l'heure, le jour, le mois et l'année en cours, sans graphiques.",
+      ],
+      link: { label: "Les appareils testés", href: `${SOLITE_REPO}/blob/main/docs/living-spec/README.md#works-out-of-the-box-with-these-devices` },
+    },
+    withSowel: {
+      id: "avec-sowel",
+      eyebrow: "Avec Sowel",
+      title: "Une seule maison, même au fond du jardin",
+      titleAccent: "au fond du jardin",
+      lead: "Si vous avez Sowel, Solite le rejoint. Vous le rattachez depuis Sowel avec un code que Solite affiche.",
+      items: [
+        "Ses pièces deviennent des zones de votre maison, sous la zone que vous choisissez.",
+        "Ses équipements sont ceux de Sowel, en direct\u00a0: sur le tableau de bord, dans vos recettes et vos modes.",
+        "Un ordre donné dans Sowel part à Solite, qui applique ses propres règles.",
+        "Si le lien tombe, Solite continue tout seul\u00a0; Sowel l'affiche injoignable, puis le relit à son retour.",
+      ],
+      image: {
+        src: withBase("/img/fr/solite/in-sowel.webp"),
+        alt: "Une pièce d'un Solite dans Sowel\u00a0: dans l'arbre de la maison, avec ses équipements et les recettes qui tournent sur Solite.",
+        width: 1280,
+        height: 800,
+      },
+      windowTitle: "Sowel",
+      manual: { label: "Le lien avec Solite, dans le manuel de Sowel", href: `${DOCS}user/annexes/` },
+    },
+    install: {
+      eyebrow: "Installation",
+      title: "L'installer aujourd'hui",
+      titleAccent: "aujourd'hui",
+      lead: "Pour l'instant, l'installation de Solite s'adresse aux personnes à l'aise avec un terminal\u00a0: on télécharge l'image d'une version publiée et on l'écrit sur la clé avec esptool. Une installation depuis le navigateur viendra ensuite.",
+      steps: [
+        { title: "Télécharger", body: "L'image de la dernière version et ses sommes de contrôle, sur GitHub." },
+        { title: "L'écrire", body: "Sur la clé avec esptool, comme le montre le README." },
+        { title: "La connecter", body: "À votre réseau depuis votre téléphone, ou par un câble, puis ouvrir ses pages." },
+      ],
+      primary: { label: "Installer depuis une version publiée", href: `${SOLITE_REPO}#install-from-a-release` },
+      secondary: { label: "Les versions", href: `${SOLITE_REPO}/releases` },
+      note: "Une clé qui fait déjà tourner Solite se met à jour depuis ses propres pages.",
+    },
+    privacy: {
+      title: "Vos données restent chez vous",
+      body: "Pas de cloud Sowel, pas de télémétrie, pas de compte en ligne. À l'extérieur, Solite ne lit que l'heure, et sur GitHub ses nouvelles versions et le catalogue de ses recettes.",
+    },
+  },
   footer: {
     tagline: "Sowel prend soin de votre maison.",
     licence: "Logiciel libre sous licence AGPL-3.0.",
     privacy: "Ce site ne dépose aucun cookie et ne charge rien depuis un autre site.",
     links: [
       { label: "Articles", href: withBase("/fr/articles/") },
+      { label: "Solite", href: withBase("/fr/solite/") },
       { label: "GitHub", href: REPO },
       { label: "Manuel", href: DOCS },
       { label: "Licence", href: `${REPO}/blob/main/LICENSE` },

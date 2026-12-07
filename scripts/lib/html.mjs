@@ -12,7 +12,7 @@ const attr = (tag, name) => new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i").exec
 /** `figures`: how many figures an article page must carry (its figure and scheme blocks). */
 export function checkPage(
   html,
-  { lang, type = "SoftwareApplication", figures = 2, tutorial = false },
+  { lang, type = "SoftwareApplication", figures = 2, tutorial = false, product = null },
 ) {
   const p = [];
   if (!new RegExp(`<html[^>]*\\blang="${lang}"`, "i").test(html))
@@ -93,6 +93,15 @@ export function checkPage(
     }
     if (!/\bdata-reading-time="[1-9]\d*"[^>]*>[\s\S]*?\d/i.test(html)) p.push("no reading time");
     if (!/<time\b[^>]*datetime="\d{4}-\d{2}-\d{2}"/i.test(html)) p.push("no publication date");
+  }
+  // A product page (spec 006, Solite): its language pair points at the same product's page.
+  if (product) {
+    const alt = [
+      ...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang="(en|fr)"[^>]*href="([^"]*)"/gi),
+    ];
+    for (const [, l, href] of alt)
+      if (!new RegExp(`^https?://.+/${l}/${product}/$`).test(href))
+        p.push(`hreflang ${l} does not point at the ${product} page`);
   }
   // Every in-page anchor resolves to an element of the page.
   {
@@ -363,5 +372,53 @@ export function checkNoArticlesZone(html) {
   const p = [];
   if (/\bid="articles"/i.test(html)) p.push("an element still has id=articles");
   if (/href="[^"]*#articles"/i.test(html)) p.push("a link still points at #articles");
+  return p;
+}
+
+/**
+ * The three ways (spec 006): a section `#ways` with three cards (a server, a key, both), each with one link and a
+ * named drawing; the key's card, and only it, carries the « Preview » badge.
+ */
+export function checkWays(html) {
+  const p = [];
+  const sec = /<section\b[^>]*\bid="ways"[^>]*>([\s\S]*?)<\/section>/i.exec(html);
+  if (!sec) return ["no #ways section"];
+  // A card runs from its opening tag to the next card's (its facts are a nested list, so no closing tag is matched).
+  const starts = [...sec[1].matchAll(/<li\b[^>]*\bdata-way="([a-z]+)"[^>]*>/gi)];
+  const cards = starts.map((m, i) => [
+    m[0],
+    m[1],
+    sec[1].slice(m.index, i + 1 < starts.length ? starts[i + 1].index : undefined),
+  ]);
+  const kinds = cards.map((c) => c[1]).join(",");
+  if (kinds !== "server,key,both")
+    p.push(`expected the cards server,key,both, found ${kinds || "none"}`);
+  for (const [, kind, body] of cards) {
+    const links = body.match(/\bdata-way-link\b/g)?.length ?? 0;
+    if (links !== 1) p.push(`the ${kind} card has ${links} links, not one`);
+    const badge = /\bdata-way-badge\b/.test(body);
+    if (kind === "key" && !badge) p.push("the key card has no Preview badge");
+    if (kind !== "key" && badge) p.push(`the ${kind} card carries a badge`);
+    const drawing = /<div\b[^>]*\brole="img"[^>]*\baria-label="([^"]+)"/i.exec(body);
+    if (!drawing) p.push(`the ${kind} card's drawing has no name`);
+    // The badge must be read: inside the drawing (role="img") a screen reader never reaches it.
+    // The drawing holds spans only, so its first closing div is its own.
+    const art = /<div\b[^>]*\brole="img"[^>]*>([\s\S]*?)<\/div>/i.exec(body);
+    if (art && /\bdata-way-badge\b/.test(art[1]))
+      p.push(`the ${kind} card's badge is inside its drawing`);
+  }
+  return p;
+}
+
+/** The header of every page links to the Solite page (spec 006), marked current on it. */
+export function checkSoliteLink(html, { href, current = false }) {
+  const m = /<a\b([^>]*\bdata-solite-link\b[^>]*)>/i.exec(html);
+  if (!m) return ["no Solite link in the header"];
+  const p = [];
+  const got = /\bhref="([^"]*)"/i.exec(m[1])?.[1];
+  if (got !== href) p.push(`the Solite link points at ${got}, not ${href}`);
+  const isCurrent = /\baria-current="page"/i.test(m[1]);
+  if (current !== isCurrent)
+    p.push(current ? "the Solite link is not marked current" : "the Solite link is marked current");
   return p;
 }

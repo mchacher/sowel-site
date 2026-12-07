@@ -21,6 +21,8 @@ import {
   checkPage,
   checkPathStep,
   checkSitemap,
+  checkSoliteLink,
+  checkWays,
 } from "./lib/html.mjs";
 
 const dist = process.argv[2] ?? "dist";
@@ -61,12 +63,28 @@ const common = (file, html, lang, current) => {
   );
   report(file, checkFooterArticles(html, indexPath(lang)));
   report(file, checkNoArticlesZone(html));
+  report(
+    file,
+    checkSoliteLink(html, {
+      href: copy[lang].nav.solite.href,
+      current: current === soliteHref(lang),
+    }),
+  );
 };
+const soliteHref = (lang) => `/${lang}/solite/`;
 for (const lang of ["en", "fr"]) {
   const file = join(dist, lang, "index.html");
   const html = readFileSync(file, "utf8");
   report(file, checkPage(html, { lang }));
+  report(file, checkWays(html));
   common(file, html, lang);
+}
+// The Solite page (spec 006).
+for (const lang of ["en", "fr"]) {
+  const file = join(dist, soliteHref(lang), "index.html");
+  const html = readFileSync(file, "utf8");
+  report(file, checkPage(html, { lang, product: "solite" }));
+  common(file, html, lang, soliteHref(lang));
 }
 for (const lang of ["en", "fr"]) {
   const file = join(dist, indexPath(lang), "index.html");
@@ -104,11 +122,12 @@ report(
   checkSitemap(readFileSync(join(dist, "sitemap.xml"), "utf8"), [
     { en: "/en/", fr: "/fr/" },
     { en: indexPath("en"), fr: indexPath("fr") },
+    { en: soliteHref("en"), fr: soliteHref("fr") },
     ...articles.map((a) => ({ en: a.en.path, fr: a.fr.path })),
     ...tutorials.map((t) => ({ en: t.en.path, fr: t.fr.path })),
   ]),
 );
 if (bad) process.exit(1);
 console.log(
-  "built html: the home pages, the article indexes, the articles, the tutorials, their Docs menu, the footers and the sitemap carry their metadata, names and links.",
+  "built html: the home pages and their three ways, the Solite pages, the article indexes, the articles, the tutorials, their Docs menu, the footers and the sitemap carry their metadata, names and links.",
 );

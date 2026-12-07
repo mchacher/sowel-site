@@ -2,7 +2,7 @@
 
 1. The French copy of the section and the page, reviewed by the maintainer on the rendered page.
 2. Screenshots: Solite's home page on the Mac host (`solite-host --sim scenarios/garage.json --serve`), French and
-   English; the Sowel room from the manual's `annex-zone-{fr,en}.png`. Converted to WebP.
+   English; the Sowel room from the manual's `annex-runs-on-box-{fr,en}.png`. Converted to WebP.
 3. Types, the `ways` and `solite` copy (English, then French), `Ways.astro`, `SolitePage.astro`, routes, header,
    footer, sitemap, checks and their tests. `CLAUDE.md`.
 4. `npm run validate`, screenshots of the rendered site (desktop and phone, light and dark), agent review, PR.

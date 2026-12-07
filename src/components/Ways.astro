@@ -1,0 +1,193 @@
+---
+// Three ways to use Sowel (spec 006): on a server, in a key (Solite), or the two linked. Right after the hero.
+import type { SiteCopy, WayCard } from "../content/types";
+import Icon from "./Icon.astro";
+import Accent from "./Accent.astro";
+import SectionTag from "./SectionTag.astro";
+
+interface Props {
+  copy: SiteCopy;
+}
+const { ways } = Astro.props.copy;
+// The drawing of each way: the pieces of hardware, and a link between them for the third.
+const PIECES: Record<WayCard["kind"], ("server" | "usb")[]> = {
+  server: ["server"],
+  key: ["usb"],
+  both: ["server", "usb"],
+};
+---
+
+<section class="section section--band" id={ways.id}>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <SectionTag text={ways.eyebrow} icon="git-fork" />
+      <h2 class="h2"><Accent text={ways.title} accent={ways.titleAccent} /></h2>
+      <p class="lead">{ways.lead}</p>
+    </div>
+
+    <ul class="ways" data-ways>
+      {
+        ways.cards.map((c, i) => (
+          <li class:list={["way", `way--${c.kind}`]} data-reveal data-way={c.kind} style={`--delay:${i * 80}ms`}>
+            <div class="way__top">
+            <div class="way__drawing" role="img" aria-label={c.drawing}>
+              {PIECES[c.kind].map((piece, n) => (
+                <>
+                  {n > 0 && <span class="way__link" aria-hidden="true"><Icon name="link" class="icon" /></span>}
+                  <span class="way__piece">
+                    <Icon name={piece} class="icon way__icon" />
+                    <span class="way__name">{piece === "server" ? "Sowel" : "Solite"}</span>
+                  </span>
+                </>
+              ))}
+            </div>
+            {c.badge && <span class="way__badge" data-way-badge>{c.badge}</span>}
+            </div>
+            <h3 class="way__title">{c.title}</h3>
+            <p class="way__who">{c.who}</p>
+            <ul class="way__facts">
+              {c.facts.map((f) => (
+                <li>
+                  <Icon name="check" class="icon way__check" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a class="way__go" href={c.link.href} data-way-link>
+              {c.link.label}
+              <Icon name="arrow-right" class="icon" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="ways__thread" data-reveal>{ways.thread}</p>
+  </div>
+</section>
+
+<style>
+  .ways {
+    list-style: none;
+    margin: clamp(36px, 5vw, 56px) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+  }
+  @media (min-width: 900px) {
+    .ways {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .way {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card, none);
+  }
+  .way__top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .way__drawing {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 76px;
+  }
+  .way__piece {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--accent-mark) 14%, var(--surface));
+    color: var(--accent-ink);
+  }
+  .way__piece :global(.way__icon) {
+    width: 28px;
+    height: 28px;
+  }
+  .way__name {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+  }
+  .way__link {
+    display: inline-grid;
+    place-items: center;
+    color: var(--text-3);
+  }
+  .way__badge {
+    align-self: flex-start;
+    margin-left: auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text-2);
+  }
+  .way__title {
+    margin-top: 18px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: var(--text-strong);
+  }
+  .way__who {
+    margin-top: 8px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .way__facts {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .way__facts li {
+    display: flex;
+    gap: 10px;
+  }
+  .way__facts :global(.way__check) {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    color: var(--accent-ink);
+  }
+  .way__go {
+    margin-top: auto;
+    padding-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  .way__go :global(.icon) {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.15s ease;
+  }
+  .way__go:hover :global(.icon) {
+    transform: translateX(3px);
+  }
+  .ways__thread {
+    margin-top: 28px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-2);
+    max-width: 48em;
+  }
+</style>

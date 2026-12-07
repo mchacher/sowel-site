@@ -3,6 +3,7 @@ import { withBase } from "../lib/url.ts";
 
 const REPO = "https://github.com/mchacher/sowel";
 const DOCS = "https://docs.sowel.org/";
+const SOLITE_REPO = "https://github.com/mchacher/solite";
 
 export const en: SiteCopy = {
   lang: "en",
@@ -21,6 +22,7 @@ export const en: SiteCopy = {
   },
   nav: {
     links: [
+      { label: "Three ways", href: "#ways" },
       { label: "The model", href: "#home" },
       { label: "Zones", href: "#rooms" },
       { label: "Dashboard", href: "#dashboard" },
@@ -46,6 +48,7 @@ export const en: SiteCopy = {
       ],
     },
     switch: { label: "FR", aria: "FR, lire ce site en français", href: withBase("/fr/"), lang: "fr" },
+    solite: { label: "Solite", href: withBase("/en/solite/") },
   },
   hero: {
     eyebrow: "Open source, on your own hardware",
@@ -341,12 +344,133 @@ export const en: SiteCopy = {
       { icon: "scroll-text", title: "Release notes", body: "What changed in each version", href: `${DOCS}release-notes/` },
     ],
   },
+  ways: {
+    id: "ways",
+    eyebrow: "Three ways",
+    title: "Sowel on a server, in a key, or both",
+    titleAccent: "or both",
+    lead: "One model of the home, in two forms. Sowel runs on your server and looks after the whole home. Solite fits in a Zigbee key and looks after an annex on its own. Linked, they make one home.",
+    cards: [
+      {
+        kind: "server",
+        title: "The whole home, on your server",
+        who: "For a whole home, with a small server of your own.",
+        facts: ["A mini PC, a NAS or a Raspberry Pi, with Docker", "About twenty integrations, energy, history", "Installed with one command line"],
+        link: { label: "Install Sowel", href: "#install" },
+        drawing: "A small server running Sowel",
+      },
+      {
+        kind: "key",
+        badge: "Preview",
+        title: "An annex, in a Zigbee key",
+        who: "For a garage, a workshop, a pool house or a small home, with no server.",
+        facts: ["The Sonoff Dongle Max, about 43 $", "No server, no Docker, no cloud", "It proposes the recipes of each room itself"],
+        link: { label: "Discover Solite", href: withBase("/en/solite/") },
+        drawing: "A Zigbee key running Solite",
+      },
+      {
+        kind: "both",
+        title: "The annex inside your Sowel home",
+        who: "For a home that has Sowel, and an annex at the end of the garden.",
+        facts: ["Solite's equipments show up live in Sowel", "Sowel orders them, Solite applies its own rules", "If the link drops, Solite carries on alone"],
+        link: { label: "See how they link", href: withBase("/en/solite/#with-sowel") },
+        drawing: "A server running Sowel linked to a key running Solite",
+      },
+    ],
+    thread: "The same zones, equipments, recipes and modes on both sides. No Sowel cloud, no telemetry: your data stays at home.",
+  },
+  solite: {
+    meta: {
+      title: "Solite: Sowel in a Zigbee key",
+      description:
+        "Solite runs Sowel in an off-the-shelf Zigbee key, the Sonoff Dongle Max. It looks after an annex or a small home on its own, with no server and no cloud, and joins your Sowel when there is one.",
+    },
+    badge: "Preview",
+    head: {
+      eyebrow: "Solite",
+      title: "Sowel in a Zigbee key",
+      titleAccent: "Zigbee key",
+      lead: "Solite looks after a garage, a workshop, a pool house or a small home on its own. No server, no Docker, no cloud: one key, powered over USB or PoE, and that is all.",
+      key: { name: "Sonoff Dongle Max", price: "about 43 $", source: "Sonoff store price, December 2026" },
+      note: "Solite is a preview: it works today, but installing it still takes a terminal.",
+      image: {
+        src: withBase("/img/en/solite/home.webp"),
+        alt: "Solite's dashboard in the browser: the equipments of a garage and a workshop, and their live state.",
+        width: 1600,
+        height: 1000,
+      },
+      windowTitle: "Solite",
+    },
+    does: {
+      eyebrow: "What it does",
+      title: "What Solite does today",
+      titleAccent: "today",
+      items: [
+        { icon: "wifi", title: "On your network in minutes", body: "It joins your Wi-Fi from your phone, or takes an Ethernet cable." },
+        { icon: "radio", title: "Your Zigbee devices", body: "You pair sensors, plugs, switches and bulbs from its pages. It recognises each one and proposes the right equipment type." },
+        { icon: "sparkles", title: "Recipes it proposes", body: "Place an equipment in its room: Solite proposes the recipes that fit it, and you accept them." },
+        { icon: "chef-hat", title: "Sowel's recipes", body: "Motion light, switch light, schedule, presence thermostat and heater, state watch: Sowel's own recipes, inside the key." },
+        { icon: "sun-moon", title: "Modes and a dashboard", body: "Its modes, its dashboard and its rooms, in the browser of your computer or your phone." },
+        { icon: "shield-check", title: "Backed up, up to date", body: "Accounts with a password, a full backup to a file, and signed updates: it looks for them every hour, you install them from its pages." },
+      ],
+    },
+    doesNot: {
+      title: "What it does not do",
+      items: [
+        "Zigbee only: no Wi-Fi devices, no cloud integrations. That is Sowel's job.",
+        "Standard Zigbee devices and a list of tested models, not all of Zigbee.",
+        "24 hours of history for up to 8 measures (temperature, humidity, power...), lost at a restart.",
+        "No Energy page: a meter shows this hour, today, this month and this year, with no charts.",
+      ],
+      link: { label: "The tested devices", href: `${SOLITE_REPO}/blob/main/docs/living-spec/README.md#works-out-of-the-box-with-these-devices` },
+    },
+    withSowel: {
+      id: "with-sowel",
+      eyebrow: "With Sowel",
+      title: "One home, even at the end of the garden",
+      titleAccent: "end of the garden",
+      lead: "If you have Sowel, Solite joins it. You attach it from Sowel with a code that Solite shows.",
+      items: [
+        "Its rooms become zones of your home, under the zone you choose.",
+        "Its equipments are Sowel's, live: on the dashboard, in your recipes and your modes.",
+        "An order given in Sowel goes to Solite, which applies its own rules.",
+        "If the link drops, Solite carries on alone; Sowel shows it unreachable, then reads it again when it is back.",
+      ],
+      image: {
+        src: withBase("/img/en/solite/in-sowel.webp"),
+        alt: "A room of a Solite inside Sowel: in the home's tree, with its equipments and the recipes that run on Solite.",
+        width: 1280,
+        height: 800,
+      },
+      windowTitle: "Sowel",
+      manual: { label: "The link with Solite, in Sowel's manual", href: `${DOCS}user/annexes/` },
+    },
+    install: {
+      eyebrow: "Install",
+      title: "Install it today",
+      titleAccent: "today",
+      lead: "For now, installing Solite is for people at ease with a terminal: you download the image of a published release and write it to the key with esptool. An install from the browser comes later.",
+      steps: [
+        { title: "Download", body: "The image of the latest release and its checksums, from GitHub." },
+        { title: "Write it", body: "To the key with esptool, as the README shows." },
+        { title: "Connect it", body: "To your network from your phone, or with a cable, then open its pages." },
+      ],
+      primary: { label: "Install from a release", href: `${SOLITE_REPO}#install-from-a-release` },
+      secondary: { label: "The releases", href: `${SOLITE_REPO}/releases` },
+      note: "A key that already runs Solite updates itself from its own pages.",
+    },
+    privacy: {
+      title: "Your data stays at home",
+      body: "No Sowel cloud, no telemetry, no online account. Outside your home, Solite reads only the time, and from GitHub its new releases and its recipe catalogue.",
+    },
+  },
   footer: {
     tagline: "Sowel looks after your home.",
     licence: "Free software under the AGPL-3.0 licence.",
     privacy: "This site sets no cookie and loads nothing from another site.",
     links: [
       { label: "Articles", href: withBase("/en/articles/") },
+      { label: "Solite", href: withBase("/en/solite/") },
       { label: "GitHub", href: REPO },
       { label: "Manual", href: DOCS },
       { label: "Licence", href: `${REPO}/blob/main/LICENSE` },

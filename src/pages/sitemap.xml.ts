@@ -7,6 +7,7 @@ import { tutorials } from "../content/tutorials/index.ts";
 const pages = [
   { en: "/en/", fr: "/fr/" },
   { en: indexPath("en"), fr: indexPath("fr") },
+  { en: "/en/solite/", fr: "/fr/solite/" },
   ...articles.map((a) => ({ en: a.en.path, fr: a.fr.path })),
   ...tutorials.map((t) => ({ en: t.en.path, fr: t.fr.path })),
 ];
