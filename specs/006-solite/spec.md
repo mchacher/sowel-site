@@ -32,6 +32,7 @@ This spec makes the site present the three, and gives Solite a page of its own. 
 ## Wording (maintainer, 2026-12-07)
 
 - The object is a **dongle** (« un dongle »), never a « key » / « clé ».
+- The safe mode is not put forward: it is an embedded device's normal guard, not a selling point.
 
 ## Review notes (agent review, 2026-12-07)
 
@@ -89,7 +90,7 @@ In this order:
 2. **What it does today**: you join it to Wi-Fi from your phone, or plug in an Ethernet cable; you pair Zigbee
    devices from its pages; it proposes the equipment type of each, and the recipes that fit each room; you accept
    them (one card: the recipes are Sowel's, and proposed; the maintainer, 2026-12-07). Sowel's recipes run in
-   the dongle, with its modes and a dashboard. It watches itself: too many restarts put it in safe mode, its pages say why. Local accounts with a password, a
+   the dongle, with its modes and a dashboard. Local accounts with a password, a
    full backup to a file, signed updates
    that it looks for every hour and that you install from its pages (the hourly check never installs).
 3. **What it does not do** (said plainly, not hidden): Zigbee only (no Wi-Fi devices, no cloud integrations);

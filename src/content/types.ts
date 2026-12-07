@@ -37,8 +37,7 @@ export type IconName =
   | "usb"
   | "wifi"
   | "link"
-  | "hard-drive-download"
-  | "activity";
+  | "hard-drive-download";
 
 export interface Link {
   label: string;
