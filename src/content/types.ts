@@ -90,6 +90,12 @@ export interface SiteCopy {
     /** The words of the title that wear the accent colour; must appear in title. */
     titleAccent: string;
     lead: string;
+    /** The two ways in, at the top of the page (spec 006): Sowel on a server, Solite in a dongle. */
+    choices: {
+      label: string;
+      items: { kind: "server" | "dongle"; title: string; body: string; badge?: string; link: Link }[];
+    };
+    /** The Docker install, shown by the Install section. */
     install: { label: string; command: string; copy: string; copied: string; note: string };
     ctas: { primary: Link; secondary: Link };
     film: { src: string; poster: string; label: string; play: string; duration: string; fallback: string; fallbackLink: string };

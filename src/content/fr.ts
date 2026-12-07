@@ -55,6 +55,13 @@ export const fr: SiteCopy = {
     title: "Sowel prend soin de votre maison.",
     titleAccent: "votre maison",
     lead: "Une maison plus confortable et plus économe, sans rien programmer. Vous décrivez vos pièces et leurs équipements, puis vous y posez des automatismes éprouvés, prêts à l'emploi.",
+    choices: {
+      label: "Deux façons de l'installer",
+      items: [
+        { kind: "server", title: "Sur votre serveur", body: "Toute la maison, avec Docker, en une ligne de commande.", link: { label: "Installer Sowel", href: "#install" } },
+        { kind: "dongle", title: "Dans un dongle", badge: "Aperçu", body: "Une dépendance ou une petite maison, sans serveur, dans un dongle Zigbee.", link: { label: "Découvrir Solite", href: withBase("/fr/solite/") } },
+      ],
+    },
     install: {
       label: "Installation avec Docker, en une ligne",
       command: "curl -fsSL https://raw.githubusercontent.com/mchacher/sowel/main/scripts/install.sh | sh",

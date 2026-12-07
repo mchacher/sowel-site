@@ -422,3 +422,15 @@ export function checkSoliteLink(html, { href, current = false }) {
     p.push(current ? "the Solite link is not marked current" : "the Solite link is marked current");
   return p;
 }
+
+/** The hero's two ways in (spec 006): a server and a dongle, each one link, in that order. */
+export function checkHeroChoices(html) {
+  const list = /<ul\b[^>]*\bdata-hero-choices\b[^>]*>([\s\S]*?)<\/ul>/i.exec(html);
+  if (!list) return ["no choices in the hero"];
+  const kinds = [...list[1].matchAll(/<a\b[^>]*\bdata-choice="([a-z]+)"/gi)]
+    .map((m) => m[1])
+    .join(",");
+  return kinds === "server,dongle"
+    ? []
+    : [`expected the hero choices server,dongle, found ${kinds || "none"}`];
+}

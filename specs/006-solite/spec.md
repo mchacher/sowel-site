@@ -54,6 +54,14 @@ This spec makes the site present the three, and gives Solite a page of its own. 
 
 ## Functional requirements
 
+### The hero's two ways in
+
+The hero no longer shows the Docker command (it spoke of Sowel on a server only, before the visitor had a choice;
+the maintainer, 2026-12-07). In its place, under the promise and above the film, two tiles, each one link:
+« Sur votre serveur » (the whole home, with Docker; leads to the Install section, which keeps the command) and
+« Dans un dongle », with the « Aperçu » badge (an annex or a small home, no server; leads to the Solite page). The
+link to the manual stays under them.
+
 ### The « Three ways » section on the home page
 
 - Placed right after the hero, before « The model ». Anchor `#ways`, listed first in the section nav (the dots and

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkPage, checkSoliteLink, checkWays } from "./lib/html.mjs";
+import { checkHeroChoices, checkPage, checkSoliteLink, checkWays } from "./lib/html.mjs";
 
 const good = `<html lang="en"><head><title>T</title>
 <meta name="description" content="A description that is long enough to count.">
@@ -587,4 +587,12 @@ test("the header's Solite link: present, right target, current only on its page"
     checkSoliteLink(a, { href: "/fr/solite/", current: true })[0].includes("not marked current"),
   );
   assert.ok(checkSoliteLink(a, { href: "/en/solite/" })[0].includes("points at /fr/solite/"));
+});
+
+test("the hero offers a server then a dongle, and nothing else", () => {
+  const hero = (kinds) =>
+    `<ul class="choices" data-hero-choices>${kinds.map((k) => `<li><a href="#" data-choice="${k}">${k}</a></li>`).join("")}</ul>`;
+  assert.deepEqual(checkHeroChoices(hero(["server", "dongle"])), []);
+  assert.ok(checkHeroChoices(hero(["server"]))[0].includes("found server"));
+  assert.deepEqual(checkHeroChoices("<section></section>"), ["no choices in the hero"]);
 });

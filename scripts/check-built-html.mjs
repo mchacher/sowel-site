@@ -21,6 +21,7 @@ import {
   checkPage,
   checkPathStep,
   checkSitemap,
+  checkHeroChoices,
   checkSoliteLink,
   checkWays,
 } from "./lib/html.mjs";
@@ -77,6 +78,7 @@ for (const lang of ["en", "fr"]) {
   const html = readFileSync(file, "utf8");
   report(file, checkPage(html, { lang }));
   report(file, checkWays(html));
+  report(file, checkHeroChoices(html));
   common(file, html, lang);
 }
 // The Solite page (spec 006).
