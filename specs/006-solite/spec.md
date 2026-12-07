@@ -88,8 +88,9 @@ In this order:
    Dongle Max, about 43 $ (see « Facts and sources »). A screenshot of Solite's home page.
 2. **What it does today**: you join it to Wi-Fi from your phone, or plug in an Ethernet cable; you pair Zigbee
    devices from its pages; it proposes the equipment type of each, and the recipes that fit each room; you accept
-   them. Sowel's recipes (motion light, switch light, schedule, presence thermostat and heater, state watch) run in
-   the dongle, with its modes and a dashboard. Local accounts with a password, a full backup to a file, signed updates
+   them (one card: the recipes are Sowel's, and proposed; the maintainer, 2026-12-07). Sowel's recipes run in
+   the dongle, with its modes and a dashboard. It watches itself: too many restarts put it in safe mode, its pages say why. Local accounts with a password, a
+   full backup to a file, signed updates
    that it looks for every hour and that you install from its pages (the hourly check never installs).
 3. **What it does not do** (said plainly, not hidden): Zigbee only (no Wi-Fi devices, no cloud integrations);
    standard Zigbee devices and a list of tested models, not all of Zigbee; 24 hours of history for at most 8

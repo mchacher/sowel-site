@@ -415,8 +415,8 @@ export const en: SiteCopy = {
       items: [
         { icon: "wifi", title: "On your network in minutes", body: "It joins your Wi-Fi from your phone, or takes an Ethernet cable." },
         { icon: "radio", title: "Your Zigbee devices", body: "You pair sensors, plugs, switches and bulbs from its pages. It recognises each one and proposes the right equipment type." },
-        { icon: "sparkles", title: "Recipes it proposes", body: "Place an equipment in its room: Solite proposes the recipes that fit it, and you accept them." },
-        { icon: "chef-hat", title: "Sowel's recipes", body: "Motion light, switch light, schedule, presence thermostat and heater, state watch: Sowel's own recipes, inside the dongle." },
+        { icon: "chef-hat", title: "Sowel's recipes, proposed", body: "Place an equipment in its room: Solite proposes the Sowel recipes that fit it (motion light, schedule, presence thermostat...), and you accept them." },
+        { icon: "activity", title: "It watches itself", body: "If it restarts too often, it goes into safe mode: its automations stop, its pages stay open and say why." },
         { icon: "sun-moon", title: "Modes and a dashboard", body: "Its modes, its dashboard and its rooms, in the browser of your computer or your phone." },
         { icon: "shield-check", title: "Backed up, up to date", body: "Accounts with a password, a full backup to a file, and signed updates: it looks for them every hour, you install them from its pages." },
       ],

@@ -415,8 +415,8 @@ export const fr: SiteCopy = {
       items: [
         { icon: "wifi", title: "Sur votre réseau en quelques minutes", body: "Il rejoint votre Wi-Fi depuis votre téléphone, ou se branche sur un câble Ethernet." },
         { icon: "radio", title: "Vos appareils Zigbee", body: "Vous associez capteurs, prises, interrupteurs et ampoules depuis ses pages. Il reconnaît chacun et propose le bon type d'équipement." },
-        { icon: "sparkles", title: "Des recettes proposées", body: "Placez un équipement dans sa pièce\u00a0: Solite propose les recettes qui lui conviennent, et vous les acceptez." },
-        { icon: "chef-hat", title: "Les recettes de Sowel", body: "Lumière sur présence, interrupteur, programmation, thermostat et chauffage sur présence, surveillance d'état\u00a0: les recettes de Sowel, dans le dongle." },
+        { icon: "chef-hat", title: "Les recettes de Sowel, proposées", body: "Placez un équipement dans sa pièce\u00a0: Solite propose les recettes de Sowel qui lui conviennent (lumière sur présence, programmation, thermostat sur présence...), et vous les acceptez." },
+        { icon: "activity", title: "Il se surveille", body: "S'il redémarre trop souvent, il passe en mode sans échec\u00a0: ses automatismes s'arrêtent, ses pages restent ouvertes et disent pourquoi." },
         { icon: "sun-moon", title: "Modes et tableau de bord", body: "Ses modes, son tableau de bord et ses pièces, dans le navigateur de votre ordinateur ou de votre téléphone." },
         { icon: "shield-check", title: "Sauvegardé, à jour", body: "Des comptes protégés par mot de passe, une sauvegarde complète dans un fichier, et des mises à jour signées\u00a0: il les cherche toutes les heures, vous les installez depuis ses pages." },
       ],
