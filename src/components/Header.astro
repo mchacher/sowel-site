@@ -5,6 +5,7 @@ import Icon from "./Icon.astro";
 import { withBase } from "../lib/url";
 import { indexPath, menuLinks } from "../content/articles/index.ts";
 import { tutorialLinks } from "../content/tutorials/index.ts";
+import { guideLinks, guideIndexPath } from "../content/solite-guide/index.ts";
 
 interface Props {
   copy: SiteCopy;
@@ -24,13 +25,21 @@ const arts = menuLinks(copy.lang);
 const index = indexPath(copy.lang);
 // The tutorials (spec 005), all of them, in reading order.
 const tuts = tutorialLinks(copy.lang);
+// The Solite guide (spec 008): its index, then its pages in reading order.
+const guideIndex = guideIndexPath(copy.lang);
+const guide = guideLinks(copy.lang);
 // Two levels (spec 005): the rail names the groups, the pane shows one. It opens on the group of the current page.
 const groups = [
   { id: "articles", label: docs.articles, icon: "newspaper" as const },
   ...(tuts.length ? [{ id: "tutorials", label: docs.tutorials, icon: "graduation-cap" as const }] : []),
   { id: "manual", label: docs.manual, icon: "book-open" as const },
+  { id: "solite", label: docs.solite, icon: "usb" as const },
 ];
-const activeGroup = tuts.some((t) => t.path === inner?.current) ? "tutorials" : "articles";
+const activeGroup = tuts.some((t) => t.path === inner?.current)
+  ? "tutorials"
+  : inner?.current === guideIndex || guide.some((g) => g.path === inner?.current)
+    ? "solite"
+    : "articles";
 // The section links, without « Three ways »: it sits right under the hero, and the header has no room for it once
 // the Solite link is there (spec 006). The section nav keeps it.
 const sectionLinks = copy.nav.links.filter((l) => l.href !== "#ways");
@@ -150,6 +159,33 @@ const readingTime = (n: number) => copy.articlePage.readingTime.replace("{n}", S
               ))
             }
           </ul>
+          </section>
+          <section class="docs__sec" id="docs-sec-solite" data-docs-sec="solite">
+            <p class="docs__group" id="docs-g-solite">{docs.solite}</p>
+            <ul class="docs__list" aria-labelledby="docs-g-solite">
+              <li>
+                <a class="docs__item docs__item--article" href={withBase(guideIndex)} aria-current={inner?.current === guideIndex ? "page" : undefined} data-docs-guide>
+                  <span class="docs__medal" aria-hidden="true">
+                    <Icon name="usb" class="icon docs__icon" />
+                  </span>
+                  <span class="docs__text">
+                    <span class="docs__title">{docs.guideAll}</span>
+                  </span>
+                </a>
+              </li>
+              {guide.map((a) => (
+                <li>
+                  <a class="docs__item" href={a.href} aria-current={inner?.current === a.path ? "page" : undefined} data-docs-guide>
+                    <span class="docs__medal" aria-hidden="true">
+                      <Icon name="book-open" class="icon docs__icon" />
+                    </span>
+                    <span class="docs__text">
+                      <span class="docs__title">{a.title}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
           </div>
         </nav>
@@ -579,7 +615,8 @@ const readingTime = (n: number) => copy.articlePage.readingTime.replace("{n}", S
   }
   .docs--tabs [data-active="articles"] [data-docs-sec="articles"],
   .docs--tabs [data-active="tutorials"] [data-docs-sec="tutorials"],
-  .docs--tabs [data-active="manual"] [data-docs-sec="manual"] {
+  .docs--tabs [data-active="manual"] [data-docs-sec="manual"],
+  .docs--tabs [data-active="solite"] [data-docs-sec="solite"] {
     display: block;
   }
   /* In the pane, the group's name is the rail's job: it stays for screen readers only. */

@@ -34,10 +34,12 @@ export const fr: SiteCopy = {
     github: { label: "GitHub", href: REPO },
     docs: {
       label: "Docs",
-      menu: "Articles, tutoriels et manuel",
+      menu: "Articles, tutoriels, Solite et manuel",
       articles: "Articles",
       all: "Tous les articles",
       tutorials: "Tutoriels",
+      solite: "Solite",
+      guideAll: "Guide de Solite",
       manual: "Manuel",
       links: [
         { icon: "rocket", title: "Premiers pas", body: "Installer Sowel et ajouter vos premiers appareils", href: `${DOCS}user/getting-started/` },
@@ -400,6 +402,7 @@ export const fr: SiteCopy = {
       lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: un dongle, alimenté en USB ou en PoE, et c'est tout.",
       dongle: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
       note: "Solite est en aperçu\u00a0: il fonctionne aujourd'hui, mais son installation demande encore un terminal.",
+      quickStart: { label: "Démarrage rapide, en 20 minutes environ", href: withBase("/fr/solite/guide/demarrage-rapide/") },
       image: {
         src: withBase("/img/fr/solite/home.webp"),
         alt: "Le tableau de bord de Solite dans le navigateur\u00a0: les équipements d'un garage et d'un atelier, et leur état en direct.",
@@ -470,6 +473,11 @@ export const fr: SiteCopy = {
       title: "Vos données restent chez vous",
       body: "Pas de cloud Sowel, pas de télémétrie, pas de compte en ligne. À l'extérieur, Solite ne lit que l'heure, et sur GitHub ses nouvelles versions et le catalogue de ses recettes.",
     },
+    guide: {
+      title: "Le guide de Solite",
+      body: "Un démarrage rapide d'environ vingt minutes, puis une page pour chaque partie de la vie avec le dongle\u00a0: appareils, recettes, sauvegarde, lien avec Sowel, et que faire quand quelque chose ne va pas.",
+      link: { label: "Ouvrir le guide", href: withBase("/fr/solite/guide/") },
+    },
   },
   footer: {
     tagline: "Sowel prend soin de votre maison.",
@@ -490,6 +498,19 @@ export const fr: SiteCopy = {
     callout: { tip: "Astuce", warn: "Attention", note: "Bon à savoir" },
     copy: "Copier",
     copied: "Copié",
+  },
+  guidePage: { eyebrow: "Solite", breadcrumb: "Guide de Solite", toc: "Sur cette page" },
+  guideIndex: {
+    meta: {
+      title: "Guide de Solite | Sowel",
+      description: "Installer et faire vivre Solite, Sowel dans un dongle Zigbee\u00a0: un démarrage rapide d'environ vingt minutes, puis une page pour chaque partie de la vie du boîtier.",
+    },
+    eyebrow: "Guide de Solite",
+    title: "Solite, du dongle à une maison qui tourne",
+    lead: "Écrit pour quelqu'un qui n'est pas développeur. Commencez par le démarrage rapide, puis revenez à la page dont vous avez besoin.",
+    quick: { tag: "Commencez ici", duration: "Environ 20 minutes", cta: "Ouvrir le démarrage rapide" },
+    others: "La suite du guide",
+    read: "Lire la page",
   },
   articlePage: {
     eyebrow: "Article",

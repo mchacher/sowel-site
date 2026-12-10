@@ -596,3 +596,80 @@ test("the hero offers a server then a dongle, and nothing else", () => {
   assert.ok(checkHeroChoices(hero(["server"]))[0].includes("found server"));
   assert.deepEqual(checkHeroChoices("<section></section>"), ["no choices in the hero"]);
 });
+
+// Spec 008: the Solite guide makes a group of its own in the Docs menu, and has an index and pages.
+import { checkGuideIndex, checkGuidePage } from "./lib/html.mjs";
+
+const withGuide = (html, paths, current) =>
+  html.replace(
+    `</nav>`,
+    `<section><p class="docs__group">Solite</p><ul>` +
+      paths
+        .map(
+          (t) =>
+            `<li><a class="docs__item" href="${t}" data-docs-guide${t === current ? ' aria-current="page"' : ""}><span>Page</span></a></li>`,
+        )
+        .join("") +
+      `</ul></section></nav>`,
+  );
+const GUIDE = ["/en/solite/guide/", "/en/solite/guide/quick-start/", "/en/solite/guide/everyday/"];
+
+test("a Docs menu with the Solite guide group: no problem, the current page is marked", () => {
+  assert.deepEqual(checkDocsMenu(withGuide(menu(), GUIDE), opts({ guide: GUIDE })), []);
+  assert.deepEqual(
+    checkDocsMenu(withGuide(menu(), GUIDE, GUIDE[2]), opts({ guide: GUIDE, current: GUIDE[2] })),
+    [],
+  );
+});
+
+test("a Docs menu missing a guide page, its group or the current mark is reported", () => {
+  assert.ok(
+    checkDocsMenu(withGuide(menu(), GUIDE.slice(0, 2)), opts({ guide: GUIDE })).some((m) =>
+      m.includes("0 times to /en/solite/guide/everyday/"),
+    ),
+  );
+  assert.ok(
+    checkDocsMenu(menu(), opts({ guide: GUIDE })).some((m) => m.includes("2 named groups, not 3")),
+  );
+  assert.ok(
+    checkDocsMenu(withGuide(menu(), GUIDE), opts({ guide: GUIDE, current: GUIDE[1] })).some((m) =>
+      m.includes("current Solite guide page is not marked"),
+    ),
+  );
+});
+
+const gindex = (quick, entries) =>
+  `<a href="/en/solite/">Solite</a><a href="${quick}" data-guide-quick="${quick}">Go</a>` +
+  entries.map((e) => `<a href="${e}" data-guide-entry="${e}">E</a>`).join("");
+
+test("a guide index with the quick start card and the other pages in order: no problem", () => {
+  const pages = ["/en/solite/guide/a/", "/en/solite/guide/b/", "/en/solite/guide/c/"];
+  assert.deepEqual(
+    checkGuideIndex(gindex(pages[0], pages.slice(1)), { pages, index: "/en/solite/guide/" }),
+    [],
+  );
+  const wrong = checkGuideIndex(gindex(pages[0], [pages[2], pages[1]]), {
+    pages,
+    index: "/en/solite/guide/",
+  });
+  assert.ok(wrong.some((m) => m.includes("not the pages in order")));
+  assert.ok(
+    checkGuideIndex(gindex(pages[1], pages.slice(1)), { pages, index: "/en/solite/guide/" }).some(
+      (m) => m.includes("quick start card"),
+    ),
+  );
+});
+
+test("a guide page needs the breadcrumb to the index", () => {
+  assert.deepEqual(
+    checkGuidePage('<a href="/en/solite/guide/" data-crumb-guide>Guide</a>', {
+      index: "/en/solite/guide/",
+    }),
+    [],
+  );
+  assert.ok(
+    checkGuidePage("<p>x</p>", { index: "/en/solite/guide/" }).some((m) =>
+      m.includes("no breadcrumb"),
+    ),
+  );
+});

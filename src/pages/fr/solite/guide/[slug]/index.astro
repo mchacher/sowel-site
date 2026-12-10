@@ -1,0 +1,17 @@
+---
+import ArticlePage from "../../../../../components/ArticlePage.astro";
+import { fr } from "../../../../../content/fr";
+import { guide, slugOf } from "../../../../../content/solite-guide/index.ts";
+import type { Article } from "../../../../../content/articles/types";
+
+// One page per entry of the Solite guide (spec 008), at /fr/solite/guide/<slug>/.
+export function getStaticPaths() {
+  return guide.map((g) => ({ params: { slug: slugOf(g.fr) }, props: { article: g.fr } }));
+}
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+---
+
+<ArticlePage copy={fr} article={article} />

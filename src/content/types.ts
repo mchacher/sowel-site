@@ -75,6 +75,10 @@ export interface SiteCopy {
       all: string;
       /** The heading of the tutorials group (spec 005); the entries come from src/content/tutorials/index.ts. */
       tutorials: string;
+      /** The heading of the Solite group (spec 008); the entries come from src/content/solite-guide/index.ts. */
+      solite: string;
+      /** The first row of the Solite group: the guide's index page. */
+      guideAll: string;
       /** The heading of the manual group. */
       manual: string;
       /** The manual's entries, on docs.sowel.org in the language of the page. */
@@ -228,6 +232,21 @@ export interface SiteCopy {
     copy: string;
     copied: string;
   };
+  /** The interface around a page of the Solite guide (spec 008), where it differs from a tutorial's. */
+  guidePage: { eyebrow: string; breadcrumb: string; toc: string };
+  /** The index page of the Solite guide (spec 008). */
+  guideIndex: {
+    meta: { title: string; description: string };
+    eyebrow: string;
+    title: string;
+    lead: string;
+    /** The card of the quick start, set apart: its tag, its duration phrase and its call. */
+    quick: { tag: string; duration: string; cta: string };
+    /** The heading of the other pages. */
+    others: string;
+    /** The call at the foot of each entry. */
+    read: string;
+  };
   /** The interface around an article (spec 002): its words stay in src/content/articles/. */
   articlePage: {
     /** The small tag above the title. */
@@ -283,6 +302,8 @@ export interface SolitePage {
     lead: string;
     dongle: { name: string; price: string; source: string };
     note: string;
+    /** The quick start of the guide (spec 008), linked from the head. */
+    quickStart: Link;
     image: Img;
     windowTitle: string;
   };
@@ -315,4 +336,6 @@ export interface SolitePage {
     note: string;
   };
   privacy: { title: string; body: string };
+  /** The guide (spec 008): a closing block that leads to its index. */
+  guide: { title: string; body: string; link: Link };
 }

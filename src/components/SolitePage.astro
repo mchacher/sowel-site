@@ -53,6 +53,10 @@ const jsonLd = {
             <span class="sol__source">({s.head.dongle.source})</span>
           </p>
           <p class="sol__note">{s.head.note}</p>
+          <a class="sol__more" href={s.head.quickStart.href} data-solite-quickstart>
+            {s.head.quickStart.label}
+            <Icon name="arrow-right" class="icon" />
+          </a>
         </div>
         <ProductWindow title={s.head.windowTitle} image={s.head.image} eager />
       </div>
@@ -141,6 +145,14 @@ const jsonLd = {
           <a class="btn btn--ghost" href={s.install.secondary.href}>{s.install.secondary.label}</a>
         </div>
         <p class="sol__note">{s.install.note}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container sol__guide">
+        <h2 class="sol__guide-title">{s.guide.title}</h2>
+        <p>{s.guide.body}</p>
+        <a class="btn btn--ghost" href={s.guide.link.href} data-solite-guide>{s.guide.link.label}</a>
       </div>
     </section>
 
@@ -298,6 +310,24 @@ const jsonLd = {
     display: grid;
     gap: 6px;
     font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+  .sol__guide {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    max-width: 44rem;
+  }
+  .sol__guide-title {
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-strong);
+  }
+  .sol__guide p {
+    font-size: 1.0625rem;
     line-height: 1.55;
     color: var(--text-2);
   }
