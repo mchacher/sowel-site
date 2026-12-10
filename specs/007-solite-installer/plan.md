@@ -1,0 +1,34 @@
+# Spec 007: Solite installer, plan
+
+1. `solite-release.json` pinned to Solite 0.14.4; `fetch-solite-release.mjs` and its test; `build` runs it;
+   `public/solite/` git-ignored.
+2. `src/lib/solite-flash/` and `scripts/solite-flash.test.mjs` (tests first, with `FakeDongle`).
+3. `EsptoolDongle` over `esptool-js`; the page, its copy (English, then French), routes, sitemap; spec 006's badge
+   and install section.
+4. `npm run validate`; screenshots of the page (desktop and phone, light and dark; a browser without Web Serial).
+5. `scripts/hw/solite-dongle.mjs` on the debug dongle (granted 2026-12-10): the whole sequence, the box back as it
+   was. The result written in this plan's « Hardware run » below.
+6. Agent review, PR. Merge once CI is green and step 5 passed.
+
+## Test plan
+
+| Module                     | Scenario                                                           | Expected                                         |
+| -------------------------- | ------------------------------------------------------------------ | ------------------------------------------------ |
+| `fetch-solite-release`     | a file of the wrong size or hash                                   | refused, nothing left in `public/solite/`        |
+| `partitions`               | Solite's table; an empty flash (`0xFF`); a table without `storage` | entries; none; « Another firmware »              |
+| `appdesc`, `otadata`       | Solite 0.14.4's image; otadata erased; slot 1 with the higher seq  | `solite`, `0.14.4`; `ota_0`; `ota_1`             |
+| `identify`                 | revision 1; 4 MB flash; `ABS_DONE_1`; `FLASH_CRYPT_CNT` = 1 and 3  | unfit, each with its reason; 3 is unfit, 2 is ok |
+| `plan`                     | Solite dongle, same table / other table; Empty; Another, no copy   | repair / refused with the way; install / refused |
+| `actions.copy`             | stub MD5 differs from the read                                     | fails, no file offered                           |
+| `actions.repair`           | tables equal                                                       | `storage` bytes untouched, image written         |
+| `actions.install`          | no copy, box not ticked; Solite dongle                             | refused; refused                                 |
+| `actions.restore`          | 16 MB − 1 byte; MAC in the name differs                            | refused; needs the confirmation                  |
+| page                       | release hash mismatch                                              | every write refused                              |
+| `check-built-html`         | built site                                                         | both installer pages, hreflang, sitemap pair     |
+| `check-external-requests`  | built site with the esptool bundle                                 | no request to another host                       |
+| By hand (Playwright)       | Chrome without a port; a browser without `navigator.serial`        | the connect step; the R1 message                 |
+| `hw/solite-dongle` (debug) | identify, copy, repair, reinstall, put back, identify              | each step passes; the box as before              |
+
+## Hardware run
+
+Filled in by step 5.
