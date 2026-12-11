@@ -31,4 +31,15 @@
 
 ## Hardware run
 
-Filled in by step 5.
+Step 5 is split. The script `scripts/hw/solite-dongle.mjs` has the whole sequence behind flags (`--identify`,
+`--copy <out>`, `--repair`, `--reinstall`, `--restore <file>`; each write also needs `--yes-write`), with a boot check
+on the serial log after each write.
+
+Read-only part, 2026-12-11, debug dongle (`/dev/cu.usbserial-20130`):
+
+- `--identify`: ESP32 revision v3.1, MAC 20:50:0d:b5:a4:2c, 16 MB, secure boot off, flash encryption off, fit, runs
+  Solite 0.14.4 (slot ota_1, read through otadata, whose CRC check passed on the real record).
+- `--copy`: one 16 MB read at 921600 baud (about 3 minutes), the read matched the stub's MD5, saved outside the
+  repository. Its partition table equals the release image's, so « Repair, keeping the home » is allowed.
+
+The write sequence (repair, reinstall, put back) is run separately; its result goes here.
