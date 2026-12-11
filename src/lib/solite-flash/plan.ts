@@ -1,4 +1,4 @@
-// What the page may offer, and why not (spec 007 R5, R8, R10 to R13). Pure: the page renders its answer and
+// What the page may offer, and why not (spec 007 R5, R7b, R8, R10 to R13). Pure: the page renders its answer and
 // `actions.ts` asks it again before every write, so the page is not the only guard.
 import type { Identity } from "./identify.ts";
 import type { ReleaseImage } from "./image.ts";
@@ -7,9 +7,8 @@ import { findPartition, parsePartitionTable } from "./partitions.ts";
 export type Refusal =
   | "unfit" // R5: the dongle is not fit, see identity.unfit
   | "noImage" // R14: the release's image is missing or its SHA-256 does not match
-  | "needsCopy" // R8, R12: a copy taken first
+  | "needsCopy" // R7b: a copy of the dongle as it is now, on disk, taken first
   | "needsConfirmation" // R12: the loss of the home not confirmed
-  | "needsTick" // R8: no copy, and « I do not need a way back » not ticked
   | "isSolite" // R8: install is not for a Solite dongle
   | "notSolite" // R10, R12: repair and reinstall are for a Solite dongle
   | "tableDiffers" // R11: the home cannot be kept
@@ -21,10 +20,8 @@ export interface PlanInput {
   identity: Identity;
   /** null when the release's image is not loaded or failed its check. */
   image: ReleaseImage | null;
-  /** A checked copy of this dongle (same MAC) taken in this session. */
+  /** R7: a checked copy of this dongle, on disk, from this connection, with no write since. */
   copyTaken: boolean;
-  /** « I do not need a way back to this firmware ». */
-  noWayBackTicked: boolean;
 }
 
 export interface Plan {
@@ -45,7 +42,7 @@ export function sameTable(a: Uint8Array, b: Uint8Array): boolean {
   return true;
 }
 
-export function plan({ identity, image, copyTaken, noWayBackTicked }: PlanInput): Plan {
+export function plan({ identity, image, copyTaken }: PlanInput): Plan {
   if (identity.unfit.length > 0) {
     const refused = no("unfit");
     return { copy: refused, install: refused, repair: refused, reinstall: refused, restore: refused };
@@ -54,7 +51,8 @@ export function plan({ identity, image, copyTaken, noWayBackTicked }: PlanInput)
 
   const withImage = (a: Allowed): Allowed => (image ? a : no("noImage"));
 
-  const install = solite ? no("isSolite") : copyTaken || noWayBackTicked ? yes : no("needsTick");
+  // R7b: no tick skips the copy; an "Empty" dongle may be a cut-off write with its home still in `storage`.
+  const install = solite ? no("isSolite") : copyTaken ? yes : no("needsCopy");
 
   let repair: Allowed = yes;
   if (!solite) repair = no("notSolite");
@@ -71,6 +69,6 @@ export function plan({ identity, image, copyTaken, noWayBackTicked }: PlanInput)
     install: withImage(install),
     repair: withImage(repair),
     reinstall: withImage(reinstall),
-    restore: yes,
+    restore: copyTaken ? yes : no("needsCopy"),
   };
 }

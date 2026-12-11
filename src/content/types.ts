@@ -309,10 +309,12 @@ export interface SoliteInstallerPage {
     unfit: string;
     reasons: { notEsp32: string; oldRevision: string; flashSize: string; secureBoot: string; flashEncryption: string };
   };
-  copy: { title: string; lead: string; button: string; done: string; kept: string };
+  copy: { title: string; lead: string; button: string; done: string; kept: string; notSaved: string; saveFailed: string; noPicker: string };
+  /** R17: the closed block that holds esptool's log. */
+  details: { summary: string };
   act: {
     title: string;
-    install: { title: string; body: string; tick: string; button: string };
+    install: { title: string; body: string; button: string };
     repair: { title: string; body: string; copyTick: string; button: string };
     reinstall: { title: string; body: string; confirm: string; button: string };
     restore: { title: string; body: string; file: string; otherDongle: string; button: string };
@@ -322,7 +324,6 @@ export interface SoliteInstallerPage {
     unfit: string;
     noImage: string;
     needsCopy: string;
-    needsTick: string;
     needsConfirmation: string;
     isSolite: string;
     notSolite: string;
@@ -341,6 +342,9 @@ export interface SoliteInstallerPage {
     next: Link;
     failed: string;
     again: string;
+    stalled: string;
+    errorMd5: string;
+    errorNoData: string;
   };
   /** Every sentence a screen reader hears when the page changes state. */
   live: { connected: string; copyDone: string };

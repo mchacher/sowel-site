@@ -3,7 +3,7 @@
 //
 //   --identify                 read only: chip, revision, MAC, flash, firmware, guards
 //   --copy <out>               read only: the whole 16 MB, checked, saved to <out> (a folder, or a file name)
-//   --with-copy <file>         tell the run that <file> is a checked copy of this dongle (for --reinstall)
+//   --with-copy <file>         take a fresh copy into <file> in the same connection first (for --reinstall, --restore; R7b)
 //   --repair                   write the release image, keeping the home            (needs --yes-write)
 //   --reinstall                erase everything, write the release image             (needs --yes-write, a copy)
 //   --restore <file>           write a 16 MB copy over the whole flash               (needs --yes-write)
@@ -25,6 +25,9 @@ import {
   reinstall,
   restore,
   Refused,
+  commitCopy,
+  newConnection,
+  newSession,
 } from "../../src/lib/solite-flash/actions.ts";
 
 // esptool-js prints its transport trace lines on the console; they are noise here.
@@ -167,7 +170,7 @@ async function release() {
   });
 }
 
-const session = { copy: null };
+const session = newSession();
 let failed = false;
 
 async function afterWrite(label, expectSolite) {
@@ -182,6 +185,22 @@ async function afterWrite(label, expectSolite) {
     failed = true;
     console.log(r.log.split("\n").slice(-25).join("\n"));
   }
+}
+
+/** Reads a copy of the connected dongle and writes it to `out` (a file or a folder); it counts (R7) once on disk. */
+async function takeCopy(d, out) {
+  newConnection(session);
+  const c = await copy(d, new Date(), session, progress);
+  let target = out;
+  try {
+    if (statSync(out).isDirectory()) target = join(out, c.name);
+  } catch {
+    mkdirSync(dirname(out), { recursive: true });
+  }
+  if (target.startsWith(root)) die("the copy may hold credentials: save it outside the repository");
+  writeFileSync(target, c.data, { mode: 0o600 });
+  commitCopy(session, c);
+  console.log(`copy saved: ${target} (${c.data.length} bytes)`);
 }
 
 async function step(label, fn) {
@@ -212,33 +231,16 @@ try {
   }
   if (value("--copy")) {
     await step("copy", async (d) => {
-      const c = await copy(d, new Date(), progress);
-      const out = value("--copy");
-      let target = out;
-      try {
-        if (statSync(out).isDirectory()) target = join(out, c.name);
-      } catch {
-        mkdirSync(dirname(out), { recursive: true });
-      }
-      if (target.startsWith(root))
-        die("the copy may hold credentials: save it outside the repository");
-      writeFileSync(target, c.data, { mode: 0o600 });
-      session.copy = c;
-      console.log(`copy saved: ${target} (${c.data.length} bytes)`);
+      await takeCopy(d, value("--copy"));
       await d.reset();
     });
-  }
-  if (value("--with-copy")) {
-    const f = value("--with-copy");
-    if (statSync(f).size !== 0x1000000) die("--with-copy: not 16 MB");
-    session.copy = { mac: null, name: f, data: new Uint8Array(0) };
   }
   if (flag("--repair")) {
     const image = await release();
     await step("repair, keeping the home", async (d) => {
       const before = await identify(d);
       describe(before);
-      await repair(d, image, { onProgress: progress });
+      await repair(d, image, session, { onProgress: progress });
     });
     await afterWrite("repair", true);
     await step("identify", async (d) => {
@@ -249,8 +251,7 @@ try {
   if (flag("--reinstall")) {
     const image = await release();
     await step("reinstall, erasing the home", async (d) => {
-      const id = await identify(d);
-      if (session.copy && session.copy.mac === null) session.copy.mac = id.mac.replace(/:/g, "");
+      if (value("--with-copy")) await takeCopy(d, value("--with-copy")); // R7b: a fresh copy, in this connection
       await reinstall(d, image, session, true, { onProgress: progress });
     });
     await afterWrite("reinstall", true);
@@ -258,9 +259,11 @@ try {
   if (value("--restore")) {
     const file = value("--restore");
     await step("restore a copy", async (d) => {
+      if (value("--with-copy")) await takeCopy(d, value("--with-copy")); // R7b
       await restore(
         d,
         { name: file, data: new Uint8Array(readFileSync(file)) },
+        session,
         flag("--confirm-other-mac"),
         { onProgress: progress },
       );

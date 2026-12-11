@@ -539,14 +539,16 @@ export const en: SiteCopy = {
       lead: "A copy is the whole 16 MB of the dongle in one file: the way back to what runs on it now, its original firmware included. Keep the file private, it may hold your Wi-Fi password and your accounts.",
       button: "Save a copy (16 MB)",
       done: "Copy saved as {name}.",
-      kept: "The page keeps the copy in memory until you leave it.",
+      kept: "It counts for this connection only, and stops counting after the next write to the dongle.",
+      notSaved: "The copy was not saved, so it does not count. Click the button to save it again.",
+      saveFailed: "The copy could not be saved: {error}. It does not count. Click the button to try again.",
+      noPicker: "This browser cannot save a file from this page, so no copy can be taken. Use Chrome or Edge.",
     },
     act: {
       title: "What to do",
       install: {
         title: "Install Solite",
-        body: "Erases the whole flash and writes Solite {version}.",
-        tick: "I do not need a way back to this firmware",
+        body: "Erases the whole flash and writes Solite {version}. A copy saved first is needed.",
         button: "Install Solite",
       },
       repair: {
@@ -563,7 +565,7 @@ export const en: SiteCopy = {
       },
       restore: {
         title: "Put a copy back",
-        body: "Writes a copy of 16 MB over the whole flash, the dongle's original firmware included.",
+        body: "Writes a copy of 16 MB over the whole flash, the dongle's original firmware included. A copy of the dongle as it is now, saved first, is needed.",
         file: "Copy file",
         otherDongle: "This copy is named after another dongle ({mac}). I want to write it to this one.",
         button: "Put the copy back",
@@ -572,8 +574,7 @@ export const en: SiteCopy = {
     refusals: {
       unfit: "This dongle is not fit.",
       noImage: "The image of Solite is not loaded and checked.",
-      needsCopy: "Save a copy first.",
-      needsTick: "Save a copy first, or tick the box.",
+      needsCopy: "Save a copy of the dongle as it is now first. A copy from before a write, or from another connection, does not count.",
       needsConfirmation: "Tick the box to go on.",
       isSolite: "This dongle already runs Solite: repair it, or reinstall it.",
       notSolite: "This dongle does not run Solite.",
@@ -610,9 +611,13 @@ export const en: SiteCopy = {
       restore: { title: "The copy is back on the dongle", body: "The dongle restarts on what the copy held." },
       next: { label: "The first start, in Solite's README", href: `${SOLITE_REPO}#readme` },
       failed: "It did not work: {error}.",
+      stalled: "Nothing moved for 30 seconds, so the page stopped. Unplug the dongle, plug it back in and connect again. It can always be written again.",
+      errorMd5: "what the dongle holds does not match what was written",
+      errorNoData: "the dongle did not answer",
       again: "The dongle can always be written again: unplug it, hold its button, plug it back in and connect.",
     },
     live: { connected: "Dongle connected.", copyDone: "Copy saved." },
+    details: { summary: "Details for a bug report" },
   },
   footer: {
     tagline: "Sowel looks after your home.",

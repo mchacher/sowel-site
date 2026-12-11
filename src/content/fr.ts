@@ -539,14 +539,16 @@ export const fr: SiteCopy = {
       lead: "Une copie, ce sont les 16 Mo entiers du dongle dans un fichier : le chemin du retour vers ce qui y tourne maintenant, son firmware d'origine compris. Gardez ce fichier privé, il peut contenir votre mot de passe Wi-Fi et vos comptes.",
       button: "Enregistrer une copie (16 Mo)",
       done: "Copie enregistrée sous le nom {name}.",
-      kept: "La page garde la copie en mémoire jusqu'à ce que vous la quittiez.",
+      kept: "Elle ne vaut que pour cette connexion, et ne vaut plus après la prochaine écriture sur le dongle.",
+      notSaved: "La copie n'a pas été enregistrée, elle ne compte donc pas. Cliquez sur le bouton pour l'enregistrer à nouveau.",
+      saveFailed: "La copie n'a pas pu être enregistrée : {error}. Elle ne compte pas. Cliquez sur le bouton pour réessayer.",
+      noPicker: "Ce navigateur ne peut pas enregistrer de fichier depuis cette page, aucune copie ne peut donc être faite. Utilisez Chrome ou Edge.",
     },
     act: {
       title: "Que faire",
       install: {
         title: "Installer Solite",
-        body: "Efface toute la mémoire flash et écrit Solite {version}.",
-        tick: "Je n'ai pas besoin de revenir à ce firmware",
+        body: "Efface toute la mémoire flash et écrit Solite {version}. Une copie enregistrée d'abord est nécessaire.",
         button: "Installer Solite",
       },
       repair: {
@@ -563,7 +565,7 @@ export const fr: SiteCopy = {
       },
       restore: {
         title: "Remettre une copie",
-        body: "Écrit une copie de 16 Mo sur toute la mémoire flash, le firmware d'origine du dongle compris.",
+        body: "Écrit une copie de 16 Mo sur toute la mémoire flash, le firmware d'origine du dongle compris. Une copie du dongle tel qu'il est maintenant, enregistrée d'abord, est nécessaire.",
         file: "Fichier de copie",
         otherDongle: "Cette copie porte le nom d'un autre dongle ({mac}). Je veux l'écrire sur celui-ci.",
         button: "Remettre la copie",
@@ -572,8 +574,7 @@ export const fr: SiteCopy = {
     refusals: {
       unfit: "Ce dongle ne convient pas.",
       noImage: "L'image de Solite n'est pas chargée et vérifiée.",
-      needsCopy: "Enregistrez d'abord une copie.",
-      needsTick: "Enregistrez d'abord une copie, ou cochez la case.",
+      needsCopy: "Enregistrez d'abord une copie du dongle tel qu'il est maintenant. Une copie d'avant une écriture, ou d'une autre connexion, ne compte pas.",
       needsConfirmation: "Cochez la case pour continuer.",
       isSolite: "Ce dongle fait déjà tourner Solite : réparez-le, ou réinstallez-le.",
       notSolite: "Ce dongle ne fait pas tourner Solite.",
@@ -610,9 +611,13 @@ export const fr: SiteCopy = {
       restore: { title: "La copie est de retour sur le dongle", body: "Le dongle redémarre sur ce que la copie contenait." },
       next: { label: "Le premier démarrage, dans le README de Solite", href: `${SOLITE_REPO}#readme` },
       failed: "Cela n'a pas marché : {error}.",
+      stalled: "Plus rien n'a bougé depuis 30 secondes, la page s'est donc arrêtée. Débranchez le dongle, rebranchez-le et reconnectez-vous. On peut toujours le réécrire.",
+      errorMd5: "ce que le dongle contient ne correspond pas à ce qui a été écrit",
+      errorNoData: "le dongle n'a pas répondu",
       again: "On peut toujours réécrire le dongle : débranchez-le, maintenez son bouton, rebranchez-le et connectez-le.",
     },
     live: { connected: "Dongle connecté.", copyDone: "Copie enregistrée." },
+    details: { summary: "Détails pour un rapport de bug" },
   },
   footer: {
     tagline: "Sowel prend soin de votre maison.",

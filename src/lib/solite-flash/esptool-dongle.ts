@@ -113,8 +113,20 @@ export class EsptoolDongle implements Dongle {
     await this.loader.after("hard_reset");
   }
 
-  /** Closes the port (after a reset the dongle runs its application). */
-  async close(): Promise<void> {
-    await this.transport.disconnect();
+  /**
+   * Closes the port (after a reset the dongle runs its application). R17: esptool-js's `disconnect` waits for the
+   * port's streams to unlock with no limit, so it is raced against `limitMs`; a port that does not close in time is
+   * left to the browser and the caller carries on.
+   */
+  async close(limitMs = 2000): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, limitMs);
+    });
+    try {
+      await Promise.race([this.transport.disconnect(), late]);
+    } finally {
+      clearTimeout(timer);
+    }
   }
 }

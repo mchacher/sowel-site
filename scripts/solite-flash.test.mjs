@@ -10,9 +10,12 @@ import { loadImage } from "../src/lib/solite-flash/image.ts";
 import { plan } from "../src/lib/solite-flash/plan.ts";
 import {
   Refused,
+  commitCopy,
   copy,
   install,
   macOfFileName,
+  newConnection,
+  newSession,
   reinstall,
   repair,
   restore,
@@ -35,6 +38,12 @@ const pinFor = (data, version = "0.14.5") => ({
 });
 const imageOf = async (data = releaseImage()) => loadImage(data, pinFor(data));
 const solite = (over = {}, flash = soliteFlash()) => new FakeDongle({ flash, ...over });
+/** A session that holds a copy of `dongle`, taken and put on disk in this connection (R7). */
+const withCopy = async (dongle, session = newSession()) => {
+  newConnection(session);
+  commitCopy(session, await copy(dongle, new Date(), session));
+  return session;
+};
 const refusedWith = (reason) => (e) => e instanceof Refused && e.reason === reason;
 
 test("md5 agrees with node's on the edges of its blocks", () => {
@@ -136,12 +145,11 @@ test("loadImage: a wrong size or hash is refused", async () => {
   await assert.rejects(loadImage(data, { ...pinFor(data), sha256: "0".repeat(64) }), /SHA-256/);
 });
 
-const planFor = async (dongle, { image = true, copyTaken = false, tick = false, img } = {}) =>
+const planFor = async (dongle, { image = true, copyTaken = false, img } = {}) =>
   plan({
     identity: await identify(dongle),
     image: image ? (img ?? (await imageOf())) : null,
     copyTaken,
-    noWayBackTicked: tick,
   });
 
 test("plan: a Solite dongle with the image's table repairs; reinstall needs a copy; install is refused", async () => {
@@ -174,13 +182,13 @@ test("plan: a repair whose image would reach storage is refused", async () => {
   assert.deepEqual(p.repair, { ok: false, reason: "imageOverStorage" });
 });
 
-test("plan: an empty or another-firmware dongle installs with a copy or a tick; repair is for Solite", async () => {
+test("plan: an empty or another-firmware dongle installs only behind a copy, no tick; repair is for Solite", async () => {
   for (const d of [
     new FakeDongle(),
     new FakeDongle({ flash: Object.assign(new Uint8Array(FLASH).fill(0xff), {}) }),
   ]) {
-    assert.deepEqual((await planFor(d)).install, { ok: false, reason: "needsTick" });
-    assert.deepEqual((await planFor(d, { tick: true })).install, { ok: true });
+    assert.deepEqual((await planFor(d)).install, { ok: false, reason: "needsCopy" });
+    assert.deepEqual((await planFor(d)).restore, { ok: false, reason: "needsCopy" });
     assert.deepEqual((await planFor(d, { copyTaken: true })).install, { ok: true });
     assert.deepEqual((await planFor(d)).repair, { ok: false, reason: "notSolite" });
   }
@@ -200,7 +208,7 @@ test("plan: an unfit dongle refuses everything; a missing image refuses every wr
 
 test("copy: reads the whole flash, names it by MAC and date, and checks it", async () => {
   const d = solite();
-  const c = await copy(d, new Date("2026-12-10T10:00:00Z"));
+  const c = await copy(d, new Date(2026, 11, 10, 10), newSession());
   assert.equal(c.name, "dongle-a0b1c2d3e4f5-2026-12-10.bin");
   assert.equal(c.mac, "a0b1c2d3e4f5");
   assert.equal(c.data.length, FLASH);
@@ -208,14 +216,20 @@ test("copy: reads the whole flash, names it by MAC and date, and checks it", asy
 });
 
 test("copy: a read the dongle's MD5 does not confirm fails, no file offered", async () => {
-  await assert.rejects(copy(solite({ faults: { corruptRead: true } }), new Date()), /differs/);
-  await assert.rejects(copy(solite({ faults: { readError: true } }), new Date()), /read error/);
+  await assert.rejects(
+    copy(solite({ faults: { corruptRead: true } }), new Date(), newSession()),
+    /differs/,
+  );
+  await assert.rejects(
+    copy(solite({ faults: { readError: true } }), new Date(), newSession()),
+    /read error/,
+  );
 });
 
 test("repair: the image is written and storage is untouched", async () => {
   const d = solite();
   const home = d.flash.slice(0xa20000, 0xa21000);
-  await repair(d, await imageOf());
+  await repair(d, await imageOf(), newSession());
   assert.deepEqual(d.log, ["write 0 3145728"]);
   assert.equal(d.resets, 1);
   assert.deepEqual(d.flash.slice(0xa20000, 0xa21000), home);
@@ -224,98 +238,162 @@ test("repair: the image is written and storage is untouched", async () => {
 
 test("repair: refused on a table that differs, on another firmware, and without the image; nothing is written", async () => {
   const d = new FakeDongle();
-  await assert.rejects(repair(d, await imageOf()), refusedWith("notSolite"));
-  await assert.rejects(repair(solite(), null), refusedWith("noImage"));
+  await assert.rejects(repair(d, await imageOf(), newSession()), refusedWith("notSolite"));
+  await assert.rejects(repair(solite(), null, newSession()), refusedWith("noImage"));
   assert.deepEqual(d.log, []);
 });
 
-test("install: without a copy and without the tick it is refused; on a Solite dongle too", async () => {
-  const d = new FakeDongle();
-  await assert.rejects(install(d, await imageOf(), { copy: null }), refusedWith("needsTick"));
+test("install: without a copy it is refused, on an empty dongle and on another firmware; on a Solite dongle too", async () => {
+  const other = new FakeDongle({ flash: soliteFlash() });
+  other.flash.fill(0xff, 0x8000, 0x8c00); // a Solite dongle whose table was cut off: reads Empty, home still in storage
+  for (const d of [new FakeDongle(), other])
+    await assert.rejects(install(d, await imageOf(), newSession()), refusedWith("needsCopy"));
   const s = solite();
-  await assert.rejects(
-    install(s, await imageOf(), { copy: null }, { noWayBackTicked: true }),
-    refusedWith("isSolite"),
-  );
-  assert.deepEqual([...d.log, ...s.log], []);
+  await assert.rejects(install(s, await imageOf(), await withCopy(s)), refusedWith("isSolite"));
+  assert.deepEqual([...other.log, ...s.log], []);
 });
 
-test("install: erases everything, writes the image, resets; a copy of another dongle does not count", async () => {
+test("install: a copy of another dongle, from another connection, or from before a write does not count", async () => {
   const d = new FakeDongle();
+  const bad = {
+    mac: "000000000000",
+    name: "x",
+    data: new Uint8Array(1),
+    connectionId: 1,
+    writes: 0,
+  };
   await assert.rejects(
-    install(d, await imageOf(), {
-      copy: { mac: "000000000000", name: "x", data: new Uint8Array(1) },
-    }),
-    refusedWith("needsTick"),
+    install(d, await imageOf(), { connectionId: 1, writes: 0, copy: bad }),
+    refusedWith("needsCopy"),
   );
-  await install(d, await imageOf(), { copy: null }, { noWayBackTicked: true });
-  assert.deepEqual(d.log, ["erase", "write 0 3145728"]);
+  // another connection
+  const s1 = await withCopy(d);
+  newConnection(s1);
+  await assert.rejects(install(d, await imageOf(), s1), refusedWith("needsCopy"));
+  // from before a write
+  const s2 = await withCopy(d);
+  await install(d, await imageOf(), s2);
+  assert.equal(s2.writes, 1);
+  d.flash.fill(0xff, 0, 0x100000);
+  await assert.rejects(install(d, await imageOf(), s2), refusedWith("needsCopy"));
+  // a copy not yet committed (the file not on disk) is not in the session
+  const s3 = newSession();
+  newConnection(s3);
+  await copy(d, new Date(), s3);
+  await assert.rejects(install(d, await imageOf(), s3), refusedWith("needsCopy"));
+  // committing a copy that is already stale is refused
+  const stale = await copy(d, new Date(), s3);
+  s3.writes += 1;
+  assert.throws(() => commitCopy(s3, stale), /out of date/);
+});
+
+test("install: with a copy, erases everything, writes the image, resets", async () => {
+  const d = new FakeDongle();
+  const session = await withCopy(d);
+  await install(d, await imageOf(), session);
+  assert.deepEqual(d.log.slice(-2), ["erase", "write 0 3145728"]);
   assert.equal(d.resets, 1);
   const c = new FakeDongle({ mac: "00:11:22:33:44:55" });
-  await install(c, await imageOf(), {
-    copy: { mac: "001122334455", name: "x", data: new Uint8Array(1) },
-  });
+  await install(c, await imageOf(), await withCopy(c));
   assert.equal(c.resets, 1);
 });
 
 test("install: an MD5 mismatch after the write fails and the dongle is not reset", async () => {
   const d = new FakeDongle({ faults: { md5Mismatch: true } });
-  await assert.rejects(
-    install(d, await imageOf(), { copy: null }, { noWayBackTicked: true }),
-    /MD5/,
-  );
+  await assert.rejects(install(d, await imageOf(), await withCopy(d)), /MD5/);
   assert.equal(d.resets, 0);
 });
 
 test("reinstall: needs the copy, then the confirmation; then erases the home", async () => {
   const s = solite();
-  const session = { copy: { mac: "a0b1c2d3e4f5", name: "x", data: new Uint8Array(1) } };
-  await assert.rejects(
-    reinstall(s, await imageOf(), { copy: null }, true),
-    refusedWith("needsCopy"),
-  );
+  const session = await withCopy(s);
+  await assert.rejects(reinstall(s, await imageOf(), newSession(), true), refusedWith("needsCopy"));
   await assert.rejects(
     reinstall(s, await imageOf(), session, false),
     refusedWith("needsConfirmation"),
   );
   assert.deepEqual(s.log, []);
   await reinstall(s, await imageOf(), session, true);
-  assert.deepEqual(s.log, ["erase", "write 0 3145728"]);
+  assert.deepEqual(s.log.slice(-2), ["erase", "write 0 3145728"]);
+  // the same copy does not count after that write
+  await assert.rejects(reinstall(s, await imageOf(), session, true), refusedWith("needsCopy"));
   assert.deepEqual(s.flash.slice(0xa20000, 0xa20010), new Uint8Array(16).fill(0xff));
+});
+
+test("restore: without a fresh copy of the dongle it is refused, on any dongle", async () => {
+  const file = {
+    name: "dongle-a0b1c2d3e4f5-2026-12-10.bin",
+    data: soliteFlash({ version: "0.12.0" }),
+  };
+  const d = solite();
+  await assert.rejects(restore(d, file, newSession(), false), refusedWith("needsCopy"));
+  const blank = new FakeDongle();
+  await assert.rejects(restore(blank, file, newSession(), true), refusedWith("needsCopy"));
+  // a copy from another connection, or from before a write
+  const s1 = await withCopy(d);
+  newConnection(s1);
+  await assert.rejects(restore(d, file, s1, false), refusedWith("needsCopy"));
+  const s2 = await withCopy(d);
+  await restore(d, file, s2, false);
+  assert.equal(s2.writes, 1);
+  await assert.rejects(restore(d, file, s2, false), refusedWith("needsCopy"));
+  assert.deepEqual(blank.log, []);
 });
 
 test("restore: 16 MB minus one byte is refused; another dongle's MAC needs the confirmation", async () => {
   const d = solite();
   const file = soliteFlash({ version: "0.12.0" });
+  const session = await withCopy(d);
   await assert.rejects(
     restore(
       d,
       { name: "dongle-a0b1c2d3e4f5-2026-12-10.bin", data: file.subarray(0, FLASH - 1) },
+      session,
       true,
     ),
     refusedWith("badSize"),
   );
   await assert.rejects(
-    restore(d, { name: "dongle-max-112233445566-2026-12-10.bin", data: file }, false),
+    restore(d, { name: "dongle-max-112233445566-2026-12-10.bin", data: file }, session, false),
     refusedWith("otherDongle"),
   );
   await assert.rejects(
-    restore(d, { name: "x.bin", data: new Uint8Array(FLASH).fill(0xff) }, true),
+    restore(d, { name: "x.bin", data: new Uint8Array(FLASH).fill(0xff) }, session, true),
     refusedWith("uniform"),
   );
   assert.deepEqual(d.log, []);
-  await restore(d, { name: "dongle-max-112233445566-2026-12-10.bin", data: file }, true);
+  await restore(d, { name: "dongle-max-112233445566-2026-12-10.bin", data: file }, session, true);
   assert.deepEqual(d.log, [`write 0 ${FLASH}`]);
   assert.equal(d.resets, 1);
-  await restore(d, { name: "dongle-a0b1c2d3e4f5-2026-12-10.bin", data: file }, false);
-  await restore(d, { name: "from-somewhere.bin", data: file }, false);
+  await restore(
+    d,
+    { name: "dongle-a0b1c2d3e4f5-2026-12-10.bin", data: file },
+    await withCopy(d, session),
+    false,
+  );
+  await restore(d, { name: "from-somewhere.bin", data: file }, await withCopy(d, session), false);
 });
 
 test("restore: an unfit dongle is refused", async () => {
   await assert.rejects(
-    restore(solite({ cryptCnt: 1 }), { name: "x", data: soliteFlash() }, true),
+    restore(solite({ cryptCnt: 1 }), { name: "x", data: soliteFlash() }, newSession(), true),
     refusedWith("unfit"),
   );
+});
+
+test("otadata: a record whose state is INVALID or ABORTED is skipped, as the bootloader does", () => {
+  const bytes = new Uint8Array(0x2000).fill(0xff);
+  putOtadata(bytes, 0, [1, 2]); // seq 2 boots slot 1
+  assert.equal(bootSlot(bytes), 1);
+  new DataView(bytes.buffer).setUint32(0x1000 + 24, 3, true); // rolled back
+  assert.equal(bootSlot(bytes), 0);
+});
+
+test("repair: with a copy of the dongle first, the write count moves so that copy stops counting", async () => {
+  const d = solite();
+  const session = await withCopy(d);
+  await repair(d, await imageOf(), session);
+  await assert.rejects(reinstall(d, await imageOf(), session, true), refusedWith("needsCopy"));
 });
 
 test("macOfFileName reads both names and nothing else", () => {
