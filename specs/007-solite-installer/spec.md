@@ -55,15 +55,21 @@ leads to this page first, the terminal way second.
 ### The copy
 
 - R6. The copy reads 0x0 to 0x1000000, then checks the read against the dongle's own MD5 of the same region (the
-  flasher stub's command); a mismatch fails the copy (read again). The file is offered as a download named
+  flasher stub's command); a mismatch fails the copy (read again). The file is saved through the browser's save dialog
+  (File System Access, `showSaveFilePicker`, which every Web Serial browser has), named by default
   `dongle-<mac, 12 hex digits, lower case>-<YYYY-MM-DD>.bin`. The page keeps it in memory for this session only.
-- R7. A copy counts as « taken » for this dongle (same MAC) and this session once the read is checked and the file
-  offered.
+- R7. A copy counts as « taken » for this dongle (same MAC), this session and this connection once the read is
+  checked and the file is written to disk (the save dialog's file closed without error). A cancelled dialog or a
+  failed write leaves it not taken. Any write to the dongle, and any new connection, makes it not taken again.
+- R7b. **The rule of every erasing write**: a write that can change `storage` (install, reinstall, put a copy back)
+  needs a copy taken (R7) of the dongle as it is now. No tick, no option skips it: a dongle read as « Empty » or
+  « Another firmware » may be a Solite dongle whose write was cut off, its home still in `storage`. Only « Repair,
+  keeping the home » (R10) writes without one. `actions.ts` enforces it, not only the page.
 
 ### Install (a dongle that does not run Solite)
 
-- R8. Needs a copy taken (R7), or for a dongle « Empty » or « Another firmware », a box ticked « I do not need a way
-  back to this firmware ». Never offered on a Solite dongle (that is Repair, or the full reinstall below).
+- R8. Needs a copy taken (R7b). Never offered on a dongle read as Solite (that is Repair, or the full reinstall
+  below).
 - R9. Erases the whole flash, writes the release's image at 0x0, checks it (MD5), resets the dongle. Then says what
   comes next: the dongle's Wi-Fi hotspot or a network cable, with a link to the quick start (spec 008).
 
@@ -73,14 +79,14 @@ leads to this page first, the terminal way second.
   image's, byte for byte. Writes the image at 0x0 (it ends before `storage`, which is never erased), checks, resets.
   A copy is proposed first, ticked by default; unticking it is allowed.
 - R11. When the tables differ: « Repair, keeping the home » is refused, with the way of goal 4.
-- R12. « Reinstall, erasing the home »: offered on a Solite dongle behind a copy taken (R7) and a confirmation that
+- R12. « Reinstall, erasing the home »: offered on a Solite dongle behind a copy taken (R7b) and a confirmation that
   names what is lost (rooms, devices, recipes, accounts, the Zigbee network); then as R9.
 
 ### Put a copy back
 
 - R13. A file of exactly 16 MB (16,777,216 bytes); anything else is refused. The file's name carries a MAC: when it
-  is not the connected dongle's, the page says so and asks for a confirmation. Writes the whole flash, checks
-  (MD5), resets.
+  is not the connected dongle's, the page says so and asks for a confirmation. Needs a copy taken (R7b) of the
+  dongle as it is now. Writes the whole flash, checks (MD5), resets.
 
 ### The release
 
@@ -92,6 +98,11 @@ leads to this page first, the terminal way second.
 
 - R15. Copy in `en.ts` and `fr.ts`, typed by `SiteCopy`. Plain words: « dongle », never « key »; « copy » for the
   16 MB file and « backup » for the home's backup made by the box's pages. No em dash, no middle dot.
+- R17. No action hangs: when an action's progress does not move for 30 s, the page stops it and says what to do
+  (unplug, plug back, connect again). Closing the port has its own time limit. esptool's log of the session is kept
+  in a closed « Details » block, so a failure can be reported.
+- R18. Every tick and confirmation is cleared when a dongle is connected, and none is restored by the browser on a
+  reload (`autocomplete="off"`).
 - R16. Every state is text, not color alone; buttons are real `<button>`s; the progress is a `<progress>` with a
   label; status changes are announced (`aria-live="polite"`).
 
@@ -124,3 +135,6 @@ leads to this page first, the terminal way second.
 - 2026-12-11: the file name's MAC is read from `dongle-<mac>-...` and from `box.sh`'s `dongle-max-<mac>-...`; a name with no MAC is accepted without the confirmation.
 - 2026-12-11: `lint:built` now also scans built `.js` for any host address, so the esptool bundle is covered.
 - 2026-12-11: the repair's optional copy runs inside the same click (copy, then write); a failed copy stops before any write.
+- 2026-12-11: after the risk review, R7b replaces the « I do not need a way back » tick (a write cut off early can make
+  a Solite dongle read as Empty or Another firmware while its home is still in `storage`); a copy is taken only once
+  on disk (R6, R7); R17 and R18 added.
