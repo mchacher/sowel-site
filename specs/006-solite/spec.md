@@ -20,8 +20,9 @@ This spec makes the site present the three, and gives Solite a page of its own. 
 - A visitor sees, right after the hero, that there are three ways to use Sowel and which one fits them:
   - **Sowel alone**: the whole home, on a small server (mini PC, NAS or Raspberry Pi) with Docker. About twenty
     integrations, energy, long history, plugins.
-  - **Solite alone**: an apartment or a house with simple needs (a few Zigbee devices), in a Zigbee dongle of about
-    43 $. No server, no Docker, no cloud. The apartment is named first (the maintainer, 2026-12-11).
+  - **Solite alone**: a small setup (a few Zigbee devices) that runs without worry, in a Zigbee dongle of about 43 $.
+    Quick to set up, efficient, responsive; no server, no Docker, no cloud. An apartment is an example in the lead, never the
+    promise (the maintainer, 2026-12-11).
   - **Sowel and Solite together**: an annex or a garage run by Solite; its equipments appear live in Sowel and are ordered from it; Solite
     stays in charge of what it runs, and keeps running when the link drops.
 - A page for Solite says what it does today, what it does not, how it joins a Sowel, and how to install it.
@@ -61,7 +62,7 @@ This spec makes the site present the three, and gives Solite a page of its own. 
 The hero no longer shows the Docker command (it spoke of Sowel on a server only, before the visitor had a choice;
 the maintainer, 2026-12-07). In its place, under the promise and above the film, two tiles, each one link:
 « Sowel, sur votre serveur » (the whole home, with Docker; leads to the Install section, which keeps the command) and
-« Solite, dans un dongle » (an apartment or a house, no server; leads to the Solite page). Each tile carries its
+« Solite, dans un dongle » (a small setup, no server; leads to the Solite page). Each tile carries its
 product's logo: Sowel's house, Solite's house with its antenna. The link to the manual stays under them. Sowel's logo
 also stands above the hero's eyebrow, so the landing page shows whose site it is (the maintainer, 2026-12-11).
 
@@ -70,14 +71,14 @@ also stands above the hero's eyebrow, so the landing page shows whose site it is
 - Placed right after the hero, before « The model ». Anchor `#ways`, listed first in the section nav (the dots and
   the phone dock). The header's section links leave it out: the section sits right under the hero, and the header
   has no room for it once the Solite link is there.
-- Three cards, same layout, each: a small drawing (a server; a dongle; the two linked), a title, who it is for, two
-  or three facts, one link.
+- Three cards, same layout, each: a small drawing (Sowel's logo; Solite's logo; the two linked), a title, who it is
+  for, two or three facts, one link.
 
-| Card            | Title (fr / en)                                                                | Link                                               |
-| --------------- | ------------------------------------------------------------------------------ | -------------------------------------------------- |
-| Sowel           | « Toute la maison, sur votre serveur » / "The whole home, on your server"      | `#install` (the existing install section)          |
-| Solite, Preview | « Solite, dans un dongle Zigbee » / "Solite, in a Zigbee dongle"               | `/fr/solite/`, `/en/solite/`                       |
-| Both            | « La dépendance dans votre maison Sowel » / "The annex inside your Sowel home" | `/fr/solite/#avec-sowel`, `/en/solite/#with-sowel` |
+| Card            | Title (fr / en)                                                               | Link                                               |
+| --------------- | ----------------------------------------------------------------------------- | -------------------------------------------------- |
+| Sowel           | « Toute la maison, sur votre serveur » / "The whole home, on your server"     | `#install` (the existing install section)          |
+| Solite, Preview | « Solite, la domotique sans souci » / "Solite, peace of mind home automation" | `/fr/solite/`, `/en/solite/`                       |
+| Both            | « Une annexe dans votre maison Sowel » / "An annex inside your Sowel home"    | `/fr/solite/#avec-sowel`, `/en/solite/#with-sowel` |
 
 - Under the cards, one line for the common thread: the same zones, equipments, recipes and modes in both; no Sowel
   cloud, no telemetry, your data stays at home.
@@ -87,10 +88,10 @@ also stands above the hero's eyebrow, so the landing page shows whose site it is
 In this order:
 
 1. **Head**: Solite's logo and wordmark (the house with its antenna, from the Solite repository), the title
-   (« La domotique de votre appartement, dans un dongle » / "Home automation for your apartment, in a dongle"), a
-   lead (an apartment or a house, a few Zigbee devices, simple automation that runs itself; no server, no Docker, no
-   cloud), two buttons (the quick start, the browser installer), and one line for a visitor who has Sowel: Solite can
-   also run an annex or a garage, linked to the « with Sowel » section. On the right, Sonoff's photo of the dongle with
+   (« La domotique sans souci, pour les petites installations » / "Peace of mind home automation, for small
+   setups"), a lead (a few Zigbee devices, automation that runs without worry, set up in about twenty minutes, quick to
+   react; no server, no Docker, no cloud), two buttons (the quick start, the browser installer), and one line for a
+   visitor who has Sowel: Solite can also run an annex or a garage, linked to the « with Sowel » section. On the right, Sonoff's photo of the dongle with
    its name and price (about 43 $, see « Facts and sources »), what a dongle and Zigbee are, and the photo's credit. No
    screenshot in the head (the maintainer, 2026-12-11).
 2. **What it does today**: you join it to Wi-Fi from your phone, or plug in an Ethernet cable; you pair Zigbee
