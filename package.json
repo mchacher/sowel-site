@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run fetch:solite && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write \"**/*.{md,yml,yaml,json,mjs}\"",
@@ -16,12 +16,15 @@
     "lint:built": "node scripts/check-external-requests.mjs dist && node scripts/check-links.mjs dist && node scripts/check-built-html.mjs dist",
     "test": "node --test scripts/*.test.mjs",
     "prepare": "husky",
-    "validate": "npm run format:check && npm run check && npm run lint:i18n && npm test && npm run build && npm run lint:built && bash scripts/check-specs-complete.sh"
+    "validate": "npm run format:check && npm run check && npm run lint:i18n && npm test && npm run build && npm run lint:built && bash scripts/check-specs-complete.sh",
+    "fetch:solite": "node scripts/fetch-solite-release.mjs",
+    "hw:dongle": "node --experimental-strip-types scripts/hw/solite-dongle.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/jetbrains-mono": "^5.3.0",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "esptool-js": "0.7.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
