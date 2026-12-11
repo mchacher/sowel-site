@@ -104,7 +104,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Une fois connectée, la page montre une étape « Ce qui est branché », avec cinq lignes : Puce, Révision, Adresse MAC (le numéro de série du dongle sur un réseau), Mémoire flash (la taille de sa mémoire) et Fait tourner. « Fait tourner » dit l'une de trois choses : « Solite » et sa version, « Un autre firmware », ou « Vide ». Dessous, la page dit « Ce dongle convient à Solite. » ou qu'il ne convient pas."
+          "text": "Une fois connectée, la page montre une étape « Ce qui est branché », avec neuf lignes : Puce, Révision, Adresse MAC (le numéro de série du dongle sur un réseau), Mémoire flash (la taille de sa mémoire), Démarrage sécurisé et Chiffrement flash (tous deux doivent être désactivés), Fait tourner, Emplacement (l'emplacement de firmware d'où il démarre, ota_0 ou ota_1) et Verdict. « Fait tourner » dit l'une de trois choses : « Solite » et sa version, « Un autre firmware », ou « Vide ». La dernière ligne dit « Ce dongle convient à Solite. » ou qu'il ne convient pas."
         }
       ]
     },

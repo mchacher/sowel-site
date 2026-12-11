@@ -104,7 +104,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Once connected, the page shows a step « What is plugged in », with five lines: Chip, Revision, MAC address (the dongle's serial number on a network), Flash (the size of its memory) and Runs. « Runs » says one of three things: « Solite » and its version, « Another firmware », or « Empty ». Below, the page says « This dongle is fit for Solite. » or that it is not."
+          "text": "Once connected, the page shows a step « What is plugged in », with nine lines: Chip, Revision, MAC address (the dongle's serial number on a network), Flash (the size of its memory), Secure boot and Flash encryption (both must be off), Runs, Slot (the firmware slot it starts from, ota_0 or ota_1) and Verdict. « Runs » says one of three things: « Solite » and its version, « Another firmware », or « Empty ». The last line says « This dongle is fit for Solite. » or that it is not."
         }
       ]
     },
