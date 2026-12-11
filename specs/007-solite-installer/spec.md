@@ -111,3 +111,16 @@ leads to this page first, the terminal way second.
 | Solite's partition table (`storage` at 0xA20000), image layout, the guards | Solite `firmware/partitions.csv`, `scripts/box.sh`        | 2026-12-10 |
 | The first install by terminal                                              | Solite `docs/release.md`, « First flash from a release »  | 2026-12-10 |
 | Web Serial support                                                         | Chrome, Edge and Opera on desktop; not Firefox nor Safari | 2026-12-10 |
+
+## Review notes
+
+- 2026-12-11: `EsptoolDongle` lives in `esptool-dongle.ts`, not `dongle.ts`, so the Node tests never import esptool-js.
+- 2026-12-11: R5 follows esptool's rule for `FLASH_CRYPT_CNT` (an odd number of bits set means encryption on), as the spec says; `box.sh` is stricter (any bit). One bit or three bits: unfit; two bits: fit.
+- 2026-12-11: `ABS_DONE_1` counts only from chip revision 3 (esptool's rule); revisions below 3 are unfit anyway.
+- 2026-12-11: the « Preview » label is gone everywhere (home hero, the three ways, the Solite page); `checkWays` now fails on any badge.
+- 2026-12-11: the next-steps link after an install points at Solite's README until spec 008's guide pages exist, then at the guide.
+- 2026-12-11: a copy of a dongle is read in 256 KB commands: esptool-js appends every packet to one buffer, so one 16 MB command is quadratic.
+- 2026-12-11: restore also refuses a file made of one repeated byte (a blank 0xFF file would wipe the dongle), as `box.sh restore` does.
+- 2026-12-11: the file name's MAC is read from `dongle-<mac>-...` and from `box.sh`'s `dongle-max-<mac>-...`; a name with no MAC is accepted without the confirmation.
+- 2026-12-11: `lint:built` now also scans built `.js` for any host address, so the esptool bundle is covered.
+- 2026-12-11: the repair's optional copy runs inside the same click (copy, then write); a failed copy stops before any write.

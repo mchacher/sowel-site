@@ -282,11 +282,12 @@ const reasons = Object.keys(t.found.reasons);
   .inst__actions {
     margin-top: 14px;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
   @media (min-width: 900px) {
     .inst__actions {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .inst__action {
@@ -330,6 +331,7 @@ const reasons = Object.keys(t.found.reasons);
     max-width: 100%;
   }
   .inst__file input {
+    width: 100%;
     max-width: 100%;
     font: inherit;
     color: var(--text-2);
