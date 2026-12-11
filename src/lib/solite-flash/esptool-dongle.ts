@@ -105,6 +105,11 @@ export class EsptoolDongle implements Dongle {
   }
 
   async reset(): Promise<void> {
+    // esptool-js's hard reset only releases RTS (it expects the chip held in reset already). A full pulse, EN low then
+    // high with IO0 high, restarts the chip whatever state the lines were left in; seen on hardware, in a browser.
+    await this.transport.setDTR(false);
+    await this.transport.setRTS(true);
+    await new Promise((r) => setTimeout(r, 100));
     await this.loader.after("hard_reset");
   }
 

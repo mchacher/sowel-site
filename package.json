@@ -33,9 +33,11 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.4.1",
     "lucide-static": "^1.77.0",
+    "playwright-core": "^1.66.0",
     "prettier": "^3.9.6",
     "serialport": "^13.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "ws": "^8.23.2"
   },
   "lint-staged": {
     "*.{md,yml,yaml,json,mjs}": [

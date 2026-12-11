@@ -52,3 +52,13 @@ Write part, 2026-12-11, same dongle:
   Sowel (`mdns: ... attached 1`); `GET /api/v1/health` answered `ok`. The dongle is as it was before the run.
 - Not covered by this run: the Web Serial path of the browser itself (the same actions and esptool layer ran through a
   Node shim of the Web Serial API).
+
+Browser run, 2026-12-11: the built page (`dist/`, served on localhost) in a real Chromium (Playwright), against the
+same dongle, through `scripts/hw/browser-bridge.mjs` (WebSocket to the serial port) and a fake `navigator.serial`
+injected by `scripts/hw/browser-installer.mjs` (the CSP is bypassed there only for the bridge socket). The visitor path
+passed: « Connect the dongle » showed ESP32, v3.1, 16 MB, Solite 0.14.4, fit; « Save a copy (16 MB) » downloaded a
+16 777 216-byte file in 224 s; « Repair » (the page's own « save a copy first » tick on) ended « Solite 0.14.4 is
+written again » in 258 s. It found one real bug: after a repair the dongle stayed in reset, because esptool-js's hard
+reset only releases RTS and expects the chip already held; `EsptoolDongle.reset()` now pulses EN low then high first.
+With the fix, a second browser repair ended with `/api/v1/health` `ok` 13 s after the page's « done ». The Node run's
+boot check had hidden this by reopening the port, which restarts the chip.
