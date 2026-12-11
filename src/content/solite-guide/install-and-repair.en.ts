@@ -193,13 +193,13 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The next step is « Keep a copy ». A copy is the whole 16 MB of the dongle in one file. Press « Save a copy (16 MB) »: the page reads the memory, checks the read against the dongle's own checksum, says « Copy saved as ... » and offers the file under a name such as "
+          "text": "The next step is « Keep a copy ». A copy is the whole 16 MB of the dongle in one file. Press « Save a copy (16 MB) »: your browser opens a save dialog with a name such as "
         },
         {
           "code": "dongle-<MAC>-<date>.bin"
         },
         {
-          "text": ". It is your way back to what the dongle ran before, its original firmware included. Keep the file private: it may hold your Wi-Fi password and your accounts."
+          "text": ". Choose where to put the file, then the page reads the memory, checks the read against the dongle's own checksum, writes the file and says « Copy saved as ... ». It is your way back to what the dongle ran before, its original firmware included. Keep the file private: it may hold your Wi-Fi password and your accounts."
         }
       ]
     },
@@ -207,7 +207,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The page keeps the copy in memory until you leave it. Closing the tab forgets it, so keep the downloaded file."
+          "text": "The copy counts only once the file is saved on your disk: if you cancel the dialog, nothing is counted and you can press the button again. It counts for this connection only, and stops counting after the next write to the dongle or when you connect again. Keep the file."
         }
       ]
     },
@@ -219,7 +219,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "In the step « What to do », the panel « Install Solite » is for a dongle that does not run Solite yet. Its button stays off, with the line « Save a copy first. », until you have saved a copy or ticked the box « I do not need a way back to this firmware »."
+          "text": "In the step « What to do », the panel « Install Solite » is for a dongle that does not run Solite yet. Its button stays off until you have saved a copy of the dongle as it is now. There is no box to skip it: a dongle that looks empty may be a Solite dongle whose write was cut off, with its home still inside."
         }
       ]
     },
@@ -272,7 +272,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The box « Save a copy first » is ticked by default: the page then saves a copy before it writes. You may untick it, but a copy costs a minute and gives you a way back."
+          "text": "The box « Save a copy first » is ticked by default: the page then opens the save dialog and saves a copy before it writes. You may untick it, because a repair keeps the home, but a copy costs a minute and gives you a way back."
         }
       ]
     },
@@ -359,7 +359,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "To go back to a state you saved, use the panel « Put a copy back », which is always there. In « Copy file », choose the copy, then press « Put the copy back ». The file must be exactly 16 MB (16,777,216 bytes): the page says « This file is not a copy of 16 MB. » for any other size. The name of the file carries the MAC address of the dongle it came from. If it is another dongle's, the page asks you to tick « This copy is named after another dongle (...). I want to write it to this one. » It then writes the whole flash, checks it and restarts the dongle."
+          "text": "To go back to a state you saved, use the panel « Put a copy back », which is always there. It also needs a copy of the dongle as it is now, saved first through the save dialog, because it overwrites everything. In « Copy file », choose the copy to put back, then press « Put the copy back ». The file must be exactly 16 MB (16,777,216 bytes): the page says « This file is not a copy of 16 MB. » for any other size. The name of the file carries the MAC address of the dongle it came from. If it is another dongle's, the page asks you to tick « This copy is named after another dongle (...). I want to write it to this one. » It then writes the whole flash, checks it and restarts the dongle."
         }
       ]
     },

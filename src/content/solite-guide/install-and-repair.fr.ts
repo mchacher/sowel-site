@@ -193,13 +193,13 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "L'étape suivante est « Garder une copie ». Une copie, ce sont les 16 Mo entiers du dongle dans un fichier. Appuyez sur « Enregistrer une copie (16 Mo) » : la page lit la mémoire, vérifie la lecture avec la somme de contrôle du dongle lui-même, dit « Copie enregistrée sous le nom ... » et propose le fichier sous un nom comme "
+          "text": "L'étape suivante est « Garder une copie ». Une copie, ce sont les 16 Mo entiers du dongle dans un fichier. Appuyez sur « Enregistrer une copie (16 Mo) » : votre navigateur ouvre une fenêtre d'enregistrement avec un nom comme "
         },
         {
           "code": "dongle-<MAC>-<date>.bin"
         },
         {
-          "text": ". C'est votre chemin de retour vers ce que le dongle faisait avant, son firmware d'origine compris. Gardez ce fichier privé : il peut contenir votre mot de passe Wi-Fi et vos comptes."
+          "text": ". Choisissez où mettre le fichier, puis la page lit la mémoire, vérifie la lecture avec la somme de contrôle du dongle lui-même, écrit le fichier et dit « Copie enregistrée sous le nom ... ». C'est votre chemin de retour vers ce que le dongle faisait avant, son firmware d'origine compris. Gardez ce fichier privé : il peut contenir votre mot de passe Wi-Fi et vos comptes."
         }
       ]
     },
@@ -207,7 +207,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La page garde la copie en mémoire jusqu'à ce que vous la quittiez. Fermer l'onglet l'oublie : gardez donc le fichier téléchargé."
+          "text": "La copie ne compte que lorsque le fichier est enregistré sur votre disque : si vous annulez la fenêtre, rien n'est compté et vous pouvez appuyer à nouveau sur le bouton. Elle ne vaut que pour cette connexion, et ne vaut plus après la prochaine écriture sur le dongle ou quand vous vous reconnectez. Gardez le fichier."
         }
       ]
     },
@@ -219,7 +219,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Dans l'étape « Que faire », le volet « Installer Solite » est pour un dongle qui ne fait pas encore tourner Solite. Son bouton reste éteint, avec la ligne « Enregistrez d'abord une copie. », tant que vous n'avez pas enregistré une copie ou coché la case « Je n'ai pas besoin de revenir à ce firmware »."
+          "text": "Dans l'étape « Que faire », le volet « Installer Solite » est pour un dongle qui ne fait pas encore tourner Solite. Son bouton reste éteint tant que vous n'avez pas enregistré une copie du dongle tel qu'il est maintenant. Aucune case ne permet de s'en passer : un dongle qui semble vide peut être un dongle Solite dont l'écriture a été coupée, avec sa maison encore dedans."
         }
       ]
     },
@@ -272,7 +272,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La case « Enregistrer une copie d'abord » est cochée par défaut : la page enregistre alors une copie avant d'écrire. Vous pouvez la décocher, mais une copie coûte une minute et vous donne un chemin de retour."
+          "text": "La case « Enregistrer une copie d'abord » est cochée par défaut : la page ouvre alors la fenêtre d'enregistrement et enregistre une copie avant d'écrire. Vous pouvez la décocher, car une réparation garde la maison, mais une copie coûte une minute et vous donne un chemin de retour."
         }
       ]
     },
@@ -359,7 +359,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Pour revenir à un état que vous avez enregistré, utilisez le volet « Remettre une copie », toujours présent. Dans « Fichier de copie », choisissez la copie, puis appuyez sur « Remettre la copie ». Le fichier doit faire exactement 16 Mo (16 777 216 octets) : la page dit « Ce fichier n'est pas une copie de 16 Mo. » pour toute autre taille. Le nom du fichier porte l'adresse MAC du dongle d'où il vient. Si c'est celle d'un autre dongle, la page vous demande de cocher « Cette copie porte le nom d'un autre dongle (...). Je veux l'écrire sur celui-ci. » Elle écrit alors toute la mémoire flash, la vérifie et redémarre le dongle."
+          "text": "Pour revenir à un état que vous avez enregistré, utilisez le volet « Remettre une copie », toujours présent. Il demande aussi une copie du dongle tel qu'il est maintenant, enregistrée d'abord par la fenêtre d'enregistrement, car il écrase tout. Dans « Fichier de copie », choisissez la copie à remettre, puis appuyez sur « Remettre la copie ». Le fichier doit faire exactement 16 Mo (16 777 216 octets) : la page dit « Ce fichier n'est pas une copie de 16 Mo. » pour toute autre taille. Le nom du fichier porte l'adresse MAC du dongle d'où il vient. Si c'est celle d'un autre dongle, la page vous demande de cocher « Cette copie porte le nom d'un autre dongle (...). Je veux l'écrire sur celui-ci. » Elle écrit alors toute la mémoire flash, la vérifie et redémarre le dongle."
         }
       ]
     },

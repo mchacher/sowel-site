@@ -138,3 +138,7 @@ leads to this page first, the terminal way second.
 - 2026-12-11: after the risk review, R7b replaces the « I do not need a way back » tick (a write cut off early can make
   a Solite dongle read as Empty or Another firmware while its home is still in `storage`); a copy is taken only once
   on disk (R6, R7); R17 and R18 added.
+- 2026-12-11: R17's 30 s applies to steps that report progress (read, write). The erase, the two MD5 checks and the final
+  check are single commands that report nothing while they run; they get esptool's own limit of 120 s.
+- 2026-12-11: the copy's save dialog opens first, on the click, before the 4-minute read (a browser lets a page open it
+  only soon after a click); a cancelled dialog costs nothing.
