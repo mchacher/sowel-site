@@ -147,3 +147,4 @@ leads to this page first, the terminal way second.
   ignored from then on.
 - 2026-12-11: the copy's save dialog opens first, on the click, before the 4-minute read (a browser lets a page open it
   only soon after a click); a cancelled dialog costs nothing.
+- 2026-12-11: the page is laid out as a tool (spec 007 unchanged): a compact head with the pinned release, numbered panels with a state chip each, the device as a monospace table (nine rows), progress with bytes, esptool's log as a terminal block; the quoted labels of the guide are unchanged, the guide's count of device rows follows.

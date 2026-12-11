@@ -294,15 +294,21 @@ export interface WayCard {
 /** The words of the installer page (spec 007): /{lang}/solite/install/ and /fr/solite/installer/. `{x}` marks a value the page fills in. */
 export interface SoliteInstallerPage {
   meta: { title: string; description: string };
-  head: { eyebrow: string; title: string; titleAccent: string; lead: string };
+  head: { title: string; lead: string };
+  /** The pinned release, as a table of facts at the top of the page; the image size is formatted with `found.flashMb`. */
+  facts: { release: string; sha256: string; image: string };
   needs: { title: string; items: string[] };
+  /** The state chip of each step. */
+  status: { waiting: string; ready: string; running: string; done: string; failed: string };
   /** R1: a browser without Web Serial, and a page without script. */
   noSerial: { title: string; body: string; link: Link };
   release: { checking: string; ok: string; failed: string; fetchFailed: string };
   connect: { title: string; lead: string; button: string; busy: string; hint: string; failed: string; lost: string };
   found: {
     title: string;
-    labels: { chip: string; revision: string; mac: string; flash: string; firmware: string };
+    labels: { chip: string; revision: string; mac: string; flash: string; secureBoot: string; flashEncryption: string; firmware: string; slot: string; verdict: string };
+    /** The value of a flag row (secure boot, flash encryption) and of a missing slot. */
+    flags: { on: string; off: string; none: string };
     flashMb: string;
     firmware: { solite: string; other: string; empty: string };
     fit: string;
@@ -335,7 +341,7 @@ export interface SoliteInstallerPage {
     uniform: string;
     otherDongle: string;
   };
-  progress: { identify: string; read: string; verify: string; erase: string; write: string; check: string; reset: string; percent: string };
+  progress: { identify: string; read: string; verify: string; erase: string; write: string; check: string; reset: string; percent: string; bytes: string };
   done: {
     install: { title: string; body: string };
     repair: { title: string; body: string };

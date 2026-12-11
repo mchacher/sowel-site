@@ -51,6 +51,12 @@ export function init(): void {
   let busy = false;
   let restoreFile: { name: string; data: Uint8Array } | null = null;
   let restoreRefusal: RestoreRefusal | null = null;
+  // What the state chips of the steps say (text, never colour alone).
+  let connectFailed = false;
+  let lastResult: "ok" | "failed" | null = null;
+  let lastStep: Step | null = null;
+  let runKind: "connect" | "copy" | "write" = "connect";
+  let action: Action | null = null;
 
   const el = {
     release: $("[data-release]"),
@@ -66,6 +72,7 @@ export function init(): void {
     progress: $("[data-progress]"),
     bar: $<HTMLProgressElement>("progress"),
     step: $("[data-step]"),
+    bytes: $("[data-bytes]"),
     result: $("[data-result]"),
     file: $<HTMLInputElement>("[data-file]"),
     other: $("[data-other]"),
@@ -94,6 +101,23 @@ export function init(): void {
 
   const refusalText = (r: Refusal | RestoreRefusal): string => t.refusals[r];
 
+  type Status = keyof SoliteInstallerPage["status"];
+  function setChip(panel: string, status: Status): void {
+    const chip = $(`[data-panel="${panel}"] [data-chip]`);
+    chip.dataset.status = status;
+    chip.textContent = t.status[status];
+  }
+
+  /** The state of each step, from what the page knows: the same facts that show or hide the step's body. */
+  function chips(fit: boolean): void {
+    const copying = busy && (runKind === "copy" || lastStep === "read" || lastStep === "verify");
+    const writing = busy && runKind === "write" && !copying;
+    setChip("connect", busy && runKind === "connect" ? "running" : dongle !== null ? "done" : connectFailed ? "failed" : "ready");
+    setChip("found", busy && runKind === "connect" ? "running" : identity === null ? "waiting" : fit ? "done" : "failed");
+    setChip("copy", copying ? "running" : copyTaken() ? "done" : fit ? "ready" : "waiting");
+    setChip("act", writing ? "running" : lastResult === "ok" ? "done" : lastResult === "failed" ? "failed" : fit ? "ready" : "waiting");
+  }
+
   function render(): void {
     tick("repairCopy").disabled = !hasPicker;
     el.repairNote.textContent = hasPicker ? "" : t.act.repair.noPicker;
@@ -103,6 +127,7 @@ export function init(): void {
     el.found.hidden = identity === null;
     el.copyStep.hidden = !fit;
     el.act.hidden = !fit;
+    chips(fit);
     if (!identity) return;
 
     const fw = identity.firmware;
@@ -154,9 +179,14 @@ export function init(): void {
   function showProgress(step: Step, fraction: number): void {
     wd.touch(step);
     const n = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
+    lastStep = step;
     el.progress.hidden = false;
     el.bar.value = n;
     el.step.textContent = fill(t.progress.percent, { step: t.progress[step], n: String(n) });
+    // The bytes of the flash a step moves: the whole flash for a read, the image (or the copy put back) for a write.
+    const total = step === "read" || step === "verify" ? FLASH_BYTES : step === "write" || step === "check" ? (action === "restore" ? restoreFile?.data.length : image?.data.length) : undefined;
+    const mb = (b: number) => (b / 1048576).toFixed(1);
+    el.bytes.textContent = total ? fill(t.progress.bytes, { done: mb(total * (n / 100)), total: mb(total) }) : "";
   }
 
   function guard(e: BeforeUnloadEvent): void {
@@ -180,6 +210,9 @@ export function init(): void {
     const my = ++gen;
     const ctx: Ctx = { current: () => my === gen, progress: (step, f) => ctx.current() && showProgress(step, f) };
     busy = true;
+    runKind = writes ? "write" : watch ? "copy" : "connect";
+    lastStep = null;
+    lastResult = null;
     wd.touch("identify");
     el.result.hidden = true;
     if (writes) window.addEventListener("beforeunload", guard);
@@ -213,6 +246,7 @@ export function init(): void {
   function showResult(kind: "ok" | "failed", title: string, body: string, again = false): void {
     el.result.hidden = false;
     el.result.dataset.state = kind;
+    lastResult = kind;
     $("[data-result-title]").textContent = title;
     $("[data-result-body]").textContent = body;
     const a = $("[data-result-again]");
@@ -331,6 +365,7 @@ export function init(): void {
     await run(async (ctx) => {
       if (!ctx.current()) return;
       el.connectStatus.textContent = t.connect.busy;
+      connectFailed = false;
       newConnection(session); // R7, R18: nothing from an earlier connection counts or stays ticked
       clearConsents();
       logText = "";
@@ -344,6 +379,9 @@ export function init(): void {
         $("[data-f=revision]").textContent = `v${id.revision.major}.${id.revision.minor}`;
         $("[data-f=mac]").textContent = id.mac;
         $("[data-f=flash]").textContent = fill(t.found.flashMb, { n: String(Math.round(id.flashBytes / 1048576)) });
+        $("[data-f=secureBoot]").textContent = id.secureBoot ? t.found.flags.on : t.found.flags.off;
+        $("[data-f=flashEncryption]").textContent = id.flashEncryption ? t.found.flags.on : t.found.flags.off;
+        $("[data-f=slot]").textContent = id.firmware.kind === "solite" ? `ota_${id.firmware.slot}` : t.found.flags.none;
         $("[data-f=firmware]").textContent =
           id.firmware.kind === "solite" ? fill(t.found.firmware.solite, { version: id.firmware.version }) : t.found.firmware[id.firmware.kind];
         const fit = id.unfit.length === 0;
@@ -352,12 +390,14 @@ export function init(): void {
           ? t.found.fit
           : fill(t.found.unfit, { reasons: id.unfit.map((r: UnfitReason) => t.found.reasons[r]).join(", ") });
       } catch {
+        connectFailed = true;
         el.connectStatus.textContent = t.connect.failed;
         await closeDongle();
         el.connectStatus.textContent = t.connect.failed;
       }
     }, false, false).catch(async () => {
       // the dongle was lost while it was identified
+      connectFailed = true;
       el.connectStatus.textContent = t.connect.lost;
       await closeDongle();
     });
@@ -371,11 +411,13 @@ export function init(): void {
       if (wd.currentStep() !== "reset") abortRun?.(new Error(t.connect.lost));
       return;
     }
+    connectFailed = true;
     void closeDongle().then(() => (el.connectStatus.textContent = t.connect.lost));
   });
 
   el.releaseBtn.addEventListener("click", async () => {
     if (busy || dongle === null) return;
+    connectFailed = false;
     await closeDongle();
     el.connectStatus.textContent = t.found.release.done;
   });
@@ -449,6 +491,7 @@ export function init(): void {
 
   async function finish(job: Job, done: Action): Promise<void> {
     const d = dongle!;
+    action = done;
     const failed = async (e: unknown): Promise<void> => {
       const reason = e instanceof Refused ? refusalText(e.reason) : e instanceof CopyNotSaved ? e.message : errorText(e);
       showResult("failed", t.done.failed.replace("{error}", reason), "", true);

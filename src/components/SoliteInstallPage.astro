@@ -3,12 +3,10 @@
 import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
-import Accent from "./Accent.astro";
-import SectionTag from "./SectionTag.astro";
 import SoliteInstaller from "./SoliteInstaller.astro";
-import Icon from "./Icon.astro";
 import type { SiteCopy } from "../content/types";
 import { withBase } from "../lib/url";
+import soliteRelease from "../../solite-release.json";
 
 interface Props {
   copy: SiteCopy;
@@ -20,6 +18,11 @@ const t = copy.soliteInstaller;
 // The two languages' routes differ (install / installer), so each page names its twin.
 const paths = { en: "/en/solite/install/", fr: "/fr/solite/installer/" };
 const path = paths[lang];
+// The pinned release, as the page head shows it (R14): the version, a shortened SHA-256 and the image size.
+const release = soliteRelease;
+const image = release.files[0]!;
+const sha = `${image.sha256.slice(0, 8)}…${image.sha256.slice(-8)}`;
+const size = t.found.flashMb.replace("{n}", new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(image.size / 1048576));
 const abs = (p: string) => new URL(withBase(p), Astro.site).href;
 const jsonLd = {
   "@context": "https://schema.org",
@@ -39,27 +42,33 @@ const jsonLd = {
 <Base copy={copy} path={path} page={{ meta: t.meta, alternates: paths, jsonLd, ogType: "website" }}>
   <Header copy={copy} inner={{ home: `/${lang}/`, switchHref: withBase(paths[other]), current: `/${lang}/solite/` }} />
   <main id="main" class="ins">
-    <section class="section ins__head">
+    <section class="ins__head">
       <div class="container">
-        <SectionTag text={t.head.eyebrow} icon="usb" />
-        <h1 class="ins__title"><Accent text={t.head.title} accent={t.head.titleAccent} /></h1>
-        <p class="lead">{t.head.lead}</p>
+        <h1 class="ins__title">{t.head.title}</h1>
+        <p class="ins__lead">{t.head.lead}</p>
+        <dl class="ins__facts">
+          <div>
+            <dt>{t.facts.release}</dt>
+            <dd>{release.version}</dd>
+          </div>
+          <div>
+            <dt>{t.facts.sha256}</dt>
+            <dd title={image.sha256}>{sha}</dd>
+          </div>
+          <div>
+            <dt>{t.facts.image}</dt>
+            <dd>{size}</dd>
+          </div>
+        </dl>
         <div class="ins__needs">
           <h2>{t.needs.title}</h2>
           <ul>
-            {
-              t.needs.items.map((i) => (
-                <li>
-                  <Icon name="check" class="icon ins__check" />
-                  {i}
-                </li>
-              ))
-            }
+            {t.needs.items.map((i) => <li>{i}</li>)}
           </ul>
         </div>
       </div>
     </section>
-    <section class="section section--band ins__work">
+    <section class="ins__work">
       <div class="container">
         <SoliteInstaller copy={copy} />
       </div>
@@ -70,53 +79,97 @@ const jsonLd = {
 
 <style>
   .ins__head {
-    padding-top: clamp(40px, 6vw, 80px);
-    padding-bottom: clamp(40px, 5vw, 64px);
+    padding-top: clamp(28px, 4vw, 48px);
+    padding-bottom: 24px;
+  }
+  .ins__head .container,
+  .ins__work .container {
+    max-width: 960px;
   }
   .ins__title {
-    margin-top: 14px;
-    font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
-    line-height: 1.04;
-    font-weight: 750;
-    letter-spacing: -0.036em;
+    font-family: var(--mono);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.02em;
     color: var(--text-strong);
-    text-wrap: balance;
-    max-width: 16em;
+  }
+  .ins__lead {
+    margin: 10px 0 0;
+    max-width: 62ch;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .ins__facts {
+    margin: 20px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--border);
+    font-family: var(--mono);
+  }
+  .ins__facts > div {
+    padding: 10px 14px;
+    background: var(--surface);
+    min-width: 0;
+  }
+  .ins__facts dt {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .ins__facts dd {
+    margin: 2px 0 0;
+    font-size: 14px;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
   }
   .ins__needs {
-    margin-top: 28px;
-    padding: 20px 24px;
-    max-width: 760px;
-    border-radius: var(--r-lg);
-    background: var(--surface-sunk);
-    border: 1px solid var(--border);
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: baseline;
+    font-size: 14px;
+    color: var(--text-2);
   }
   .ins__needs h2 {
-    font-size: 18px;
-    font-weight: 650;
-    color: var(--text-strong);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-3);
   }
   .ins__needs ul {
     list-style: none;
-    margin: 12px 0 0;
+    margin: 0;
     padding: 0;
-    display: grid;
-    gap: 10px;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--text);
-  }
-  .ins__needs li {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 4px 20px;
   }
-  .ins__needs :global(.ins__check) {
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
-    color: var(--accent-ink);
+  .ins__needs li::before {
+    content: "+ ";
+    font-family: var(--mono);
+    color: var(--accent-mark);
   }
   .ins__work {
-    padding-block: clamp(40px, 5vw, 72px);
+    padding-bottom: clamp(40px, 5vw, 72px);
+  }
+  @media (max-width: 560px) {
+    .ins__facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ins__facts > div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+    }
+    .ins__facts dd {
+      margin: 0;
+    }
   }
 </style>

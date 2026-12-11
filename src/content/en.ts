@@ -486,19 +486,19 @@ export const en: SiteCopy = {
         "Write Solite to a Sonoff Dongle Max, or repair a Solite dongle that no longer answers, from Chrome or Edge over USB. No terminal, nothing to install.",
     },
     head: {
-      eyebrow: "Install",
-      title: "Install or repair Solite, from your browser",
-      titleAccent: "from your browser",
-      lead: "Plug the dongle into your computer with a USB cable. This page writes Solite to it, or writes it again on a Solite dongle that no longer answers, with no terminal and nothing to install.",
+      title: "Solite installer",
+      lead: "Writes Solite to a Sonoff Dongle Max over USB, repairs a Solite dongle, or puts a saved copy back. It all runs in this tab, and the image is checked against its SHA-256 before any write.",
     },
+    facts: { release: "Release", sha256: "SHA-256", image: "Image" },
     needs: {
-      title: "What you need",
+      title: "Requires",
       items: [
+        "Chrome, Edge or Opera on a computer (Web Serial)",
         "A Sonoff Dongle Max and a USB data cable",
-        "Chrome, Edge or Opera, on a computer (not a phone)",
-        "A few minutes: keep the cable plugged in until the page says it is done",
+        "The cable stays plugged in until the page says it is done",
       ],
     },
+    status: { waiting: "Waiting", ready: "Ready", running: "Running", done: "Done", failed: "Failed" },
     noSerial: {
       title: "This browser cannot talk to the dongle",
       body: "The installer uses Web Serial, which Chrome, Edge and Opera offer on a computer, and which needs JavaScript. Open this page in one of them, or install from a terminal.",
@@ -512,7 +512,7 @@ export const en: SiteCopy = {
     },
     connect: {
       title: "Connect the dongle",
-      lead: "Click, then choose the dongle in the list your browser shows.",
+      lead: "Pick the dongle in the list your browser shows. The page reads the chip, its eFuse bits and the partition table (0x8000), and writes nothing.",
       button: "Connect the dongle",
       busy: "Connecting...",
       hint: "No dongle in the list, or no answer? Unplug it, hold its button, plug the cable back in, release the button and try again.",
@@ -521,7 +521,8 @@ export const en: SiteCopy = {
     },
     found: {
       title: "What is plugged in",
-      labels: { chip: "Chip", revision: "Revision", mac: "MAC address", flash: "Flash", firmware: "Runs" },
+      labels: { chip: "Chip", revision: "Revision", mac: "MAC address", flash: "Flash", secureBoot: "Secure boot", flashEncryption: "Flash encryption", firmware: "Runs", slot: "Slot", verdict: "Verdict" },
+      flags: { on: "on", off: "off", none: "none" },
       flashMb: "{n} MB",
       firmware: { solite: "Solite {version}", other: "Another firmware", empty: "Empty" },
       fit: "This dongle is fit for Solite.",
@@ -537,7 +538,7 @@ export const en: SiteCopy = {
     },
     copy: {
       title: "Keep a copy",
-      lead: "A copy is the whole 16 MB of the dongle in one file: the way back to what runs on it now, its original firmware included. Keep the file private, it may hold your Wi-Fi password and your accounts.",
+      lead: "Reads the whole flash, 0x0 to 0x1000000 (16 MB), checks it against the dongle's own MD5 and saves it as one file: the way back to what runs on it now, its original firmware included. Keep the file private, it may hold your Wi-Fi password and your accounts.",
       button: "Save a copy (16 MB)",
       done: "Copy saved as {name}.",
       kept: "It counts for this connection only, and stops counting after the next write to the dongle.",
@@ -550,25 +551,25 @@ export const en: SiteCopy = {
       title: "What to do",
       install: {
         title: "Install Solite",
-        body: "Erases the whole flash and writes Solite {version}. A copy saved first is needed.",
+        body: "Erases the whole flash, writes Solite {version} at 0x0 and checks it. Needs a copy saved first.",
         button: "Install Solite",
       },
       repair: {
         title: "Repair, keeping the home",
-        body: "Writes Solite {version} again and keeps your rooms, devices, recipes, accounts, Wi-Fi and Zigbee network.",
+        body: "Writes Solite {version} at 0x0 and checks it. The home, from 0xA20000, is not touched: rooms, devices, recipes, accounts, Wi-Fi and the Zigbee network stay.",
         copyTick: "Save a copy first",
         noPicker: "This browser has no save dialog: use « Save a copy » above, or repair without a copy.",
         button: "Repair",
       },
       reinstall: {
         title: "Reinstall, erasing the home",
-        body: "Erases the whole flash, the home included, and writes Solite {version}. A copy saved first is needed.",
+        body: "Erases the whole flash, the home included, writes Solite {version} at 0x0 and checks it. Needs a copy saved first.",
         confirm: "I understand this erases the rooms, devices, recipes, accounts and the Zigbee network",
         button: "Reinstall",
       },
       restore: {
         title: "Put a copy back",
-        body: "Writes a copy of 16 MB over the whole flash, the dongle's original firmware included. A copy of the dongle as it is now, saved first, is needed: that copy is not the one you put back.",
+        body: "Writes a 16 MB copy over the whole flash (0x0 to 0x1000000), the dongle's original firmware included, and checks it. Needs a copy of the dongle as it is now, saved first: not the file you put back.",
         file: "Copy file",
         otherDongle: "This copy is named after another dongle ({mac}). I want to write it to this one.",
         button: "Put the copy back",
@@ -597,6 +598,7 @@ export const en: SiteCopy = {
       check: "Checking",
       reset: "Restarting the dongle",
       percent: "{step}, {n} %",
+      bytes: "{done} / {total} MB",
     },
     done: {
       install: {

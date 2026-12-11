@@ -486,19 +486,19 @@ export const fr: SiteCopy = {
         "Écrivez Solite sur un Sonoff Dongle Max, ou réparez un dongle Solite qui ne répond plus, depuis Chrome ou Edge par USB. Pas de terminal, rien à installer.",
     },
     head: {
-      eyebrow: "Installation",
-      title: "Installer ou réparer Solite, depuis votre navigateur",
-      titleAccent: "depuis votre navigateur",
-      lead: "Branchez le dongle à votre ordinateur avec un câble USB. Cette page y écrit Solite, ou le réécrit sur un dongle Solite qui ne répond plus, sans terminal et sans rien installer.",
+      title: "Installateur Solite",
+      lead: "Écrit Solite sur un Sonoff Dongle Max par USB, répare un dongle Solite, ou remet une copie enregistrée. Tout se passe dans cet onglet, et l'image est vérifiée avec son SHA-256 avant toute écriture.",
     },
+    facts: { release: "Version", sha256: "SHA-256", image: "Image" },
     needs: {
-      title: "Ce qu'il vous faut",
+      title: "Prérequis",
       items: [
+        "Chrome, Edge ou Opera sur un ordinateur (Web Serial)",
         "Un Sonoff Dongle Max et un câble USB qui transmet les données",
-        "Chrome, Edge ou Opera, sur un ordinateur (pas un téléphone)",
-        "Quelques minutes : gardez le câble branché jusqu'à ce que la page dise que c'est fini",
+        "Le câble reste branché jusqu'à ce que la page dise que c'est fini",
       ],
     },
+    status: { waiting: "En attente", ready: "Prêt", running: "En cours", done: "Terminé", failed: "Échec" },
     noSerial: {
       title: "Ce navigateur ne sait pas parler au dongle",
       body: "L'installateur utilise Web Serial, que Chrome, Edge et Opera offrent sur ordinateur, et qui demande JavaScript. Ouvrez cette page dans l'un d'eux, ou installez depuis un terminal.",
@@ -512,7 +512,7 @@ export const fr: SiteCopy = {
     },
     connect: {
       title: "Connecter le dongle",
-      lead: "Cliquez, puis choisissez le dongle dans la liste que montre votre navigateur.",
+      lead: "Choisissez le dongle dans la liste que montre votre navigateur. La page lit la puce, ses bits eFuse et la table de partitions (0x8000), et n'écrit rien.",
       button: "Connecter le dongle",
       busy: "Connexion...",
       hint: "Pas de dongle dans la liste, ou pas de réponse ? Débranchez-le, maintenez son bouton, rebranchez le câble, relâchez le bouton et réessayez.",
@@ -521,7 +521,8 @@ export const fr: SiteCopy = {
     },
     found: {
       title: "Ce qui est branché",
-      labels: { chip: "Puce", revision: "Révision", mac: "Adresse MAC", flash: "Mémoire flash", firmware: "Fait tourner" },
+      labels: { chip: "Puce", revision: "Révision", mac: "Adresse MAC", flash: "Mémoire flash", secureBoot: "Démarrage sécurisé", flashEncryption: "Chiffrement flash", firmware: "Fait tourner", slot: "Emplacement", verdict: "Verdict" },
+      flags: { on: "activé", off: "désactivé", none: "aucun" },
       flashMb: "{n} Mo",
       firmware: { solite: "Solite {version}", other: "Un autre firmware", empty: "Vide" },
       fit: "Ce dongle convient à Solite.",
@@ -537,7 +538,7 @@ export const fr: SiteCopy = {
     },
     copy: {
       title: "Garder une copie",
-      lead: "Une copie, ce sont les 16 Mo entiers du dongle dans un fichier : le chemin du retour vers ce qui y tourne maintenant, son firmware d'origine compris. Gardez ce fichier privé, il peut contenir votre mot de passe Wi-Fi et vos comptes.",
+      lead: "Lit toute la mémoire flash, de 0x0 à 0x1000000 (16 Mo), la vérifie avec la somme MD5 du dongle lui-même et l'enregistre dans un fichier : le chemin du retour vers ce qui y tourne maintenant, son firmware d'origine compris. Gardez ce fichier privé, il peut contenir votre mot de passe Wi-Fi et vos comptes.",
       button: "Enregistrer une copie (16 Mo)",
       done: "Copie enregistrée sous le nom {name}.",
       kept: "Elle ne vaut que pour cette connexion, et ne vaut plus après la prochaine écriture sur le dongle.",
@@ -550,25 +551,25 @@ export const fr: SiteCopy = {
       title: "Que faire",
       install: {
         title: "Installer Solite",
-        body: "Efface toute la mémoire flash et écrit Solite {version}. Une copie enregistrée d'abord est nécessaire.",
+        body: "Efface toute la mémoire flash, écrit Solite {version} en 0x0 et le vérifie. Une copie enregistrée d'abord est nécessaire.",
         button: "Installer Solite",
       },
       repair: {
         title: "Réparer, en gardant la maison",
-        body: "Réécrit Solite {version} et garde vos pièces, appareils, recettes, comptes, le Wi-Fi et le réseau Zigbee.",
+        body: "Écrit Solite {version} en 0x0 et le vérifie. La maison, à partir de 0xA20000, n'est pas touchée : pièces, appareils, recettes, comptes, Wi-Fi et réseau Zigbee restent.",
         copyTick: "Enregistrer une copie d'abord",
         noPicker: "Ce navigateur n'a pas de fenêtre d'enregistrement : utilisez « Enregistrer une copie » plus haut, ou réparez sans copie.",
         button: "Réparer",
       },
       reinstall: {
         title: "Réinstaller, en effaçant la maison",
-        body: "Efface toute la mémoire flash, la maison comprise, et écrit Solite {version}. Une copie enregistrée d'abord est nécessaire.",
+        body: "Efface toute la mémoire flash, la maison comprise, écrit Solite {version} en 0x0 et le vérifie. Une copie enregistrée d'abord est nécessaire.",
         confirm: "Je comprends que cela efface les pièces, appareils, recettes, comptes et le réseau Zigbee",
         button: "Réinstaller",
       },
       restore: {
         title: "Remettre une copie",
-        body: "Écrit une copie de 16 Mo sur toute la mémoire flash, le firmware d'origine du dongle compris. Une copie du dongle tel qu'il est maintenant, enregistrée d'abord, est nécessaire : cette copie n'est pas celle que vous remettez.",
+        body: "Écrit une copie de 16 Mo sur toute la mémoire flash (0x0 à 0x1000000), le firmware d'origine du dongle compris, et la vérifie. Une copie du dongle tel qu'il est maintenant, enregistrée d'abord, est nécessaire : pas le fichier que vous remettez.",
         file: "Fichier de copie",
         otherDongle: "Cette copie porte le nom d'un autre dongle ({mac}). Je veux l'écrire sur celui-ci.",
         button: "Remettre la copie",
@@ -597,6 +598,7 @@ export const fr: SiteCopy = {
       check: "Vérification",
       reset: "Redémarrage du dongle",
       percent: "{step}, {n} %",
+      bytes: "{done} / {total} Mo",
     },
     done: {
       install: {
