@@ -342,7 +342,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Solite cherche chaque heure de nouvelles versions de recettes, en même temps que ses propres mises à jour. Le dongle peut contenir jusqu'à huit recettes, quatre exemplaires de chacune et seize recettes au total ; la page Ressources montre son remplissage."
+          "text": "Solite cherche chaque heure de nouvelles versions de recettes, en même temps que ses propres mises à jour. Le dongle peut contenir jusqu'à huit recettes, quatre exemplaires de chacune et seize exemplaires au total ; la page Ressources montre son remplissage."
         }
       ]
     },

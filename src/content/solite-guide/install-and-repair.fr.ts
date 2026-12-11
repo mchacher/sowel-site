@@ -90,11 +90,11 @@ export const fr: Article = {
       "kind": "shot",
       "image": {
         "src": withBase("/img/fr/solite/guide/installer.webp"),
-        "alt": "La page d'installation avant la connexion du dongle : ce qu'il vous faut, puis l'étape 1, Connecter le dongle, avec son bouton.",
+        "alt": "La page d'installation avant la connexion du dongle : ce qu'il vous faut, puis l'étape 1, Connecter le dongle, avec son bouton.",
         "width": 1280,
         "height": 1070
       },
-      "caption": "La page d'installation au départ : appuyez sur « Connecter le dongle »."
+      "caption": "La page d'installation au départ : appuyez sur « Connecter le dongle »."
     },
     {
       "kind": "h2",
@@ -227,7 +227,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Appuyez sur « Installer Solite ». La page efface toute la mémoire flash et écrit la version actuelle de Solite, puis vérifie ce qu'elle a écrit et redémarre le dongle. Au-dessus des étapes, la page dit « L'image de Solite ... est vérifiée. » quand elle a vérifié dans votre navigateur que le fichier de la version est bien celui attendu ; sans cette ligne, toute écriture est désactivée. Une barre de progression montre l'étape (« Effacement de la mémoire flash », « Écriture », « Vérification », « Redémarrage du dongle ») et le pourcentage. Ne fermez pas l'onglet et ne débranchez pas le dongle."
+          "text": "Appuyez sur « Installer Solite ». La page efface toute la mémoire flash et écrit la version actuelle de Solite, puis vérifie ce qu'elle a écrit et redémarre le dongle. Au-dessus des étapes, la page dit « L'image de Solite ... est vérifiée. » quand elle a vérifié dans votre navigateur que le fichier de la version est bien celui attendu ; sans cette ligne, toute écriture est désactivée. Une barre de progression montre l'étape (« Effacement de la mémoire flash », « Écriture », « Vérification », « Redémarrage du dongle ») et le pourcentage. Ne fermez pas l'onglet et ne débranchez pas le dongle."
         }
       ]
     },

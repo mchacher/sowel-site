@@ -342,7 +342,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Solite checks for new recipe versions every hour, along with its own updates. The dongle holds up to eight recipes, four copies of each and sixteen recipes in all; the Resources page shows how full it is."
+          "text": "Solite checks for new recipe versions every hour, along with its own updates. The dongle holds up to eight recipes, four copies of each and sixteen copies in all; the Resources page shows how full it is."
         }
       ]
     },
