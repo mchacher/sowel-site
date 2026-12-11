@@ -196,7 +196,7 @@ export const fr: Article = {
           "text": "L'étape suivante est « Garder une copie ». Une copie, ce sont les 16 Mo entiers du dongle dans un fichier. Appuyez sur « Enregistrer une copie (16 Mo) » : votre navigateur ouvre une fenêtre d'enregistrement avec un nom comme "
         },
         {
-          "code": "dongle-<MAC>-<date>.bin"
+          "code": "dongle-<MAC>-<date>-<heure>.bin"
         },
         {
           "text": ". Choisissez où mettre le fichier, puis la page lit la mémoire, vérifie la lecture avec la somme de contrôle du dongle lui-même, écrit le fichier et dit « Copie enregistrée sous le nom ... ». C'est votre chemin de retour vers ce que le dongle faisait avant, son firmware d'origine compris. Gardez ce fichier privé : il peut contenir votre mot de passe Wi-Fi et vos comptes."
@@ -359,7 +359,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Pour revenir à un état que vous avez enregistré, utilisez le volet « Remettre une copie », toujours présent. Il demande aussi une copie du dongle tel qu'il est maintenant, enregistrée d'abord par la fenêtre d'enregistrement, car il écrase tout. Dans « Fichier de copie », choisissez la copie à remettre, puis appuyez sur « Remettre la copie ». Le fichier doit faire exactement 16 Mo (16 777 216 octets) : la page dit « Ce fichier n'est pas une copie de 16 Mo. » pour toute autre taille. Le nom du fichier porte l'adresse MAC du dongle d'où il vient. Si c'est celle d'un autre dongle, la page vous demande de cocher « Cette copie porte le nom d'un autre dongle (...). Je veux l'écrire sur celui-ci. » Elle écrit alors toute la mémoire flash, la vérifie et redémarre le dongle."
+          "text": "Pour revenir à un état que vous avez enregistré, utilisez le volet « Remettre une copie », toujours présent. Il demande aussi une copie du dongle tel qu'il est maintenant, enregistrée d'abord par la fenêtre d'enregistrement, car il écrase tout. Cette copie n'est pas celle que vous remettez : le nom du fichier porte l'heure, elle ne remplace donc pas votre bonne copie. Dans « Fichier de copie », choisissez la copie à remettre, puis appuyez sur « Remettre la copie ». Le fichier doit faire exactement 16 Mo (16 777 216 octets) : la page dit « Ce fichier n'est pas une copie de 16 Mo. » pour toute autre taille. Le nom du fichier porte l'adresse MAC du dongle d'où il vient. Si c'est celle d'un autre dongle, la page vous demande de cocher « Cette copie porte le nom d'un autre dongle (...). Je veux l'écrire sur celui-ci. » Elle écrit alors toute la mémoire flash, la vérifie et redémarre le dongle."
         }
       ]
     },

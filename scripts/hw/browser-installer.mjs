@@ -17,7 +17,8 @@ const out = value("--out");
 if (!out) throw new Error("--out <dir> is required");
 const bridge = value("--bridge", "ws://127.0.0.1:47213");
 const doRepair = flag("--repair");
-if (doRepair && !flag("--yes-write")) throw new Error("--repair needs --yes-write");
+const doRestore = flag("--restore-same-copy");
+if ((doRepair || doRestore) && !flag("--yes-write")) throw new Error("--repair needs --yes-write");
 const shots = join(out, "shots-browser-run");
 await mkdir(shots, { recursive: true });
 
@@ -207,6 +208,45 @@ try {
       throw new Error("the saved copy is not 16 MB");
     log(`copy written by the page: ${savedAs} (${statSync(savedAs).size} bytes)`);
     await shot("copy-done");
+  }
+
+  if (doRestore) {
+    // « Put the copy back » with the copy just taken: it writes back exactly what was read (never Install or Reinstall).
+    await page.locator("[data-file]").setInputFiles(savedAs);
+    const btn = page.getByRole("button", { name: "Put the copy back" });
+    log(
+      `restore enabled: ${await btn.isEnabled()}; why: ${await page.locator('[data-action="restore"] [data-why]').textContent()}`,
+    );
+    await btn.click();
+    log("restore started");
+    let checkAt = null;
+    const poll = setInterval(async () => {
+      const text =
+        (await page
+          .locator("[data-step]")
+          .textContent()
+          .catch(() => "")) ?? "";
+      if (checkAt === null && /Checking, \d+ %/.test(text) && !/Checking the copy/.test(text)) {
+        checkAt = Date.now();
+        log(`step after the last block: ${text}`);
+      }
+    }, 500);
+    await page.locator("[data-result]").waitFor({ state: "visible", timeout: 900000 });
+    clearInterval(poll);
+    log(
+      `time from the check step to the result: ${checkAt ? ((Date.now() - checkAt) / 1000).toFixed(1) + " s" : "check step not seen"}`,
+    );
+    const state = await page.locator("[data-result]").getAttribute("data-state");
+    log(`result (${state}): ${await page.locator("[data-result-title]").textContent()}`);
+    if (state !== "ok") code = 2;
+    await shot("restore-result");
+    // connect again and identify
+    await page.getByRole("button", { name: "Connect the dongle" }).click();
+    await page
+      .locator("[data-connect-status]")
+      .filter({ hasText: /connected/i })
+      .waitFor({ timeout: 90000 });
+    log(`identify again: ${(await page.locator("[data-found] dd").allTextContents()).join(" | ")}`);
   }
 
   if (doRepair) {

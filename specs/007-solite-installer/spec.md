@@ -57,9 +57,10 @@ leads to this page first, the terminal way second.
 - R6. The copy reads 0x0 to 0x1000000, then checks the read against the dongle's own MD5 of the same region (the
   flasher stub's command); a mismatch fails the copy (read again). The file is saved through the browser's save dialog
   (File System Access, `showSaveFilePicker`, which every Web Serial browser has), named by default
-  `dongle-<mac, 12 hex digits, lower case>-<YYYY-MM-DD>.bin`. The page keeps it in memory for this session only.
+  `dongle-<mac, 12 hex digits, lower case>-<YYYY-MM-DD>-<HHMM>.bin` (local time: the copy R7b asks for before a put-back must not take the name of the good copy). The page keeps it in memory for this session only. A browser without `showSaveFilePicker` downloads the file instead, and the copy counts once the visitor ticks « I have saved the file » (the tick only confirms the save: the read and its check were done).
 - R7. A copy counts as « taken » for this dongle (same MAC), this session and this connection once the read is
-  checked and the file is written to disk (the save dialog's file closed without error). A cancelled dialog or a
+  checked and the file is written to disk (the save dialog's file closed without error, or, without the dialog, the
+  « I have saved the file » tick). A cancelled dialog or a
   failed write leaves it not taken. Any write to the dongle, and any new connection, makes it not taken again.
 - R7b. **The rule of every erasing write**: a write that can change `storage` (install, reinstall, put a copy back)
   needs a copy taken (R7) of the dongle as it is now. No tick, no option skips it: a dongle read as « Empty » or
@@ -138,7 +139,10 @@ leads to this page first, the terminal way second.
 - 2026-12-11: after the risk review, R7b replaces the « I do not need a way back » tick (a write cut off early can make
   a Solite dongle read as Empty or Another firmware while its home is still in `storage`); a copy is taken only once
   on disk (R6, R7); R17 and R18 added.
-- 2026-12-11: R17's 30 s applies to steps that report progress (read, write). The erase, the two MD5 checks and the final
-  check are single commands that report nothing while they run; they get esptool's own limit of 120 s.
+- 2026-12-11: R17's 30 s applies to steps that report progress (read, write). The single commands that report nothing
+  get esptool's own limit, a little more: the chip erase 130 s, an MD5 of the flash 140 s, and the check after the last
+  block (the stub still programs it, which can be many MB of 0xFF, then hashes: esptool allows 40 s per MB written and
+  8 s per MB hashed) a backstop of 10 minutes. No limit while the save dialog is open. A job whose run was stopped is
+  ignored from then on.
 - 2026-12-11: the copy's save dialog opens first, on the click, before the 4-minute read (a browser lets a page open it
   only soon after a click); a cancelled dialog costs nothing.

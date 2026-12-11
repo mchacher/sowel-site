@@ -76,27 +76,33 @@ export function copyTakenFor(identity: Identity, session: Session): boolean {
   return c !== null && c.mac === macName(identity.mac) && c.connectionId === session.connectionId && c.writes === session.writes;
 }
 
-/** R6: `dongle-<mac>-<YYYY-MM-DD>.bin`, the local date so a copy made late in the evening is not named for tomorrow. */
+/** R6: `dongle-<mac>-<YYYY-MM-DD>-<HHMM>.bin`, local time, so a copy made late in the evening is not named for tomorrow. */
 export function copyFileName(mac: string, now: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");
-  return `dongle-${macName(mac)}-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}.bin`;
+  const day = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+  // The time too: the copy R7b asks for before a restore must not be offered under the name of the good copy.
+  return `dongle-${macName(mac)}-${day}-${p(now.getHours())}${p(now.getMinutes())}.bin`;
 }
 
 /** R6: reads the whole flash, checks it against the dongle's own MD5, and returns the file to offer. */
 export async function copy(dongle: Dongle, now: Date, session: Session, onProgress: Progress = none): Promise<Copy> {
   const id = await checkedIdentity(dongle, onProgress);
   if (plan({ identity: id, image: null, copyTaken: false }).copy.ok === false) throw new Refused("unfit");
+  // Stamped before the read: a write or a new connection during the read makes the copy stale.
+  const { connectionId, writes } = session;
   const data = await dongle.readFlash(0, FLASH_BYTES, (done, total) => onProgress("read", done / total));
   onProgress("verify", 0);
   if (data.length !== FLASH_BYTES) throw new Error("the read is not 16 MB long");
   if (md5(data) !== (await dongle.flashMd5(0, FLASH_BYTES))) throw new Error("the copy differs from what the dongle holds: read it again");
   onProgress("verify", 1);
   const mac = macName(id.mac);
-  return { mac, name: copyFileName(mac, now), data, connectionId: session.connectionId, writes: session.writes };
+  return { mac, name: copyFileName(mac, now), data, connectionId, writes };
 }
 
 async function writeAndReset(dongle: Dongle, data: Uint8Array, onProgress: Progress): Promise<void> {
-  await dongle.writeFlash(0, data, (done, total) => onProgress("write", done / total));
+  // After the last block is acknowledged the stub still programs it and hashes the flash, with no progress: that is
+  // the "check" step, which the watchdog gives a long limit (R17).
+  await dongle.writeFlash(0, data, (done, total) => onProgress(done >= total ? "check" : "write", done / total));
   onProgress("reset", 0);
   await dongle.reset();
   onProgress("reset", 1);

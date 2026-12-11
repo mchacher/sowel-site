@@ -72,6 +72,7 @@ const reasons = Object.keys(t.found.reasons);
             <button type="button" class="btn btn--ghost" data-copy>{t.copy.button}</button>
             <p class="inst__status" data-copy-status aria-live="polite"></p>
           </div>
+          <label class="inst__check" data-saved-row hidden><input type="checkbox" autocomplete="off" data-tick="saved" />{t.copy.savedTick}</label>
         </div>
       </li>
 
@@ -90,6 +91,7 @@ const reasons = Object.keys(t.found.reasons);
               <h3>{t.act.repair.title}</h3>
               <p>{t.act.repair.body.replace("{version}", release.version)}</p>
               <label class="inst__check"><input type="checkbox" autocomplete="off" data-tick="repairCopy" checked />{t.act.repair.copyTick}</label>
+              <p class="inst__why" data-repair-note></p>
               <button type="button" class="btn btn--fill" data-run="repair">{t.act.repair.button}</button>
               <p class="inst__why" data-why></p>
             </section>

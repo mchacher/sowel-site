@@ -7,6 +7,7 @@ import { parseAppDesc } from "../src/lib/solite-flash/appdesc.ts";
 import { bootSlot } from "../src/lib/solite-flash/otadata.ts";
 import { identify } from "../src/lib/solite-flash/identify.ts";
 import { loadImage } from "../src/lib/solite-flash/image.ts";
+import { Watchdog } from "../src/lib/solite-flash/watchdog.ts";
 import { plan } from "../src/lib/solite-flash/plan.ts";
 import {
   Refused,
@@ -208,8 +209,8 @@ test("plan: an unfit dongle refuses everything; a missing image refuses every wr
 
 test("copy: reads the whole flash, names it by MAC and date, and checks it", async () => {
   const d = solite();
-  const c = await copy(d, new Date(2026, 11, 10, 10), newSession());
-  assert.equal(c.name, "dongle-a0b1c2d3e4f5-2026-12-10.bin");
+  const c = await copy(d, new Date(2026, 11, 10, 10, 5), newSession());
+  assert.equal(c.name, "dongle-a0b1c2d3e4f5-2026-12-10-1005.bin");
   assert.equal(c.mac, "a0b1c2d3e4f5");
   assert.equal(c.data.length, FLASH);
   assert.deepEqual(c.data, d.flash);
@@ -394,6 +395,45 @@ test("repair: with a copy of the dongle first, the write count moves so that cop
   const session = await withCopy(d);
   await repair(d, await imageOf(), session);
   await assert.rejects(reinstall(d, await imageOf(), session, true), refusedWith("needsCopy"));
+});
+
+test("watchdog: the silence after the last block is the check step and gets a long limit; a write step does not", async () => {
+  let clock = 0;
+  const wd = new Watchdog(() => clock);
+  const steps = [];
+  const d = solite();
+  const session = await withCopy(d);
+  const file = { name: "x.bin", data: soliteFlash({ version: "0.12.0" }) };
+  wd.touch("identify");
+  await restore(d, file, session, false, {
+    onProgress: (step) => {
+      steps.push(step);
+      wd.touch(step);
+    },
+  });
+  // the fake reports 100 % at once: the last progress before the reset is the check
+  assert.equal(steps.filter((x) => x === "check").length, 1);
+  assert.ok(steps.indexOf("check") < steps.indexOf("reset"));
+  wd.touch("check");
+  clock += 500_000; // a long check, silent
+  assert.equal(wd.stalled(), null);
+  clock += 101_000;
+  assert.equal(wd.stalled(), 600_000);
+  wd.touch("write");
+  clock += 31_000;
+  assert.equal(wd.stalled(), 30_000);
+  wd.touch("choose"); // the save dialog is open: no limit
+  clock += 3_600_000;
+  assert.equal(wd.stalled(), null);
+});
+
+test("copy: stamped before the read, so a write during the read makes it stale", async () => {
+  const d = solite();
+  const session = newSession();
+  newConnection(session);
+  const c = await copy(d, new Date(), session);
+  session.writes += 1;
+  assert.throws(() => commitCopy(session, c), /out of date/);
 });
 
 test("macOfFileName reads both names and nothing else", () => {

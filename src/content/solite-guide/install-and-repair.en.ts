@@ -196,7 +196,7 @@ export const en: Article = {
           "text": "The next step is « Keep a copy ». A copy is the whole 16 MB of the dongle in one file. Press « Save a copy (16 MB) »: your browser opens a save dialog with a name such as "
         },
         {
-          "code": "dongle-<MAC>-<date>.bin"
+          "code": "dongle-<MAC>-<date>-<time>.bin"
         },
         {
           "text": ". Choose where to put the file, then the page reads the memory, checks the read against the dongle's own checksum, writes the file and says « Copy saved as ... ». It is your way back to what the dongle ran before, its original firmware included. Keep the file private: it may hold your Wi-Fi password and your accounts."
@@ -359,7 +359,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "To go back to a state you saved, use the panel « Put a copy back », which is always there. It also needs a copy of the dongle as it is now, saved first through the save dialog, because it overwrites everything. In « Copy file », choose the copy to put back, then press « Put the copy back ». The file must be exactly 16 MB (16,777,216 bytes): the page says « This file is not a copy of 16 MB. » for any other size. The name of the file carries the MAC address of the dongle it came from. If it is another dongle's, the page asks you to tick « This copy is named after another dongle (...). I want to write it to this one. » It then writes the whole flash, checks it and restarts the dongle."
+          "text": "To go back to a state you saved, use the panel « Put a copy back », which is always there. It also needs a copy of the dongle as it is now, saved first through the save dialog, because it overwrites everything. That copy is not the one you put back: the file name carries the time, so it does not replace your good copy. In « Copy file », choose the copy to put back, then press « Put the copy back ». The file must be exactly 16 MB (16,777,216 bytes): the page says « This file is not a copy of 16 MB. » for any other size. The name of the file carries the MAC address of the dongle it came from. If it is another dongle's, the page asks you to tick « This copy is named after another dongle (...). I want to write it to this one. » It then writes the whole flash, checks it and restarts the dongle."
         }
       ]
     },

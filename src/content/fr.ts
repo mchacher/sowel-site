@@ -542,7 +542,8 @@ export const fr: SiteCopy = {
       kept: "Elle ne vaut que pour cette connexion, et ne vaut plus après la prochaine écriture sur le dongle.",
       notSaved: "La copie n'a pas été enregistrée, elle ne compte donc pas. Cliquez sur le bouton pour l'enregistrer à nouveau.",
       saveFailed: "La copie n'a pas pu être enregistrée : {error}. Elle ne compte pas. Cliquez sur le bouton pour réessayer.",
-      noPicker: "Ce navigateur ne peut pas enregistrer de fichier depuis cette page, aucune copie ne peut donc être faite. Utilisez Chrome ou Edge.",
+      noPicker: "Ce navigateur n'a pas de fenêtre d'enregistrement, le fichier a donc été téléchargé. Cochez la case ci-dessous quand vous l'avez enregistré : la copie compte alors.",
+      savedTick: "J'ai enregistré le fichier",
     },
     act: {
       title: "Que faire",
@@ -555,6 +556,7 @@ export const fr: SiteCopy = {
         title: "Réparer, en gardant la maison",
         body: "Réécrit Solite {version} et garde vos pièces, appareils, recettes, comptes, le Wi-Fi et le réseau Zigbee.",
         copyTick: "Enregistrer une copie d'abord",
+        noPicker: "Ce navigateur n'a pas de fenêtre d'enregistrement : utilisez « Enregistrer une copie » plus haut, ou réparez sans copie.",
         button: "Réparer",
       },
       reinstall: {
@@ -565,7 +567,7 @@ export const fr: SiteCopy = {
       },
       restore: {
         title: "Remettre une copie",
-        body: "Écrit une copie de 16 Mo sur toute la mémoire flash, le firmware d'origine du dongle compris. Une copie du dongle tel qu'il est maintenant, enregistrée d'abord, est nécessaire.",
+        body: "Écrit une copie de 16 Mo sur toute la mémoire flash, le firmware d'origine du dongle compris. Une copie du dongle tel qu'il est maintenant, enregistrée d'abord, est nécessaire : cette copie n'est pas celle que vous remettez.",
         file: "Fichier de copie",
         otherDongle: "Cette copie porte le nom d'un autre dongle ({mac}). Je veux l'écrire sur celui-ci.",
         button: "Remettre la copie",
@@ -611,7 +613,7 @@ export const fr: SiteCopy = {
       restore: { title: "La copie est de retour sur le dongle", body: "Le dongle redémarre sur ce que la copie contenait." },
       next: { label: "Le premier démarrage, dans le README de Solite", href: `${SOLITE_REPO}#readme` },
       failed: "Cela n'a pas marché : {error}.",
-      stalled: "Plus rien n'a bougé depuis 30 secondes, la page s'est donc arrêtée. Débranchez le dongle, rebranchez-le et reconnectez-vous. On peut toujours le réécrire.",
+      stalled: "Plus rien n'a bougé depuis {n} secondes, la page s'est donc arrêtée. Débranchez le dongle, rebranchez-le et reconnectez-vous. On peut toujours le réécrire.",
       errorMd5: "ce que le dongle contient ne correspond pas à ce qui a été écrit",
       errorNoData: "le dongle n'a pas répondu",
       again: "On peut toujours réécrire le dongle : débranchez-le, maintenez son bouton, rebranchez-le et connectez-le.",

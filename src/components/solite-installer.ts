@@ -9,12 +9,20 @@ import { plan } from "../lib/solite-flash/plan.ts";
 import type { Refusal } from "../lib/solite-flash/plan.ts";
 import { FLASH_BYTES } from "../lib/solite-flash/partitions.ts";
 import { Refused, commitCopy, copy, copyFileName, copyTakenFor, install, macOfFileName, newConnection, newSession, reinstall, repair, restore } from "../lib/solite-flash/actions.ts";
-import type { RestoreRefusal, Session, Step } from "../lib/solite-flash/actions.ts";
+import type { Copy, RestoreRefusal, Session, Step } from "../lib/solite-flash/actions.ts";
+import { Watchdog } from "../lib/solite-flash/watchdog.ts";
 import type { SoliteInstallerPage } from "../content/types.ts";
 
 type Action = "install" | "repair" | "reinstall" | "restore";
 
 class CopyNotSaved extends Error {}
+class Stalled extends Error {}
+
+/** What a running job gets: whether it is still the page's current run (S8), and its progress. */
+interface Ctx {
+  current(): boolean;
+  progress(step: Step, fraction: number): void;
+}
 
 export function init(): void {
   const root = document.querySelector<HTMLElement>("[data-installer]");
@@ -36,9 +44,10 @@ export function init(): void {
   let currentPort: SerialPort | null = null;
   let logText = "";
   let abortRun: ((e: Error) => void) | null = null;
-  let stalled = false;
-  let lastProgress = 0;
-  let lastStep: Step = "identify";
+  const wd = new Watchdog();
+  let gen = 0; // S8: a job whose run was interrupted is no longer current and acts on nothing
+  let pending: Copy | null = null; // a copy read and checked, waiting for « I have saved the file » (no save dialog)
+  const hasPicker = "showSaveFilePicker" in window;
   let busy = false;
   let restoreFile: { name: string; data: Uint8Array } | null = null;
   let restoreRefusal: RestoreRefusal | null = null;
@@ -60,6 +69,8 @@ export function init(): void {
     file: $<HTMLInputElement>("[data-file]"),
     other: $("[data-other]"),
     details: $("[data-details]"),
+    savedRow: $("[data-saved-row]"),
+    repairNote: $("[data-repair-note]"),
     detailsLog: $("[data-details-log]"),
   };
   const tick = (name: string) => $<HTMLInputElement>(`[data-tick="${name}"]`);
@@ -83,6 +94,8 @@ export function init(): void {
   const refusalText = (r: Refusal | RestoreRefusal): string => t.refusals[r];
 
   function render(): void {
+    tick("repairCopy").disabled = !hasPicker;
+    el.repairNote.textContent = hasPicker ? "" : t.act.repair.noPicker;
     el.connect.disabled = busy || dongle !== null;
     const fit = identity !== null && identity.unfit.length === 0;
     el.found.hidden = identity === null;
@@ -137,9 +150,7 @@ export function init(): void {
   }
 
   function showProgress(step: Step, fraction: number): void {
-    if (stalled) return;
-    lastProgress = Date.now();
-    lastStep = step;
+    wd.touch(step);
     const n = Math.round(Math.min(1, Math.max(0, fraction)) * 100);
     el.progress.hidden = false;
     el.bar.value = n;
@@ -151,12 +162,6 @@ export function init(): void {
     e.returnValue = "";
   }
 
-  // R17: no progress for 30 s stops the action. The erase, the verifications and the final check are single commands
-  // that report nothing while they run, so they get esptool's own limit for them (120 s).
-  const IDLE_MS = 30_000;
-  const SLOW_IDLE_MS = 120_000;
-  const SLOW_STEPS: Step[] = ["erase", "verify", "check"];
-
   function showLog(): void {
     el.details.hidden = logText === "";
     el.detailsLog.textContent = logText;
@@ -167,11 +172,13 @@ export function init(): void {
     logText = `${logText}${line}\n`.slice(-20_000);
   }
 
-  async function run(job: () => Promise<void>, writes: boolean, watch = true): Promise<void> {
+  // R17: the watchdog (watchdog.ts) stops an action whose progress does not move; a stall or a loss of the dongle
+  // ends the run and makes its job not current, so what it still does later is ignored.
+  async function run(job: (ctx: Ctx) => Promise<void>, writes: boolean, watch = true): Promise<void> {
+    const my = ++gen;
+    const ctx: Ctx = { current: () => my === gen, progress: (step, f) => ctx.current() && showProgress(step, f) };
     busy = true;
-    stalled = false;
-    lastProgress = Date.now();
-    lastStep = "identify";
+    wd.touch("identify");
     el.result.hidden = true;
     if (writes) window.addEventListener("beforeunload", guard);
     render();
@@ -180,17 +187,17 @@ export function init(): void {
       abortRun = reject;
       if (watch)
         timer = setInterval(() => {
-          const limit = SLOW_STEPS.includes(lastStep) ? SLOW_IDLE_MS : IDLE_MS;
-          if (Date.now() - lastProgress > limit) {
-            stalled = true;
-            reject(new Error(t.done.stalled));
-          }
+          const limit = wd.stalled();
+          if (limit !== null) reject(new Stalled(fill(t.done.stalled, { n: String(Math.round(limit / 1000)) })));
         }, 1000);
     });
-    const work = job();
+    const work = job(ctx);
     work.catch(() => {}); // a job left behind by a stall must not raise later
     try {
       await Promise.race([work, interrupt]);
+    } catch (e) {
+      gen++; // the job is abandoned: it is not current any more
+      throw e;
     } finally {
       clearInterval(timer);
       abortRun = null;
@@ -212,12 +219,15 @@ export function init(): void {
     $<HTMLAnchorElement>("[data-result-next]").hidden = kind === "failed";
   }
 
-  async function closeDongle(): Promise<void> {
+  /** Closes the dongle the caller was given; does nothing when the page has moved on to another one (S8). */
+  async function closeDongle(d: EsptoolDongle | null = dongle): Promise<void> {
+    if (d !== dongle) return;
     try {
-      await dongle?.close();
+      await d?.close();
     } catch {
       // the port is gone already
     }
+    if (d !== dongle) return;
     dongle = null;
     currentPort = null;
     identity = null;
@@ -230,7 +240,10 @@ export function init(): void {
   /** R18: no tick, no confirmation and no chosen file outlives the dongle it was given for. */
   function clearConsents(): void {
     for (const name of ["reinstallConfirm", "otherDongle"]) tick(name).checked = false;
-    tick("repairCopy").checked = true;
+    tick("repairCopy").checked = hasPicker;
+    tick("saved").checked = false;
+    el.savedRow.hidden = true;
+    pending = null;
     restoreFile = null;
     restoreRefusal = null;
     el.file.value = "";
@@ -241,21 +254,40 @@ export function init(): void {
   }
 
   /**
-   * R6, R7: the save dialog opens first (it needs the click that started this), then the dongle is read and checked,
-   * then the file is written; the copy counts only once `close()` has resolved. A cancel or an error leaves it not taken.
+   * R6, R7: the save dialog opens first (it needs the click that started this; its time is the visitor's, the
+   * watchdog waits), then the dongle is read and checked, then the file is written; the copy counts only once
+   * `close()` has resolved. A cancel or an error leaves it not taken. A browser without the dialog downloads the file
+   * and counts the copy once « I have saved the file » is ticked (the read and its check were done either way).
    */
-  async function saveCopy(): Promise<void> {
+  async function saveCopy(ctx: Ctx, d: EsptoolDongle): Promise<void> {
     const picker = (window as unknown as { showSaveFilePicker?: (o: object) => Promise<SaveHandle> }).showSaveFilePicker;
-    if (!picker) throw new CopyNotSaved(t.copy.noPicker);
     const now = new Date();
-    let handle: SaveHandle;
-    try {
-      handle = await picker({ suggestedName: copyFileName(identity!.mac, now), types: [{ description: "Dongle copy", accept: { "application/octet-stream": [".bin"] } }] });
-    } catch (e) {
-      if (e instanceof DOMException && e.name === "AbortError") throw new CopyNotSaved(t.copy.notSaved);
-      throw new CopyNotSaved(fill(t.copy.saveFailed, { error: e instanceof Error ? e.message : String(e) }));
+    let handle: SaveHandle | null = null;
+    if (picker) {
+      wd.touch("choose");
+      try {
+        handle = await picker({ suggestedName: copyFileName(d.mac, now), types: [{ description: "Dongle copy", accept: { "application/octet-stream": [".bin"] } }] });
+      } catch (e) {
+        if (e instanceof DOMException && e.name === "AbortError") throw new CopyNotSaved(t.copy.notSaved);
+        throw new CopyNotSaved(fill(t.copy.saveFailed, { error: e instanceof Error ? e.message : String(e) }));
+      } finally {
+        wd.touch("identify");
+      }
     }
-    const c = await copy(dongle!, now, session, showProgress);
+    const c = await copy(d, now, session, ctx.progress);
+    if (!ctx.current()) return;
+    if (!handle) {
+      pending = c;
+      const url = URL.createObjectURL(new Blob([c.data as BlobPart], { type: "application/octet-stream" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = c.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      el.savedRow.hidden = false;
+      el.copyStatus.textContent = `${fill(t.copy.done, { name: c.name })} ${t.copy.noPicker}`;
+      return;
+    }
     const writable = await handle.createWritable().catch((e: unknown) => {
       throw new CopyNotSaved(fill(t.copy.saveFailed, { error: e instanceof Error ? e.message : String(e) }));
     });
@@ -266,6 +298,7 @@ export function init(): void {
       await writable.abort().catch(() => {});
       throw new CopyNotSaved(fill(t.copy.saveFailed, { error: e instanceof Error ? e.message : String(e) }));
     }
+    if (!ctx.current()) return;
     commitCopy(session, c);
     el.copyStatus.textContent = `${fill(t.copy.done, { name: c.name })} ${t.copy.kept}`;
   }
@@ -277,7 +310,8 @@ export function init(): void {
     } catch {
       return; // the visitor closed the list
     }
-    await run(async () => {
+    await run(async (ctx) => {
+      if (!ctx.current()) return;
       el.connectStatus.textContent = t.connect.busy;
       newConnection(session); // R7, R18: nothing from an earlier connection counts or stays ticked
       clearConsents();
@@ -304,7 +338,11 @@ export function init(): void {
         await closeDongle();
         el.connectStatus.textContent = t.connect.failed;
       }
-    }, false, false);
+    }, false, false).catch(async () => {
+      // the dongle was lost while it was identified
+      el.connectStatus.textContent = t.connect.lost;
+      await closeDongle();
+    });
     render();
   });
 
@@ -312,27 +350,43 @@ export function init(): void {
     if (dongle === null || event.target !== currentPort) return;
     // A write ends with a reset that may re-plug the bridge; only a loss before it is a failure (R17).
     if (busy) {
-      if (lastStep !== "reset") abortRun?.(new Error(t.connect.lost));
+      if (wd.currentStep() !== "reset") abortRun?.(new Error(t.connect.lost));
       return;
     }
     void closeDongle().then(() => (el.connectStatus.textContent = t.connect.lost));
   });
 
-  el.copyBtn.addEventListener("click", () =>
-    run(async () => {
+  el.copyBtn.addEventListener("click", () => {
+    const d = dongle!;
+    return run(async (ctx) => {
       try {
-        await saveCopy();
+        await saveCopy(ctx, d);
       } catch (e) {
+        if (!ctx.current()) return;
         el.copyStatus.textContent = e instanceof CopyNotSaved ? e.message : fill(t.done.failed, { error: errorText(e) });
       }
     }, false)
       .catch(async (e: unknown) => {
         // a stall or a loss of the dongle (R17)
         el.copyStatus.textContent = errorText(e);
-        await closeDongle();
+        await closeDongle(d);
       })
-      .then(render),
-  );
+      .then(render);
+  });
+
+  // Without a save dialog the file was downloaded; the visitor says it is saved, and only then the copy counts.
+  tick("saved").addEventListener("change", () => {
+    if (tick("saved").checked && pending) {
+      try {
+        commitCopy(session, pending);
+        el.copyStatus.textContent = `${fill(t.copy.done, { name: pending.name })} ${t.copy.kept}`;
+      } catch (e) {
+        el.copyStatus.textContent = errorText(e);
+        tick("saved").checked = false;
+      }
+    } else session.copy = null;
+    render();
+  });
 
   tick("reinstallConfirm").addEventListener("change", render);
   tick("otherDongle").addEventListener("change", render);
@@ -359,24 +413,29 @@ export function init(): void {
     return m;
   }
 
-  async function finish(job: () => Promise<void>, done: Action): Promise<void> {
+  /** A job gets the dongle the click was made on and its run's context; it returns "kept" to stay connected. */
+  type Job = (d: EsptoolDongle, ctx: Ctx) => Promise<void | "kept">;
+
+  async function finish(job: Job, done: Action): Promise<void> {
+    const d = dongle!;
     const failed = async (e: unknown): Promise<void> => {
       const reason = e instanceof Refused ? refusalText(e.reason) : e instanceof CopyNotSaved ? e.message : errorText(e);
       showResult("failed", t.done.failed.replace("{error}", reason), "", true);
-      await closeDongle();
+      await closeDongle(d);
     };
     try {
-      await run(async () => {
+      await run(async (ctx) => {
+        let outcome: void | "kept";
         try {
-          await job();
+          outcome = await job(d, ctx);
         } catch (e) {
-          await failed(e);
+          if (ctx.current()) await failed(e);
           return;
         }
-        if (stalled) return;
-        const d = t.done[done];
-        showResult("ok", fill(d.title, { version }), fill(d.body, { version }));
-        await closeDongle();
+        if (!ctx.current() || outcome === "kept") return;
+        const r = t.done[done];
+        showResult("ok", fill(r.title, { version }), fill(r.body, { version }));
+        await closeDongle(d);
       }, true);
     } catch (e) {
       await failed(e); // a stall or a loss of the dongle (R17)
@@ -384,21 +443,31 @@ export function init(): void {
     render();
   }
 
-  const opts = { onProgress: showProgress };
   const panel = (name: Action) => $(`[data-action="${name}"]`);
   panel("install").querySelector("[data-run]")!.addEventListener("click", () =>
-    finish(() => install(dongle!, image, session, opts), "install"),
+    finish((d, ctx) => install(d, image, session, { onProgress: ctx.progress }), "install"),
   );
   panel("repair").querySelector("[data-run]")!.addEventListener("click", () =>
-    finish(async () => {
-      if (tick("repairCopy").checked && !copyTaken()) await saveCopy();
-      await repair(dongle!, image, session, opts);
+    finish(async (d, ctx) => {
+      if (tick("repairCopy").checked && !copyTaken()) {
+        try {
+          await saveCopy(ctx, d);
+        } catch (e) {
+          // S9: nothing is written, the dongle stays connected, and the visitor sees where they are
+          if (!(e instanceof CopyNotSaved)) throw e;
+          el.copyStatus.textContent = e.message;
+          showResult("failed", e.message, "");
+          return "kept";
+        }
+        if (!copyTaken()) return "kept";
+      }
+      await repair(d, image, session, { onProgress: ctx.progress });
     }, "repair"),
   );
   panel("reinstall").querySelector("[data-run]")!.addEventListener("click", () =>
-    finish(() => reinstall(dongle!, image, session, tick("reinstallConfirm").checked, opts), "reinstall"),
+    finish((d, ctx) => reinstall(d, image, session, tick("reinstallConfirm").checked, { onProgress: ctx.progress }), "reinstall"),
   );
   panel("restore").querySelector("[data-run]")!.addEventListener("click", () =>
-    finish(() => restore(dongle!, restoreFile!, session, tick("otherDongle").checked, opts), "restore"),
+    finish((d, ctx) => restore(d, restoreFile!, session, tick("otherDongle").checked, { onProgress: ctx.progress }), "restore"),
   );
 }

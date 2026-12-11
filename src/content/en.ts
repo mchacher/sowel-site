@@ -542,7 +542,8 @@ export const en: SiteCopy = {
       kept: "It counts for this connection only, and stops counting after the next write to the dongle.",
       notSaved: "The copy was not saved, so it does not count. Click the button to save it again.",
       saveFailed: "The copy could not be saved: {error}. It does not count. Click the button to try again.",
-      noPicker: "This browser cannot save a file from this page, so no copy can be taken. Use Chrome or Edge.",
+      noPicker: "This browser has no save dialog, so the file was downloaded instead. Tick the box below once you have saved it: the copy counts then.",
+      savedTick: "I have saved the file",
     },
     act: {
       title: "What to do",
@@ -555,6 +556,7 @@ export const en: SiteCopy = {
         title: "Repair, keeping the home",
         body: "Writes Solite {version} again and keeps your rooms, devices, recipes, accounts, Wi-Fi and Zigbee network.",
         copyTick: "Save a copy first",
+        noPicker: "This browser has no save dialog: use « Save a copy » above, or repair without a copy.",
         button: "Repair",
       },
       reinstall: {
@@ -565,7 +567,7 @@ export const en: SiteCopy = {
       },
       restore: {
         title: "Put a copy back",
-        body: "Writes a copy of 16 MB over the whole flash, the dongle's original firmware included. A copy of the dongle as it is now, saved first, is needed.",
+        body: "Writes a copy of 16 MB over the whole flash, the dongle's original firmware included. A copy of the dongle as it is now, saved first, is needed: that copy is not the one you put back.",
         file: "Copy file",
         otherDongle: "This copy is named after another dongle ({mac}). I want to write it to this one.",
         button: "Put the copy back",
@@ -611,7 +613,7 @@ export const en: SiteCopy = {
       restore: { title: "The copy is back on the dongle", body: "The dongle restarts on what the copy held." },
       next: { label: "The first start, in Solite's README", href: `${SOLITE_REPO}#readme` },
       failed: "It did not work: {error}.",
-      stalled: "Nothing moved for 30 seconds, so the page stopped. Unplug the dongle, plug it back in and connect again. It can always be written again.",
+      stalled: "Nothing moved for {n} seconds, so the page stopped. Unplug the dongle, plug it back in and connect again. It can always be written again.",
       errorMd5: "what the dongle holds does not match what was written",
       errorNoData: "the dongle did not answer",
       again: "The dongle can always be written again: unplug it, hold its button, plug it back in and connect.",

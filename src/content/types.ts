@@ -309,13 +309,13 @@ export interface SoliteInstallerPage {
     unfit: string;
     reasons: { notEsp32: string; oldRevision: string; flashSize: string; secureBoot: string; flashEncryption: string };
   };
-  copy: { title: string; lead: string; button: string; done: string; kept: string; notSaved: string; saveFailed: string; noPicker: string };
+  copy: { title: string; lead: string; button: string; done: string; kept: string; notSaved: string; saveFailed: string; noPicker: string; savedTick: string };
   /** R17: the closed block that holds esptool's log. */
   details: { summary: string };
   act: {
     title: string;
     install: { title: string; body: string; button: string };
-    repair: { title: string; body: string; copyTick: string; button: string };
+    repair: { title: string; body: string; copyTick: string; noPicker: string; button: string };
     reinstall: { title: string; body: string; confirm: string; button: string };
     restore: { title: string; body: string; file: string; otherDongle: string; button: string };
   };
