@@ -60,8 +60,8 @@ export const en: SiteCopy = {
     choices: {
       label: "Two ways to install it",
       items: [
-        { kind: "server", title: "On your server", body: "The whole home, with Docker, in one command line.", link: { label: "Install Sowel", href: "#install" } },
-        { kind: "dongle", title: "In a dongle", body: "An annex or a small home, with no server, in a Zigbee dongle.", link: { label: "Discover Solite", href: withBase("/en/solite/") } },
+        { kind: "server", title: "Sowel, on your server", body: "The whole home, with Docker, in one command line.", link: { label: "Install Sowel", href: "#install" } },
+        { kind: "dongle", title: "Solite, in a dongle", body: "An apartment or a house, with no server, in a Zigbee dongle.", link: { label: "Discover Solite", href: withBase("/en/solite/") } },
       ],
     },
     install: {
@@ -356,9 +356,9 @@ export const en: SiteCopy = {
   ways: {
     id: "ways",
     eyebrow: "Three ways",
-    title: "Sowel on a server, in a dongle, or both",
+    title: "Sowel on a server, Solite in a dongle, or both",
     titleAccent: "or both",
-    lead: "One model of the home, in two forms. Sowel runs on your server and looks after the whole home. Solite fits in a Zigbee dongle and looks after an annex on its own. Linked, they make one home.",
+    lead: "One model of the home, in two forms. Sowel runs on your server and looks after the whole home. Solite fits in a Zigbee dongle and looks after an apartment or a house on its own. Linked, Solite runs an annex of your Sowel home.",
     cards: [
       {
         kind: "server",
@@ -371,8 +371,8 @@ export const en: SiteCopy = {
       {
         kind: "dongle",
        
-        title: "An annex, in a Zigbee dongle",
-        who: "For a garage, a workshop, a pool house or a small home, with no server.",
+        title: "Solite, in a Zigbee dongle",
+        who: "For an apartment or a house with a few Zigbee devices, and no server.",
         facts: ["The Sonoff Dongle Max, about 43 $: a small box with a Zigbee radio", "No server, no Docker, no cloud", "It proposes the recipes of each room itself"],
         link: { label: "Discover Solite", href: withBase("/en/solite/") },
         drawing: "A Zigbee dongle running Solite",
@@ -390,31 +390,27 @@ export const en: SiteCopy = {
   },
   solite: {
     meta: {
-      title: "Solite: Sowel in a Zigbee dongle",
+      title: "Solite: home automation for your apartment, in a dongle",
       description:
-        "Solite runs Sowel in an off-the-shelf Zigbee dongle, the Sonoff Dongle Max. It looks after an annex or a small home on its own, with no server and no cloud, and joins your Sowel when there is one.",
+        "Solite runs Sowel in an off-the-shelf Zigbee dongle, the Sonoff Dongle Max. Simple home automation for an apartment or a house, with no server and no cloud. With Sowel, it looks after an annex or a garage.",
     },
    
     head: {
-      eyebrow: "Solite",
-      title: "Sowel in a Zigbee dongle",
-      titleAccent: "Zigbee dongle",
-      lead: "Solite looks after a garage, a workshop, a pool house or a small home on its own. No server, no Docker, no cloud: one dongle, powered over USB or PoE.",
+      title: "Home automation for your apartment, in a dongle",
+      titleAccent: "in a dongle",
+      lead: "An apartment or a house, a few Zigbee sensors, plugs and bulbs, and simple home automation that runs on its own: Solite is there for you. No server, no Docker, no cloud.",
       dongle: { name: "Sonoff Dongle Max", price: "about 43 $", source: "Sonoff store price, December 2026" },
       explain: {
-        text: "A dongle is a small box you plug into a USB charger or a network cable. Zigbee is the wireless language that many sensors, plugs and bulbs speak. This dongle holds the Zigbee radio and the small computer Solite runs on.",
+        text: "A dongle is a small box you plug into a USB charger or a network cable. This one holds the Zigbee radio, the wireless language of many sensors, plugs and bulbs, and the small computer Solite runs on.",
         image: { src: withBase("/img/dongle-max.webp"), alt: "The Sonoff Dongle Max: a small grey metal box with two black antennas.", width: 763, height: 800 },
         credit: "Photo: SONOFF (sonoff.tech), product page, read on December 11, 2026",
       },
-      note: "Solite works today. Install it from your browser over USB, or from a terminal if you prefer.",
       quickStart: { label: "Quick start, in about 20 minutes", href: withBase("/en/solite/guide/quick-start/") },
-      image: {
-        src: withBase("/img/en/solite/home.webp"),
-        alt: "Solite's dashboard in the browser: the equipments of a garage and a workshop, and their live state.",
-        width: 1600,
-        height: 1000,
+      install: { label: "Install from your browser", href: withBase("/en/solite/install/") },
+      sowel: {
+        text: "Already have Sowel? Solite can also look after an annex or a garage, and attach it to your Sowel home.",
+        link: { label: "See how they connect", href: withBase("/en/solite/#with-sowel") },
       },
-      windowTitle: "Solite",
     },
     does: {
       eyebrow: "Features",
