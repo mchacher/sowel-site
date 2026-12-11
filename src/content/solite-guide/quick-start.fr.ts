@@ -37,7 +37,7 @@ export const fr: Article = {
             "text": "Un Sonoff Dongle Max"
           },
           {
-            "text": ", environ 43 $ (prix de la boutique Sonoff, décembre 2026)."
+            "text": ", environ 43 $ (prix de la boutique Sonoff, décembre 2026). C'est un petit boîtier que l'on branche sur un chargeur USB ou un câble réseau, avec dedans la radio Zigbee et le petit ordinateur sur lequel tourne Solite."
           }
         ],
         [

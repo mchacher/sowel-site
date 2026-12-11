@@ -37,7 +37,7 @@ export const en: Article = {
             "text": "A Sonoff Dongle Max"
           },
           {
-            "text": ", about 43 $ (Sonoff store price, December 2026)."
+            "text": ", about 43 $ (Sonoff store price, December 2026). It is a small box you plug into a USB charger or a network cable, with the Zigbee radio and the small computer Solite runs on inside."
           }
         ],
         [

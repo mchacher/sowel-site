@@ -361,6 +361,8 @@ export interface SolitePage {
     titleAccent: string;
     lead: string;
     dongle: { name: string; price: string; source: string };
+    /** What a dongle and Zigbee are, for a visitor who has never heard of them, with Sonoff's product photo (spec 006). */
+    explain: { text: string; image: Img; credit: string };
     note: string;
     /** The quick start of the guide (spec 008), linked from the head. */
     quickStart: Link;

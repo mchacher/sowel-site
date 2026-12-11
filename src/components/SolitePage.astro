@@ -49,6 +49,11 @@ const jsonLd = {
             <span><strong>{s.head.dongle.name}</strong>, {s.head.dongle.price}</span>
             <span class="sol__source">({s.head.dongle.source})</span>
           </p>
+          <figure class="sol__what">
+            <img src={s.head.explain.image.src} alt={s.head.explain.image.alt} width={s.head.explain.image.width} height={s.head.explain.image.height} loading="eager" decoding="async" />
+            <figcaption>{s.head.explain.credit}</figcaption>
+          </figure>
+          <p class="sol__explain">{s.head.explain.text}</p>
           <p class="sol__note">{s.head.note}</p>
           <a class="sol__more" href={s.head.quickStart.href} data-solite-quickstart>
             {s.head.quickStart.label}
@@ -206,6 +211,31 @@ const jsonLd = {
   }
   .sol__key :global(.icon) {
     color: var(--accent-ink);
+  }
+  .sol__what {
+    margin: 20px 0 0;
+    width: min(100%, 220px);
+  }
+  .sol__what img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: #fff; /* the photo has a white backdrop: a light card in both themes */
+  }
+  .sol__what figcaption {
+    margin-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-3);
+  }
+  .sol__explain {
+    margin-top: 16px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text);
   }
   .sol__source {
     font-size: 13.5px;
