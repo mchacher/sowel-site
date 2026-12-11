@@ -8,6 +8,7 @@ import Icon from "./Icon.astro";
 import Accent from "./Accent.astro";
 import SectionTag from "./SectionTag.astro";
 import ProductWindow from "./ProductWindow.astro";
+import SoliteLogo from "./SoliteLogo.astro";
 import type { SiteCopy } from "../content/types";
 import { withBase } from "../lib/url";
 
@@ -39,28 +40,32 @@ const jsonLd = {
   <Header copy={copy} inner={{ home: `/${lang}/`, switchHref: withBase(`/${other}/solite/`), current: path }} />
   <main id="main" class="sol">
     <section class="section sol__head">
-      <div class="container sol__split">
+      <div class="container sol__split sol__split--head">
         <div>
-          <SectionTag text={s.head.eyebrow} icon="usb" />
+          <SoliteLogo size={64} wordmark class="sol__logo" />
           <h1 class="sol__title"><Accent text={s.head.title} accent={s.head.titleAccent} /></h1>
           <p class="lead">{s.head.lead}</p>
-          <p class="sol__key">
-            <Icon name="usb" class="icon" />
-            <span><strong>{s.head.dongle.name}</strong>, {s.head.dongle.price}</span>
-            <span class="sol__source">({s.head.dongle.source})</span>
+          <div class="sol__ctas">
+            <a class="btn btn--fill" href={s.head.quickStart.href} data-solite-quickstart>{s.head.quickStart.label}</a>
+            <a class="btn btn--ghost" href={s.head.install.href}>{s.head.install.label}</a>
+          </div>
+          <p class="sol__also">
+            {s.head.sowel.text}{" "}
+            <a href={s.head.sowel.link.href}>{s.head.sowel.link.label}</a>
           </p>
-          <figure class="sol__what">
-            <img src={s.head.explain.image.src} alt={s.head.explain.image.alt} width={s.head.explain.image.width} height={s.head.explain.image.height} loading="eager" decoding="async" />
-            <figcaption>{s.head.explain.credit}</figcaption>
-          </figure>
-          <p class="sol__explain">{s.head.explain.text}</p>
-          <p class="sol__note">{s.head.note}</p>
-          <a class="sol__more" href={s.head.quickStart.href} data-solite-quickstart>
-            {s.head.quickStart.label}
-            <Icon name="arrow-right" class="icon" />
-          </a>
         </div>
-        <ProductWindow title={s.head.windowTitle} image={s.head.image} eager />
+        <figure class="sol__what">
+          <img src={s.head.explain.image.src} alt={s.head.explain.image.alt} width={s.head.explain.image.width} height={s.head.explain.image.height} loading="eager" decoding="async" />
+          <figcaption>
+            <span class="sol__key">
+              <Icon name="usb" class="icon" />
+              <span><strong>{s.head.dongle.name}</strong>, {s.head.dongle.price}</span>
+              <span class="sol__source">({s.head.dongle.source})</span>
+            </span>
+            <span class="sol__explain">{s.head.explain.text}</span>
+            <span class="sol__credit">{s.head.explain.credit}</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -186,6 +191,9 @@ const jsonLd = {
     .sol__split--rev {
       grid-template-columns: 5fr 7fr;
     }
+    .sol__split--head {
+      grid-template-columns: 7fr 5fr;
+    }
   }
   .sol__title {
     margin-top: 14px;
@@ -196,46 +204,61 @@ const jsonLd = {
     color: var(--text-strong);
     text-wrap: balance;
   }
+  .sol__logo {
+    display: block;
+    margin-bottom: 8px;
+  }
+  .sol__what {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+  .sol__what img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 16px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+    background: #fff; /* the photo has a white backdrop: a light card in both themes */
+  }
+  .sol__what figcaption {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
   .sol__key {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: 24px;
-    padding: 12px 16px;
-    border-radius: var(--r-md);
-    background: var(--surface-sunk);
-    border: 1px solid var(--border);
     font-size: 15.5px;
     color: var(--text);
   }
   .sol__key :global(.icon) {
     color: var(--accent-ink);
   }
-  .sol__what {
-    margin: 20px 0 0;
-    width: min(100%, 220px);
+  .sol__explain {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-2);
   }
-  .sol__what img {
-    display: block;
-    width: 100%;
-    height: auto;
-    padding: 8px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--border);
-    background: #fff; /* the photo has a white backdrop: a light card in both themes */
-  }
-  .sol__what figcaption {
-    margin-top: 6px;
+  .sol__credit {
     font-size: 12.5px;
     line-height: 1.4;
     color: var(--text-3);
   }
-  .sol__explain {
-    margin-top: 16px;
+  .sol__also {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
     font-size: 15.5px;
     line-height: 1.6;
-    color: var(--text);
+    color: var(--text-2);
+  }
+  .sol__also a {
+    color: var(--accent-ink);
+    font-weight: 600;
   }
   .sol__source {
     font-size: 13.5px;

@@ -17,3 +17,10 @@ const { size = 32 } = Astro.props;
   <path d="M75 94 Q81 84 87 94" stroke="var(--p-mid)" stroke-width="7" stroke-linecap="round"></path>
   <path d="M113 94 Q119 84 125 94" stroke="var(--p-mid)" stroke-width="7" stroke-linecap="round"></path>
 </svg>
+
+<style>
+  /* Never squeezed by a crowded flex row (the header lost its logo to 0 px once the Solite link was added). */
+  .logo {
+    flex: none;
+  }
+</style>

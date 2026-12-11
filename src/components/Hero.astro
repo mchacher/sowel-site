@@ -2,6 +2,8 @@
 import type { SiteCopy } from "../content/types";
 import Icon from "./Icon.astro";
 import Accent from "./Accent.astro";
+import Logo from "./Logo.astro";
+import SoliteLogo from "./SoliteLogo.astro";
 
 interface Props {
   copy: SiteCopy;
@@ -12,6 +14,7 @@ const { hero } = Astro.props.copy;
 <section class="hero" id="top">
   <div class="container hero__inner">
     <div class="hero__intro">
+      <span class="hero__logo"><Logo size={72} /></span>
       <p class="eyebrow hero__eyebrow">{hero.eyebrow}</p>
       <h1 class="hero__title"><Accent text={hero.title} accent={hero.titleAccent} /></h1>
       <p class="hero__lead">{hero.lead}</p>
@@ -26,7 +29,7 @@ const { hero } = Astro.props.copy;
             <li>
               <a class="choice" href={c.link.href} data-choice={c.kind}>
                 <span class="choice__tile" aria-hidden="true">
-                  <Icon name={c.kind === "server" ? "server" : "usb"} class="icon" />
+                  {c.kind === "server" ? <Logo size={30} /> : <SoliteLogo size={26} />}
                 </span>
                 <span class="choice__text">
                   <span class="choice__title">
@@ -123,6 +126,15 @@ const { hero } = Astro.props.copy;
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+  /* The hero is dark in both themes: the ink of the logos turns light, as in the header. */
+  .hero__logo,
+  .choice__tile {
+    --p-500: #f3f7fa;
+  }
+  .hero__logo {
+    display: block;
+    margin-bottom: 20px;
   }
   .hero__eyebrow {
     padding: 6px 14px 6px 12px;

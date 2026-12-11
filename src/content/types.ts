@@ -362,18 +362,17 @@ export interface SoliteInstallerPage {
 export interface SolitePage {
   meta: { title: string; description: string };
   head: {
-    eyebrow: string;
     title: string;
     titleAccent: string;
     lead: string;
     dongle: { name: string; price: string; source: string };
     /** What a dongle and Zigbee are, for a visitor who has never heard of them, with Sonoff's product photo (spec 006). */
     explain: { text: string; image: Img; credit: string };
-    note: string;
-    /** The quick start of the guide (spec 008), linked from the head. */
+    /** The quick start of the guide (spec 008) and the browser installer (spec 007), the head's two buttons. */
     quickStart: Link;
-    image: Img;
-    windowTitle: string;
+    install: Link;
+    /** The second use, for a visitor who has Sowel: an annex or a garage, linked to the « with Sowel » section. */
+    sowel: { text: string; link: Link };
   };
   does: {
     eyebrow: string;
