@@ -49,8 +49,8 @@ leads to this page first, the terminal way second.
   descriptor of the slot the boot data selects), « Another firmware » (a partition table without Solite's
   `storage`, or an app whose project is not Solite's), or « Empty » (no partition table).
 - R5. Unfit, and every write refused with the reason (the guards of `box.sh identify`): not an ESP32; a revision below
-  3; a flash other than 16 MB; secure boot on (eFuse `ABS_DONE_0` or `ABS_DONE_1`); flash encryption on (an odd
-  number of bits in `FLASH_CRYPT_CNT`). No eFuse is ever written.
+  3; a flash other than 16 MB; secure boot on (eFuse `ABS_DONE_0` or `ABS_DONE_1`); flash encryption on or once on (any
+  bit of `FLASH_CRYPT_CNT`, as `box.sh`). No eFuse is ever written.
 
 ### The copy
 
@@ -115,7 +115,7 @@ leads to this page first, the terminal way second.
 ## Review notes
 
 - 2026-12-11: `EsptoolDongle` lives in `esptool-dongle.ts`, not `dongle.ts`, so the Node tests never import esptool-js.
-- 2026-12-11: R5 follows esptool's rule for `FLASH_CRYPT_CNT` (an odd number of bits set means encryption on), as the spec says; `box.sh` is stricter (any bit). One bit or three bits: unfit; two bits: fit.
+- 2026-12-11: R5 refuses any bit of `FLASH_CRYPT_CNT`, as `box.sh` does (the maintainer's session): an even count means encryption was on once, not a dongle to write blind.
 - 2026-12-11: `ABS_DONE_1` counts only from chip revision 3 (esptool's rule); revisions below 3 are unfit anyway.
 - 2026-12-11: the « Preview » label is gone everywhere (home hero, the three ways, the Solite page); `checkWays` now fails on any badge.
 - 2026-12-11: the next-steps link after an install points at Solite's README until spec 008's guide pages exist, then at the guide.

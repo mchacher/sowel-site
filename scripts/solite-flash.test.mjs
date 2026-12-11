@@ -121,7 +121,7 @@ test("identify: each unfit reason, and the eFuse counter's odd and even bits", a
     "ABS_DONE_1 counts from revision 3 only",
   );
   assert.deepEqual(await reasons({ cryptCnt: 1 }), ["flashEncryption"]);
-  assert.deepEqual(await reasons({ cryptCnt: 3 }), [], "two bits set: encryption is off");
+  assert.deepEqual(await reasons({ cryptCnt: 3 }), ["flashEncryption"], "two bits set: refused, as box.sh");
   assert.deepEqual(await reasons({ cryptCnt: 2 }), ["flashEncryption"]);
   assert.deepEqual(await reasons({ cryptCnt: 7 }), ["flashEncryption"]);
 });

@@ -37,12 +37,6 @@ export interface Identity {
   table: Uint8Array;
 }
 
-const popcount = (n: number) => {
-  let c = 0;
-  for (let v = n; v; v >>>= 1) c += v & 1;
-  return c;
-};
-
 export async function identify(dongle: Dongle): Promise<Identity> {
   const { major } = dongle.chipRevision;
   const isEsp32 = dongle.chipName === "ESP32";
@@ -55,8 +49,9 @@ export async function identify(dongle: Dongle): Promise<Identity> {
     secureBoot = (abs & ABS_DONE_0) !== 0 || (major >= 3 && (abs & ABS_DONE_1) !== 0);
     const cnt =
       ((await dongle.readReg(EFUSE_FLASH_CRYPT_CNT_REG)) >>> EFUSE_FLASH_CRYPT_CNT_SHIFT) & EFUSE_FLASH_CRYPT_CNT_MASK;
-    // Encryption is on when an odd number of the counter's bits is set (esptool's rule).
-    flashEncryption = popcount(cnt) % 2 === 1;
+    // Any bit of the counter refuses the dongle, as box.sh does: an odd count means encryption is on (esptool's
+    // rule), an even non-zero count means it was on once, and such a dongle is not one to write blind.
+    flashEncryption = cnt !== 0;
     if (major < 3) unfit.push("oldRevision");
   }
   if (dongle.flashSizeBytes !== FLASH_BYTES) unfit.push("flashSize");
