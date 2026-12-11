@@ -71,14 +71,14 @@ also stands above the hero's eyebrow, so the landing page shows whose site it is
 - Placed right after the hero, before « The model ». Anchor `#ways`, listed first in the section nav (the dots and
   the phone dock). The header's section links leave it out: the section sits right under the hero, and the header
   has no room for it once the Solite link is there.
-- Three cards, same layout, each: a small drawing (a server; a dongle; the two linked), a title, who it is for, two
-  or three facts, one link.
+- Three cards, same layout, each: a small drawing (Sowel's logo; Solite's logo; the two linked), a title, who it is
+  for, two or three facts, one link.
 
-| Card            | Title (fr / en)                                                                | Link                                               |
-| --------------- | ------------------------------------------------------------------------------ | -------------------------------------------------- |
-| Sowel           | « Toute la maison, sur votre serveur » / "The whole home, on your server"      | `#install` (the existing install section)          |
-| Solite, Preview | « Solite, dans un dongle Zigbee » / "Solite, in a Zigbee dongle"               | `/fr/solite/`, `/en/solite/`                       |
-| Both            | « La dépendance dans votre maison Sowel » / "The annex inside your Sowel home" | `/fr/solite/#avec-sowel`, `/en/solite/#with-sowel` |
+| Card            | Title (fr / en)                                                               | Link                                               |
+| --------------- | ----------------------------------------------------------------------------- | -------------------------------------------------- |
+| Sowel           | « Toute la maison, sur votre serveur » / "The whole home, on your server"     | `#install` (the existing install section)          |
+| Solite, Preview | « Solite, la domotique sans souci » / "Solite, peace of mind home automation" | `/fr/solite/`, `/en/solite/`                       |
+| Both            | « Une annexe dans votre maison Sowel » / "An annex inside your Sowel home"    | `/fr/solite/#avec-sowel`, `/en/solite/#with-sowel` |
 
 - Under the cards, one line for the common thread: the same zones, equipments, recipes and modes in both; no Sowel
   cloud, no telemetry, your data stays at home.

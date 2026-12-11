@@ -61,7 +61,7 @@ export const en: SiteCopy = {
       label: "Two ways to install it",
       items: [
         { kind: "server", title: "Sowel, on your server", body: "The whole home, with Docker, in one command line.", link: { label: "Install Sowel", href: "#install" } },
-        { kind: "dongle", title: "Solite, in a dongle", body: "A small setup, with no server, in a Zigbee dongle.", link: { label: "Discover Solite", href: withBase("/en/solite/") } },
+        { kind: "dongle", title: "Solite, in a dongle", body: "Peace of mind home automation for small setups, with no server.", link: { label: "Discover Solite", href: withBase("/en/solite/") } },
       ],
     },
     install: {
@@ -358,7 +358,7 @@ export const en: SiteCopy = {
     eyebrow: "Three ways",
     title: "Sowel on a server, Solite in a dongle, or both",
     titleAccent: "or both",
-    lead: "One model of the home, in two forms. Sowel runs on your server and looks after the whole home. Solite fits in a Zigbee dongle and looks after a small setup on its own. Linked, Solite runs an annex of your Sowel home.",
+    lead: "One model of the home, in two forms. Sowel runs on your server and looks after the whole home. Solite, peace of mind home automation for small setups, fits in a Zigbee dongle. Linked, Solite looks after an annex of your Sowel home.",
     cards: [
       {
         kind: "server",
@@ -371,16 +371,16 @@ export const en: SiteCopy = {
       {
         kind: "dongle",
        
-        title: "Solite, in a Zigbee dongle",
-        who: "For a small setup with a few Zigbee devices, and no server.",
-        facts: ["The Sonoff Dongle Max, about 43 $: a small box with a Zigbee radio", "No server, no Docker, no cloud", "It proposes the recipes of each room itself"],
+        title: "Solite, peace of mind home automation",
+        who: "For a small setup: a few Zigbee devices, in an apartment for instance.",
+        facts: ["Set up in about twenty minutes, from your browser", "Responsive, with no server, no Docker, no cloud", "In the Sonoff Dongle Max, about 43 $"],
         link: { label: "Discover Solite", href: withBase("/en/solite/") },
         drawing: "A Zigbee dongle running Solite",
       },
       {
         kind: "both",
-        title: "The annex inside your Sowel home",
-        who: "For a home that has Sowel, and an annex at the end of the garden.",
+        title: "An annex inside your Sowel home",
+        who: "For a home that has Sowel, and a garage or an annex to automate.",
         facts: ["Solite's equipments show up live in Sowel", "Sowel orders them, Solite applies its own rules", "If the link drops, Solite carries on alone"],
         link: { label: "See how they link", href: withBase("/en/solite/#with-sowel") },
         drawing: "A server running Sowel linked to a dongle running Solite",

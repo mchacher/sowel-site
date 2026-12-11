@@ -4,12 +4,14 @@ import type { SiteCopy, WayCard } from "../content/types";
 import Icon from "./Icon.astro";
 import Accent from "./Accent.astro";
 import SectionTag from "./SectionTag.astro";
+import Logo from "./Logo.astro";
+import SoliteLogo from "./SoliteLogo.astro";
 
 interface Props {
   copy: SiteCopy;
 }
 const { ways } = Astro.props.copy;
-// The drawing of each way: the pieces of hardware, and a link between them for the third.
+// The drawing of each way: the product logos (Sowel's house, Solite's house with its antenna), linked for the third.
 const PIECES: Record<WayCard["kind"], ("server" | "usb")[]> = {
   server: ["server"],
   dongle: ["usb"],
@@ -35,7 +37,7 @@ const PIECES: Record<WayCard["kind"], ("server" | "usb")[]> = {
                 <>
                   {n > 0 && <span class="way__link" aria-hidden="true"><Icon name="link" class="icon" /></span>}
                   <span class="way__piece">
-                    <Icon name={piece} class="icon way__icon" />
+                    {piece === "server" ? <Logo size={38} /> : <SoliteLogo size={36} />}
                     <span class="way__name">{piece === "server" ? "Sowel" : "Solite"}</span>
                   </span>
                 </>
