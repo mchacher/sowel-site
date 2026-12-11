@@ -21,7 +21,15 @@ if (doRepair && !flag("--yes-write")) throw new Error("--repair needs --yes-writ
 const shots = join(out, "shots-browser-run");
 await mkdir(shots, { recursive: true });
 
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".bin": "application/octet-stream", ".woff2": "font/woff2" };
+const types = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".bin": "application/octet-stream",
+  ".woff2": "font/woff2",
+};
 const dist = join(process.cwd(), "dist");
 const server = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
@@ -67,7 +75,7 @@ const fakeSerial = (url) => {
           const m = JSON.parse(ev.data);
           const w = this.pending.get(m.id);
           this.pending.delete(m.id);
-          if (w) (m.ok ? w.res() : w.rej(new Error(m.error)));
+          if (w) m.ok ? w.res() : w.rej(new Error(m.error));
         } else ctl.enqueue(new Uint8Array(ev.data));
       };
       await new Promise((res, rej) => {
@@ -88,7 +96,12 @@ const fakeSerial = (url) => {
       return { usbVendorId: 0x10c4, usbProductId: 0xea60 };
     }
     async setSignals(s) {
-      await this.call({ op: "signals", dtr: s.dataTerminalReady, rts: s.requestToSend, brk: s.break });
+      await this.call({
+        op: "signals",
+        dtr: s.dataTerminalReady,
+        rts: s.requestToSend,
+        brk: s.break,
+      });
     }
     async forget() {}
   }
@@ -100,50 +113,76 @@ const fakeSerial = (url) => {
 
 const t0 = Date.now();
 const log = (m) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)} s] ${m}`);
-const exe = join(homedir(), "Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing");
+const exe = join(
+  homedir(),
+  "Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+);
 const browser = await chromium.launch({ executablePath: exe, headless: true });
 let n = 0;
 let page;
-const shot = async (name) => page.screenshot({ path: join(shots, `${String(++n).padStart(2, "0")}-${name}.png`), fullPage: true });
+const shot = async (name) =>
+  page.screenshot({
+    path: join(shots, `${String(++n).padStart(2, "0")}-${name}.png`),
+    fullPage: true,
+  });
 let code = 0;
 try {
-  const ctx = await browser.newContext({ acceptDownloads: true, bypassCSP: true, // the page CSP (connect-src self) would block the test bridge socket
-    viewport: { width: 1100, height: 1500 } });
+  const ctx = await browser.newContext({
+    acceptDownloads: true,
+    bypassCSP: true, // the page CSP (connect-src self) would block the test bridge socket
+    viewport: { width: 1100, height: 1500 },
+  });
   page = await ctx.newPage();
   page.on("pageerror", (e) => log(`pageerror: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && log(`console.error: ${m.text()}`));
   await page.addInitScript(fakeSerial, bridge);
   await page.goto(`${base}/en/solite/install/`);
-  await page.locator("[data-release]").filter({ hasText: /is checked/ }).waitFor({ timeout: 60000 }).catch(() => {});
+  await page
+    .locator("[data-release]")
+    .filter({ hasText: /is checked/ })
+    .waitFor({ timeout: 60000 })
+    .catch(() => {});
   log(`release line: ${await page.locator("[data-release]").textContent()}`);
   await shot("loaded");
 
   await page.getByRole("button", { name: "Connect the dongle" }).click();
   await page.locator("[data-verdict]").filter({ hasText: /\S/ }).waitFor({ timeout: 90000 });
   const facts = await page.locator("[data-found] dd").allTextContents();
-  log(`identity: ${facts.join(" | ")}; verdict: ${await page.locator("[data-verdict]").textContent()}`);
+  log(
+    `identity: ${facts.join(" | ")}; verdict: ${await page.locator("[data-verdict]").textContent()}`,
+  );
   await shot("identified");
 
   if (!flag("--skip-copy")) {
-  const copyBtn = page.getByRole("button", { name: "Save a copy (16 MB)" });
-  await copyBtn.waitFor({ state: "visible" });
-  const dl = page.waitForEvent("download", { timeout: 600000 });
-  await copyBtn.click();
-  log("copy started");
-  await shot("copy-started");
-  const tick = setInterval(async () => log(`progress: ${await page.locator("[data-step]").textContent().catch(() => "?")}`), 15000);
-  const d = await dl;
-  clearInterval(tick);
-  const file = join(out, d.suggestedFilename());
-  await d.saveAs(file);
-  log(`copy downloaded: ${file} (${statSync(file).size} bytes)`);
-  await shot("copy-done");
-
+    const copyBtn = page.getByRole("button", { name: "Save a copy (16 MB)" });
+    await copyBtn.waitFor({ state: "visible" });
+    const dl = page.waitForEvent("download", { timeout: 600000 });
+    await copyBtn.click();
+    log("copy started");
+    await shot("copy-started");
+    const tick = setInterval(
+      async () =>
+        log(
+          `progress: ${await page
+            .locator("[data-step]")
+            .textContent()
+            .catch(() => "?")}`,
+        ),
+      15000,
+    );
+    const d = await dl;
+    clearInterval(tick);
+    const file = join(out, d.suggestedFilename());
+    await d.saveAs(file);
+    log(`copy downloaded: ${file} (${statSync(file).size} bytes)`);
+    await shot("copy-done");
   }
 
   if (doRepair) {
     const repairBtn = page.getByRole("button", { name: "Repair", exact: true });
-    log(`repair enabled: ${await repairBtn.isEnabled()}; why: ${await page.locator('[data-action="repair"] [data-why]').textContent()}`);
+    log(
+      `repair enabled: ${await repairBtn.isEnabled()}; why: ${await page.locator('[data-action="repair"] [data-why]').textContent()}`,
+    );
     await shot("before-repair");
     await repairBtn.click();
     log("repair started");

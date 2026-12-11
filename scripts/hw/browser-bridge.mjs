@@ -22,8 +22,12 @@ const wss = new WebSocketServer({ host: "127.0.0.1", port: listen });
 console.log(`bridge: listening on ws://127.0.0.1:${listen} for ${path}`);
 
 let sp = null;
-let up = 0, down = 0;
-setInterval(() => up + down && console.log(`bridge: to dongle ${up} B, from dongle ${down} B`), 5000).unref();
+let up = 0,
+  down = 0;
+setInterval(
+  () => up + down && console.log(`bridge: to dongle ${up} B, from dongle ${down} B`),
+  5000,
+).unref();
 const signals = { dtr: false, rts: false, brk: false };
 const p = (fn) => new Promise((res, rej) => fn((e) => (e ? rej(e) : res())));
 
@@ -44,7 +48,10 @@ wss.on("connection", (ws) => {
         const port = new SerialPort({ path, baudRate: m.baudRate, autoOpen: false });
         await p((cb) => port.open(cb));
         await p((cb) => port.set(signals, cb));
-        port.on("data", (d) => (down += d.length, 0) || ws.readyState === 1 && ws.send(d, { binary: true }));
+        port.on(
+          "data",
+          (d) => ((down += d.length), 0) || (ws.readyState === 1 && ws.send(d, { binary: true })),
+        );
         port.on("error", (e) => console.error("bridge: port error", e.message));
         sp = port;
       } else if (m.op === "close") {
@@ -62,7 +69,9 @@ wss.on("connection", (ws) => {
   };
   ws.on("message", (data, isBinary) => {
     // One at a time, in order: a reset sequence depends on it.
-    queue = queue.then(() => handle(data, isBinary)).catch((e) => console.error("bridge:", e.message));
+    queue = queue
+      .then(() => handle(data, isBinary))
+      .catch((e) => console.error("bridge:", e.message));
   });
   ws.on("close", async () => {
     await queue;
