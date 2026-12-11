@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkPage } from "./lib/html.mjs";
+import { checkHeroChoices, checkPage, checkSoliteLink, checkWays } from "./lib/html.mjs";
 
 const good = `<html lang="en"><head><title>T</title>
 <meta name="description" content="A description that is long enough to count.">
@@ -513,6 +513,149 @@ test("a Docs menu missing a tutorial, or its group, or the current mark: each is
   assert.ok(
     checkDocsMenu(withTutorials(menu(), TUTS), opts({ tutorials: TUTS, current: TUTS[0] })).some(
       (m) => m.includes("current tutorial is not marked"),
+    ),
+  );
+});
+
+// Spec 006: the three ways and the Solite page.
+
+const card = (kind, { badge = false, links = 1, named = true } = {}) =>
+  `<li class="way" data-way="${kind}"><div class="way__drawing" role="img"${named ? ' aria-label="A drawing"' : ""}></div>` +
+  (badge ? '<p class="way__badge" data-way-badge>Preview</p>' : "") +
+  `<h3>T</h3><ul class="way__facts"><li>a</li><li>b</li></ul>` +
+  '<a href="#x" data-way-link>Go</a>'.repeat(links) +
+  "</li>";
+const ways = (cards) =>
+  `<section class="section" id="ways"><ul class="ways" data-ways>${cards.join("")}</ul></section>`;
+
+test("three ways with one link each and no badge pass", () => {
+  assert.deepEqual(checkWays(ways([card("server"), card("dongle"), card("both")])), []);
+});
+
+test("a missing way is reported", () => {
+  const p = checkWays(ways([card("server"), card("dongle")]));
+  assert.ok(p.some((m) => m.includes("expected the cards server,dongle,both")));
+});
+
+test("a badge on a card is reported", () => {
+  const p = checkWays(ways([card("server"), card("dongle", { badge: true }), card("both")]));
+  assert.ok(p.some((m) => m.includes("dongle card carries a badge")));
+});
+
+test("a card with two links or an unnamed drawing is reported", () => {
+  const p = checkWays(
+    ways([card("server", { links: 2 }), card("dongle", { named: false }), card("both")]),
+  );
+  assert.ok(p.some((m) => m.includes("server card has 2 links")));
+  assert.ok(p.some((m) => m.includes("dongle card's drawing has no name")));
+});
+
+test("a home page without the section is reported", () => {
+  assert.deepEqual(checkWays("<main></main>"), ["no #ways section"]);
+});
+
+test("a product page whose language pair points elsewhere is reported", () => {
+  const page = good
+    .replace('hreflang="en" href="a"', 'hreflang="en" href="https://x/en/solite/"')
+    .replace('hreflang="fr" href="b"', 'hreflang="fr" href="https://x/fr/"');
+  const p = checkPage(page, { lang: "en", product: "solite" });
+  assert.ok(p.some((m) => m === "hreflang fr does not point at the solite page"));
+  assert.ok(!p.some((m) => m.startsWith("hreflang en")));
+});
+
+test("the header's Solite link: present, right target, current only on its page", () => {
+  const a = '<a class="solite" href="/fr/solite/" data-solite-link>Solite</a>';
+  assert.deepEqual(checkSoliteLink(a, { href: "/fr/solite/" }), []);
+  assert.deepEqual(checkSoliteLink("<header></header>", { href: "/fr/solite/" }), [
+    "no Solite link in the header",
+  ]);
+  assert.ok(
+    checkSoliteLink(a, { href: "/fr/solite/", current: true })[0].includes("not marked current"),
+  );
+  assert.ok(checkSoliteLink(a, { href: "/en/solite/" })[0].includes("points at /fr/solite/"));
+});
+
+test("the hero offers a server then a dongle, and nothing else", () => {
+  const hero = (kinds) =>
+    `<ul class="choices" data-hero-choices>${kinds.map((k) => `<li><a href="#" data-choice="${k}">${k}</a></li>`).join("")}</ul>`;
+  assert.deepEqual(checkHeroChoices(hero(["server", "dongle"])), []);
+  assert.ok(checkHeroChoices(hero(["server"]))[0].includes("found server"));
+  assert.deepEqual(checkHeroChoices("<section></section>"), ["no choices in the hero"]);
+});
+
+// Spec 008: the Solite guide makes a group of its own in the Docs menu, and has an index and pages.
+import { checkGuideIndex, checkGuidePage } from "./lib/html.mjs";
+
+const withGuide = (html, paths, current) =>
+  html.replace(
+    `</nav>`,
+    `<section><p class="docs__group">Solite</p><ul>` +
+      paths
+        .map(
+          (t) =>
+            `<li><a class="docs__item" href="${t}" data-docs-guide${t === current ? ' aria-current="page"' : ""}><span>Page</span></a></li>`,
+        )
+        .join("") +
+      `</ul></section></nav>`,
+  );
+const GUIDE = ["/en/solite/guide/", "/en/solite/guide/quick-start/", "/en/solite/guide/everyday/"];
+
+test("a Docs menu with the Solite guide group: no problem, the current page is marked", () => {
+  assert.deepEqual(checkDocsMenu(withGuide(menu(), GUIDE), opts({ guide: GUIDE })), []);
+  assert.deepEqual(
+    checkDocsMenu(withGuide(menu(), GUIDE, GUIDE[2]), opts({ guide: GUIDE, current: GUIDE[2] })),
+    [],
+  );
+});
+
+test("a Docs menu missing a guide page, its group or the current mark is reported", () => {
+  assert.ok(
+    checkDocsMenu(withGuide(menu(), GUIDE.slice(0, 2)), opts({ guide: GUIDE })).some((m) =>
+      m.includes("0 times to /en/solite/guide/everyday/"),
+    ),
+  );
+  assert.ok(
+    checkDocsMenu(menu(), opts({ guide: GUIDE })).some((m) => m.includes("2 named groups, not 3")),
+  );
+  assert.ok(
+    checkDocsMenu(withGuide(menu(), GUIDE), opts({ guide: GUIDE, current: GUIDE[1] })).some((m) =>
+      m.includes("current Solite guide page is not marked"),
+    ),
+  );
+});
+
+const gindex = (quick, entries) =>
+  `<a href="/en/solite/">Solite</a><a href="${quick}" data-guide-quick="${quick}">Go</a>` +
+  entries.map((e) => `<a href="${e}" data-guide-entry="${e}">E</a>`).join("");
+
+test("a guide index with the quick start card and the other pages in order: no problem", () => {
+  const pages = ["/en/solite/guide/a/", "/en/solite/guide/b/", "/en/solite/guide/c/"];
+  assert.deepEqual(
+    checkGuideIndex(gindex(pages[0], pages.slice(1)), { pages, index: "/en/solite/guide/" }),
+    [],
+  );
+  const wrong = checkGuideIndex(gindex(pages[0], [pages[2], pages[1]]), {
+    pages,
+    index: "/en/solite/guide/",
+  });
+  assert.ok(wrong.some((m) => m.includes("not the pages in order")));
+  assert.ok(
+    checkGuideIndex(gindex(pages[1], pages.slice(1)), { pages, index: "/en/solite/guide/" }).some(
+      (m) => m.includes("quick start card"),
+    ),
+  );
+});
+
+test("a guide page needs the breadcrumb to the index", () => {
+  assert.deepEqual(
+    checkGuidePage('<a href="/en/solite/guide/" data-crumb-guide>Guide</a>', {
+      index: "/en/solite/guide/",
+    }),
+    [],
+  );
+  assert.ok(
+    checkGuidePage("<p>x</p>", { index: "/en/solite/guide/" }).some((m) =>
+      m.includes("no breadcrumb"),
     ),
   );
 });

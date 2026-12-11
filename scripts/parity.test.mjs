@@ -530,3 +530,18 @@ test("a knowledge scheme without zones and a stack layer without description are
   assert.ok(p.some((m) => m.includes("without heads or zones")));
   assert.ok(p.some((m) => m.includes("a layer without its description")));
 });
+
+test("a guide page in one language only is reported (spec 008)", () => {
+  const e = pair();
+  e.en.path = "/en/solite/guide/a/";
+  e.en.otherPath = "/fr/solite/guide/b/";
+  e.fr.path = "/fr/solite/guide/b/";
+  e.fr.otherPath = "/en/solite/guide/a/";
+  const folder = { en: "solite/guide", fr: "solite/guide" };
+  assert.deepEqual(compareRegistry([e], folder), []);
+  assert.ok(
+    compareRegistry([{ ...e, fr: undefined }], folder).some((m) =>
+      m.includes("both an English and a French"),
+    ),
+  );
+});

@@ -1,6 +1,5 @@
 ---
 import type { SiteCopy } from "../content/types";
-import InstallCommand from "./InstallCommand.astro";
 import Icon from "./Icon.astro";
 import Accent from "./Accent.astro";
 
@@ -18,16 +17,33 @@ const { hero } = Astro.props.copy;
       <p class="hero__lead">{hero.lead}</p>
     </div>
 
-    <div class="hero__install">
-      <p class="hero__label">{hero.install.label}</p>
-      <InstallCommand
-        command={hero.install.command}
-        copy={hero.install.copy}
-        copied={hero.install.copied}
-        label={hero.install.label}
-      />
+    <!-- Two ways in (spec 006): Sowel on a server (the Docker install, further down) or Solite in a dongle. -->
+    <div class="hero__choices">
+      <p class="hero__label" id="hero-choices">{hero.choices.label}</p>
+      <ul class="choices" aria-labelledby="hero-choices" data-hero-choices>
+        {
+          hero.choices.items.map((c) => (
+            <li>
+              <a class="choice" href={c.link.href} data-choice={c.kind}>
+                <span class="choice__tile" aria-hidden="true">
+                  <Icon name={c.kind === "server" ? "server" : "usb"} class="icon" />
+                </span>
+                <span class="choice__text">
+                  <span class="choice__title">
+                    {c.title}
+                  </span>
+                  <span class="choice__body">{c.body}</span>
+                  <span class="choice__go">
+                    {c.link.label}
+                    <Icon name="arrow-right" class="icon arrow" />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <p class="hero__note">
-        {hero.install.note}
         <a href={hero.ctas.secondary.href}>{hero.ctas.secondary.label}<Icon name="arrow-right" class="icon arrow" /></a>
       </p>
     </div>
@@ -101,7 +117,7 @@ const { hero } = Astro.props.copy;
   }
   .hero__inner,
   .hero__intro,
-  .hero__install {
+  .hero__choices {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -146,13 +162,83 @@ const { hero } = Astro.props.copy;
     color: var(--text-2);
     text-wrap: pretty;
   }
-  .hero__install {
+  .hero__choices {
     margin-top: 40px;
     width: 100%;
     max-width: 940px;
   }
-  .hero__install :global(.cmd) {
+  .choices {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .choices {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .choice {
+    display: flex;
+    gap: 16px;
+    height: 100%;
+    padding: 20px 22px;
+    border-radius: var(--r-lg);
+    background: rgba(127, 184, 212, 0.07);
     box-shadow: 0 0 0 1px rgba(127, 184, 212, 0.22) inset, 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+    text-align: left;
+    color: var(--text-2);
+    transition: background-color 0.15s ease;
+  }
+  .choice:hover {
+    background: rgba(127, 184, 212, 0.13);
+    color: var(--text-2);
+  }
+  .choice__tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-md);
+    background: rgba(127, 184, 212, 0.14);
+    color: var(--accent);
+  }
+  .choice__tile :global(.icon) {
+    width: 24px;
+    height: 24px;
+  }
+  .choice__text {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .choice__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-strong);
+  }
+  .choice__body {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .choice__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .choice:hover .arrow {
+    transform: translateX(2px);
   }
   .hero__label {
     margin-bottom: 12px;

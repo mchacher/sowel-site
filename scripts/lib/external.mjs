@@ -4,6 +4,13 @@ const ABS = /^(?:https?:)?\/\//i;
 
 export function findExternalLoads(source, kind) {
   const found = [];
+  // A built script (spec 007: esptool-js, bundled with its stub flasher) carries no address of another host: any
+  // http(s) or protocol-relative URL in it is a possible load.
+  if (kind === "js") {
+    for (const m of source.matchAll(/(?:https?:)?\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)+[^\s"'`)\\]*/gi))
+      found.push(m[0]);
+    return found;
+  }
   if (kind === "css") {
     for (const m of source.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi))
       if (ABS.test(m[1])) found.push(m[1]);

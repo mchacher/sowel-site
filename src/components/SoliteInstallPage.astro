@@ -1,0 +1,122 @@
+---
+// The Solite installer page (spec 007): install and repair a Sonoff Dongle Max from the browser, over USB.
+import Base from "../layouts/Base.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import Accent from "./Accent.astro";
+import SectionTag from "./SectionTag.astro";
+import SoliteInstaller from "./SoliteInstaller.astro";
+import Icon from "./Icon.astro";
+import type { SiteCopy } from "../content/types";
+import { withBase } from "../lib/url";
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+const lang = copy.lang;
+const other = lang === "en" ? "fr" : "en";
+const t = copy.soliteInstaller;
+// The two languages' routes differ (install / installer), so each page names its twin.
+const paths = { en: "/en/solite/install/", fr: "/fr/solite/installer/" };
+const path = paths[lang];
+const abs = (p: string) => new URL(withBase(p), Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Solite installer",
+  applicationCategory: "HomeAutomationApplication",
+  operatingSystem: "Chrome, Edge or Opera, with Web Serial",
+  description: t.meta.description,
+  url: abs(path),
+  inLanguage: lang,
+  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+  codeRepository: "https://github.com/mchacher/solite",
+  isPartOf: { "@type": "WebSite", name: "Sowel", url: abs(`/${lang}/`) },
+};
+---
+
+<Base copy={copy} path={path} page={{ meta: t.meta, alternates: paths, jsonLd, ogType: "website" }}>
+  <Header copy={copy} inner={{ home: `/${lang}/`, switchHref: withBase(paths[other]), current: `/${lang}/solite/` }} />
+  <main id="main" class="ins">
+    <section class="section ins__head">
+      <div class="container">
+        <SectionTag text={t.head.eyebrow} icon="usb" />
+        <h1 class="ins__title"><Accent text={t.head.title} accent={t.head.titleAccent} /></h1>
+        <p class="lead">{t.head.lead}</p>
+        <div class="ins__needs">
+          <h2>{t.needs.title}</h2>
+          <ul>
+            {
+              t.needs.items.map((i) => (
+                <li>
+                  <Icon name="check" class="icon ins__check" />
+                  {i}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section section--band ins__work">
+      <div class="container">
+        <SoliteInstaller copy={copy} />
+      </div>
+    </section>
+  </main>
+  <Footer copy={copy} />
+</Base>
+
+<style>
+  .ins__head {
+    padding-top: clamp(40px, 6vw, 80px);
+    padding-bottom: clamp(40px, 5vw, 64px);
+  }
+  .ins__title {
+    margin-top: 14px;
+    font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+    line-height: 1.04;
+    font-weight: 750;
+    letter-spacing: -0.036em;
+    color: var(--text-strong);
+    text-wrap: balance;
+    max-width: 16em;
+  }
+  .ins__needs {
+    margin-top: 28px;
+    padding: 20px 24px;
+    max-width: 760px;
+    border-radius: var(--r-lg);
+    background: var(--surface-sunk);
+    border: 1px solid var(--border);
+  }
+  .ins__needs h2 {
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--text-strong);
+  }
+  .ins__needs ul {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .ins__needs li {
+    display: flex;
+    gap: 10px;
+  }
+  .ins__needs :global(.ins__check) {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    color: var(--accent-ink);
+  }
+  .ins__work {
+    padding-block: clamp(40px, 5vw, 72px);
+  }
+</style>

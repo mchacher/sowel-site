@@ -4,11 +4,12 @@ Guidance for Claude Code (and any AI agent) working on `sowel-site`. First file 
 
 ## What this is
 
-The showcase site of Sowel, served at `sowel.org`: one bilingual page (`/en/`, `/fr/`) that says what Sowel is, shows it and lets a visitor install it. It reads public facts only and adds nothing to the product. The manual stays on `docs.sowel.org` (core repository).
+The showcase site of Sowel, served at `sowel.org`, in English (`/en/`) and French (`/fr/`). Sowel comes in two forms: Sowel on a server, and Solite, Sowel in a Zigbee dongle (spec 006). The home page says what Sowel is, shows it, lets a visitor install it and shows the three ways to use it (Sowel, Solite, both); `/en/solite/` and `/fr/solite/` present Solite; `/en/solite/install/` and `/fr/solite/installer/` install and repair a Sonoff Dongle Max from the browser over Web Serial (spec 007). It reads public facts only and adds nothing to the product. The manual stays on `docs.sowel.org` (core repository).
 
 | Repository               | Nature                       |
 | ------------------------ | ---------------------------- |
 | `sowel`                  | The product and its manual   |
+| `solite`                 | Sowel in a Zigbee dongle     |
 | `sowel-site`             | This one, the showcase       |
 | `sowel-showroom` and kin | The public demo, second wave |
 
@@ -19,6 +20,8 @@ The launch plan this site belongs to is spec 209 in the core: `specs/209-launch-
 | You want to know...                       | Read this                                                         |
 | ----------------------------------------- | ----------------------------------------------------------------- |
 | What the page contains and why            | `specs/001-the-showcase-page/spec.md`                             |
+| The three ways and the Solite page        | `specs/006-solite/spec.md`                                        |
+| The installer (Web Serial) and its pin    | `specs/007-solite-installer/spec.md`                              |
 | Stack, layout, content model, deploy, DNS | `specs/001-the-showcase-page/architecture.md`                     |
 | Steps and the test plan                   | `specs/001-the-showcase-page/plan.md`                             |
 | The product's visual identity             | `src/styles/tokens.css` (copied from the core's `design-system/`) |
@@ -45,6 +48,13 @@ npm install
 npm run dev          # Astro dev server
 npm run validate     # format, astro check, i18n parity, tests, build, built-output checks, specs completeness: what CI runs
 ```
+
+## The Solite installer (spec 007)
+
+- The release it writes is pinned in `solite-release.json` (version, tag, SHA-256 and size of the image). `npm run build` first runs `npm run fetch:solite`, which downloads those files from the GitHub release into `public/solite/<version>/` (git-ignored) and checks them against the pin: a build-time download, the built site loads nothing from another host.
+- A new Solite release reaches the site by a PR that bumps `solite-release.json`.
+- The flasher's logic is `src/lib/solite-flash/` (framework-free, tested with a fake dongle in `scripts/solite-flash.test.mjs`). `scripts/hw/solite-dongle.mjs` runs the same logic against a real dongle (`npm run hw:dongle -- --port <device> ...`, writes need `--yes-write`); not in CI.
+- `esptool-js` is pinned to an exact version and bundled with its stub flasher; `lint:built` fails on any other host in a built script.
 
 ## Git workflow
 

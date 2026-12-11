@@ -169,8 +169,12 @@ export interface Illustration {
 
 export interface Article {
   lang: "en" | "fr";
-  /** A tutorial (spec 005) lives under /{lang}/tutoriels|tutorials/ and shows its duration instead of a reading time. */
-  type?: "tutorial";
+  /**
+   * A tutorial (spec 005) lives under /{lang}/tutoriels|tutorials/ and shows its duration instead of a reading time.
+   * A page of the Solite guide (spec 008) lives under /{lang}/solite/guide/, wears the same blocks, and is tagged
+   * « Solite ».
+   */
+  type?: "tutorial" | "guide";
   /** How long the tutorial takes, as a phrase: « environ une heure ». */
   duration?: string;
   /** Root-absolute path of this page, with its trailing slash. */

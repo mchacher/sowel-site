@@ -22,9 +22,11 @@ interface Props {
 const { copy, article } = Astro.props;
 const ui = copy.articlePage;
 // A tutorial (spec 005) wears its own tag, trail and contents title, and shows its duration.
-const tut = article.type === "tutorial";
+const guidePage = article.type === "guide";
+const tut = article.type === "tutorial" || guidePage;
 const tp = copy.tutorialPage;
-const tocTitle = tut ? tp.toc : ui.toc;
+const gp = copy.guidePage;
+const tocTitle = guidePage ? gp.toc : tut ? tp.toc : ui.toc;
 const abs = (p: string) => new URL(withBase(p), Astro.site).href;
 const jsonLd = {
   "@context": "https://schema.org",
@@ -80,11 +82,11 @@ const hasLinks = body.some(({ b }) => b.kind === "links");
         <nav class="crumbs" aria-label={ui.breadcrumb.label}>
           <ol>
             <li><a href={withBase(`/${article.lang}/`)}>{ui.breadcrumb.home}</a></li>
-            {tut ? <li>{tp.breadcrumb}</li> : <li><a href={withBase(`/${article.lang}/articles/`)} data-crumb-index>{ui.breadcrumb.articles}</a></li>}
+            {guidePage ? <li><a href={withBase(`/${article.lang}/solite/guide/`)} data-crumb-guide>{gp.breadcrumb}</a></li> : tut ? <li>{tp.breadcrumb}</li> : <li><a href={withBase(`/${article.lang}/articles/`)} data-crumb-index>{ui.breadcrumb.articles}</a></li>}
             <li class="crumbs__here" aria-current="page">{article.title}</li>
           </ol>
         </nav>
-        <SectionTag text={tut ? tp.eyebrow : ui.eyebrow} icon={tut ? "graduation-cap" : "newspaper"} small />
+        <SectionTag text={guidePage ? gp.eyebrow : tut ? tp.eyebrow : ui.eyebrow} icon={guidePage ? "usb" : tut ? "graduation-cap" : "newspaper"} small />
         <h1 class="article__title">{article.title}</h1>
         {
           lead && (

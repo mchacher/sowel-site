@@ -33,7 +33,11 @@ export type IconName =
   | "box"
   | "warehouse"
   | "rocket"
-  | "code-xml";
+  | "code-xml"
+  | "usb"
+  | "wifi"
+  | "link"
+  | "hard-drive-download";
 
 export interface Link {
   label: string;
@@ -71,12 +75,18 @@ export interface SiteCopy {
       all: string;
       /** The heading of the tutorials group (spec 005); the entries come from src/content/tutorials/index.ts. */
       tutorials: string;
+      /** The heading of the Solite group (spec 008); the entries come from src/content/solite-guide/index.ts. */
+      solite: string;
+      /** The first row of the Solite group: the guide's index page. */
+      guideAll: string;
       /** The heading of the manual group. */
       manual: string;
       /** The manual's entries, on docs.sowel.org in the language of the page. */
       links: { icon: IconName; title: string; body: string; href: string }[];
     };
     switch: { label: string; aria: string; href: string; lang: "en" | "fr" };
+    /** The Solite page (spec 006), linked from the header of every page. */
+    solite: Link;
   };
   hero: {
     eyebrow: string;
@@ -84,6 +94,12 @@ export interface SiteCopy {
     /** The words of the title that wear the accent colour; must appear in title. */
     titleAccent: string;
     lead: string;
+    /** The two ways in, at the top of the page (spec 006): Sowel on a server, Solite in a dongle. */
+    choices: {
+      label: string;
+      items: { kind: "server" | "dongle"; title: string; body: string; link: Link }[];
+    };
+    /** The Docker install, shown by the Install section. */
     install: { label: string; command: string; copy: string; copied: string; note: string };
     ctas: { primary: Link; secondary: Link };
     film: { src: string; poster: string; label: string; play: string; duration: string; fallback: string; fallbackLink: string };
@@ -191,6 +207,21 @@ export interface SiteCopy {
     lead: string;
     links: { icon: IconName; title: string; body: string; href: string }[];
   };
+  /** Three ways to use Sowel (spec 006): right after the hero. */
+  ways: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    cards: WayCard[];
+    /** The one line under the cards: what the two forms share. */
+    thread: string;
+  };
+  /** The Solite page (spec 006): /{lang}/solite/. */
+  solite: SolitePage;
+  /** The installer page (spec 007). */
+  soliteInstaller: SoliteInstallerPage;
   footer: { tagline: string; licence: string; privacy: string; links: Link[] };
   /** The interface around a tutorial (spec 005), where it differs from an article's. */
   tutorialPage: {
@@ -202,6 +233,21 @@ export interface SiteCopy {
     /** The copy button of a command or file, and its state once copied. */
     copy: string;
     copied: string;
+  };
+  /** The interface around a page of the Solite guide (spec 008), where it differs from a tutorial's. */
+  guidePage: { eyebrow: string; breadcrumb: string; toc: string };
+  /** The index page of the Solite guide (spec 008). */
+  guideIndex: {
+    meta: { title: string; description: string };
+    eyebrow: string;
+    title: string;
+    lead: string;
+    /** The card of the quick start, set apart: its tag, its duration phrase and its call. */
+    quick: { tag: string; duration: string; cta: string };
+    /** The heading of the other pages. */
+    others: string;
+    /** The call at the foot of each entry. */
+    read: string;
   };
   /** The interface around an article (spec 002): its words stay in src/content/articles/. */
   articlePage: {
@@ -232,4 +278,124 @@ export interface SiteCopy {
     /** The call at the foot of each entry. */
     read: string;
   };
+}
+
+/** One of the three ways (spec 006): a server, a dongle, or the two linked. */
+export interface WayCard {
+  kind: "server" | "dongle" | "both";
+  title: string;
+  who: string;
+  facts: string[];
+  link: Link;
+  /** The accessible name of the drawing. */
+  drawing: string;
+}
+
+/** The words of the installer page (spec 007): /{lang}/solite/install/ and /fr/solite/installer/. `{x}` marks a value the page fills in. */
+export interface SoliteInstallerPage {
+  meta: { title: string; description: string };
+  head: { eyebrow: string; title: string; titleAccent: string; lead: string };
+  needs: { title: string; items: string[] };
+  /** R1: a browser without Web Serial, and a page without script. */
+  noSerial: { title: string; body: string; link: Link };
+  release: { checking: string; ok: string; failed: string; fetchFailed: string };
+  connect: { title: string; lead: string; button: string; busy: string; hint: string; failed: string; lost: string };
+  found: {
+    title: string;
+    labels: { chip: string; revision: string; mac: string; flash: string; firmware: string };
+    flashMb: string;
+    firmware: { solite: string; other: string; empty: string };
+    fit: string;
+    unfit: string;
+    /** R19: releases the dongle and restarts it into its firmware. */
+    release: { button: string; done: string };
+    reasons: { notEsp32: string; oldRevision: string; flashSize: string; secureBoot: string; flashEncryption: string };
+  };
+  copy: { title: string; lead: string; button: string; done: string; kept: string; notSaved: string; saveFailed: string; noPicker: string; savedTick: string };
+  /** R17: the closed block that holds esptool's log. */
+  details: { summary: string };
+  act: {
+    title: string;
+    install: { title: string; body: string; button: string };
+    repair: { title: string; body: string; copyTick: string; noPicker: string; button: string };
+    reinstall: { title: string; body: string; confirm: string; button: string };
+    restore: { title: string; body: string; file: string; otherDongle: string; button: string };
+  };
+  /** Why an action is off, and the way when there is one. */
+  refusals: {
+    unfit: string;
+    noImage: string;
+    needsCopy: string;
+    needsConfirmation: string;
+    isSolite: string;
+    notSolite: string;
+    tableDiffers: string;
+    imageOverStorage: string;
+    badSize: string;
+    uniform: string;
+    otherDongle: string;
+  };
+  progress: { identify: string; read: string; verify: string; erase: string; write: string; check: string; reset: string; percent: string };
+  done: {
+    install: { title: string; body: string };
+    repair: { title: string; body: string };
+    reinstall: { title: string; body: string };
+    restore: { title: string; body: string };
+    next: Link;
+    failed: string;
+    again: string;
+    stalled: string;
+    errorMd5: string;
+    errorNoData: string;
+  };
+  /** Every sentence a screen reader hears when the page changes state. */
+  live: { connected: string; copyDone: string };
+}
+
+/** The words of the Solite page (spec 006). */
+export interface SolitePage {
+  meta: { title: string; description: string };
+  head: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    dongle: { name: string; price: string; source: string };
+    note: string;
+    /** The quick start of the guide (spec 008), linked from the head. */
+    quickStart: Link;
+    image: Img;
+    windowTitle: string;
+  };
+  does: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    items: { icon: IconName; title: string; body: string }[];
+  };
+  doesNot: { title: string; items: string[]; link: Link };
+  withSowel: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    items: string[];
+    image: Img;
+    windowTitle: string;
+    manual: Link;
+  };
+  install: {
+    eyebrow: string;
+    title: string;
+    titleAccent: string;
+    lead: string;
+    steps: { title: string; body: string }[];
+    primary: Link;
+    secondary: Link;
+    note: string;
+  };
+  privacy: { title: string; body: string };
+  /** The guide (spec 008): a closing block that leads to its index. */
+  guide: { title: string; body: string; link: Link };
 }

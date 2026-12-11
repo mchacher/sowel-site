@@ -3,6 +3,7 @@ import { withBase } from "../lib/url.ts";
 
 const REPO = "https://github.com/mchacher/sowel";
 const DOCS = "https://docs.sowel.org/fr/";
+const SOLITE_REPO = "https://github.com/mchacher/solite";
 
 export const fr: SiteCopy = {
   lang: "fr",
@@ -21,6 +22,7 @@ export const fr: SiteCopy = {
   },
   nav: {
     links: [
+      { label: "Trois façons", href: "#ways" },
       { label: "Le modèle", href: "#home" },
       { label: "Zones", href: "#rooms" },
       { label: "Tableau de bord", href: "#dashboard" },
@@ -32,10 +34,12 @@ export const fr: SiteCopy = {
     github: { label: "GitHub", href: REPO },
     docs: {
       label: "Docs",
-      menu: "Articles, tutoriels et manuel",
+      menu: "Articles, tutoriels, Solite et manuel",
       articles: "Articles",
       all: "Tous les articles",
       tutorials: "Tutoriels",
+      solite: "Solite",
+      guideAll: "Guide de Solite",
       manual: "Manuel",
       links: [
         { icon: "rocket", title: "Premiers pas", body: "Installer Sowel et ajouter vos premiers appareils", href: `${DOCS}user/getting-started/` },
@@ -46,12 +50,20 @@ export const fr: SiteCopy = {
       ],
     },
     switch: { label: "EN", aria: "EN, read this site in English", href: withBase("/en/"), lang: "en" },
+    solite: { label: "Solite", href: withBase("/fr/solite/") },
   },
   hero: {
     eyebrow: "Open source, sur votre propre matériel",
     title: "Sowel prend soin de votre maison.",
     titleAccent: "votre maison",
     lead: "Une maison plus confortable et plus économe, sans rien programmer. Vous décrivez vos pièces et leurs équipements, puis vous y posez des automatismes éprouvés, prêts à l'emploi.",
+    choices: {
+      label: "Deux façons de l'installer",
+      items: [
+        { kind: "server", title: "Sur votre serveur", body: "Toute la maison, avec Docker, en une ligne de commande.", link: { label: "Installer Sowel", href: "#install" } },
+        { kind: "dongle", title: "Dans un dongle", body: "Une dépendance ou une petite maison, sans serveur, dans un dongle Zigbee.", link: { label: "Découvrir Solite", href: withBase("/fr/solite/") } },
+      ],
+    },
     install: {
       label: "Installation avec Docker, en une ligne",
       command: "curl -fsSL https://raw.githubusercontent.com/mchacher/sowel/main/scripts/install.sh | sh",
@@ -341,12 +353,282 @@ export const fr: SiteCopy = {
       { icon: "scroll-text", title: "Notes de version", body: "Ce qui change à chaque version", href: `${DOCS}release-notes/` },
     ],
   },
+  ways: {
+    id: "ways",
+    eyebrow: "Trois façons",
+    title: "Sowel sur un serveur, dans un dongle, ou les deux",
+    titleAccent: "ou les deux",
+    lead: "Un seul modèle de maison, sous deux formes. Sowel tourne sur votre serveur et prend soin de toute la maison. Solite tient dans un dongle Zigbee et s'occupe seul d'une dépendance. Reliés, ils ne font qu'une maison.",
+    cards: [
+      {
+        kind: "server",
+        title: "Toute la maison, sur votre serveur",
+        who: "Pour une maison entière, avec un petit serveur chez vous.",
+        facts: ["Un mini PC, un NAS ou un Raspberry Pi, avec Docker", "Une vingtaine d'intégrations, l'énergie, l'historique", "Installé en une ligne de commande"],
+        link: { label: "Installer Sowel", href: "#install" },
+        drawing: "Un petit serveur qui fait tourner Sowel",
+      },
+      {
+        kind: "dongle",
+       
+        title: "Une dépendance, dans un dongle Zigbee",
+        who: "Pour un garage, un atelier, un pool house ou une petite maison, sans serveur.",
+        facts: ["Le Sonoff Dongle Max, environ 43\u00a0$", "Pas de serveur, pas de Docker, pas de cloud", "Il propose lui-même les recettes de chaque pièce"],
+        link: { label: "Découvrir Solite", href: withBase("/fr/solite/") },
+        drawing: "Un dongle Zigbee qui fait tourner Solite",
+      },
+      {
+        kind: "both",
+        title: "La dépendance dans votre maison Sowel",
+        who: "Pour une maison qui a déjà Sowel, et une dépendance au fond du jardin.",
+        facts: ["Les équipements de Solite apparaissent en direct dans Sowel", "Sowel les pilote, Solite applique ses propres règles", "Si le lien tombe, Solite continue tout seul"],
+        link: { label: "Voir comment ils se relient", href: withBase("/fr/solite/#avec-sowel") },
+        drawing: "Un serveur qui fait tourner Sowel, relié à un dongle qui fait tourner Solite",
+      },
+    ],
+    thread: "Les mêmes zones, équipements, recettes et modes des deux côtés. Pas de cloud Sowel, pas de télémétrie\u00a0: vos données restent chez vous.",
+  },
+  solite: {
+    meta: {
+      title: "Solite\u00a0: Sowel dans un dongle Zigbee",
+      description:
+        "Solite fait tourner Sowel dans un dongle Zigbee du commerce, le Sonoff Dongle Max. Il s'occupe seul d'une dépendance ou d'une petite maison, sans serveur ni cloud, et rejoint votre Sowel s'il y en a un.",
+    },
+   
+    head: {
+      eyebrow: "Solite",
+      title: "Sowel dans un dongle Zigbee",
+      titleAccent: "dongle Zigbee",
+      lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: un dongle, alimenté en USB ou en PoE, et c'est tout.",
+      dongle: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
+      note: "Solite fonctionne aujourd'hui. Installez-le depuis votre navigateur par USB, ou depuis un terminal si vous préférez.",
+      quickStart: { label: "Démarrage rapide, en 20 minutes environ", href: withBase("/fr/solite/guide/demarrage-rapide/") },
+      image: {
+        src: withBase("/img/fr/solite/home.webp"),
+        alt: "Le tableau de bord de Solite dans le navigateur\u00a0: les équipements d'un garage et d'un atelier, et leur état en direct.",
+        width: 1600,
+        height: 1000,
+      },
+      windowTitle: "Solite",
+    },
+    does: {
+      eyebrow: "Ce qu'il fait",
+      title: "Ce que Solite fait aujourd'hui",
+      titleAccent: "aujourd'hui",
+      items: [
+        { icon: "wifi", title: "Sur votre réseau en quelques minutes", body: "Il rejoint votre Wi-Fi depuis votre téléphone, ou se branche sur un câble Ethernet." },
+        { icon: "radio", title: "Vos appareils Zigbee", body: "Vous associez capteurs, prises, interrupteurs et ampoules depuis ses pages. Il reconnaît chacun et propose le bon type d'équipement." },
+        { icon: "chef-hat", title: "Les recettes de Sowel, proposées", body: "Placez un équipement dans sa pièce\u00a0: Solite propose les recettes de Sowel qui lui conviennent (lumière sur présence, programmation, thermostat sur présence...), et vous les acceptez." },
+        { icon: "sun-moon", title: "Modes et tableau de bord", body: "Ses modes, son tableau de bord et ses pièces, dans le navigateur de votre ordinateur ou de votre téléphone." },
+        { icon: "shield-check", title: "Protégé, sauvegardé", body: "Des comptes protégés par mot de passe, et une sauvegarde complète dans un fichier, qui se restaure depuis ses pages." },
+        { icon: "hard-drive-download", title: "Toujours à jour", body: "Des mises à jour signées\u00a0: il les cherche toutes les heures, vous les installez depuis ses pages." },
+      ],
+    },
+    doesNot: {
+      title: "Ce qu'il ne fait pas",
+      items: [
+        "Zigbee seulement\u00a0: pas d'appareils Wi-Fi, pas d'intégrations cloud. C'est le rôle de Sowel.",
+        "Les appareils Zigbee standard et une liste de modèles testés, pas tout Zigbee.",
+        "24 heures d'historique pour 8 mesures au plus (température, humidité, puissance...), perdues au redémarrage.",
+        "Pas de page Énergie\u00a0: un compteur montre l'heure, le jour, le mois et l'année en cours, sans graphiques.",
+      ],
+      link: { label: "Les appareils testés", href: `${SOLITE_REPO}/blob/main/docs/living-spec/README.md#works-out-of-the-box-with-these-devices` },
+    },
+    withSowel: {
+      id: "avec-sowel",
+      eyebrow: "Avec Sowel",
+      title: "Une seule maison, même au fond du jardin",
+      titleAccent: "au fond du jardin",
+      lead: "Si vous avez Sowel, Solite le rejoint. Vous le rattachez depuis Sowel avec un code que Solite affiche.",
+      items: [
+        "Ses pièces deviennent des zones de votre maison, sous la zone que vous choisissez.",
+        "Ses équipements sont ceux de Sowel, en direct\u00a0: sur le tableau de bord, dans vos recettes et vos modes.",
+        "Un ordre donné dans Sowel part à Solite, qui applique ses propres règles.",
+        "Si le lien tombe, Solite continue tout seul\u00a0; Sowel l'affiche injoignable, puis le relit à son retour.",
+      ],
+      image: {
+        src: withBase("/img/fr/solite/in-sowel.webp"),
+        alt: "Une pièce d'un Solite dans Sowel\u00a0: dans l'arbre de la maison, avec ses équipements et les recettes qui tournent sur Solite.",
+        width: 1280,
+        height: 800,
+      },
+      windowTitle: "Sowel",
+      manual: { label: "Le lien avec Solite, dans le manuel de Sowel", href: `${DOCS}user/annexes/` },
+    },
+    install: {
+      eyebrow: "Installation",
+      title: "L'installer aujourd'hui",
+      titleAccent: "aujourd'hui",
+      lead: "Branchez le dongle à votre ordinateur et ouvrez l'installateur dans Chrome, Edge ou Opera. Il écrit Solite sur le dongle par USB, et le réécrit sur un dongle Solite qui ne répond plus. Le terminal est l'autre voie.",
+      steps: [
+        { title: "Ouvrir l'installateur", body: "Dans Chrome, Edge ou Opera, sur un ordinateur, le dongle branché." },
+        { title: "Installer", body: "La page montre ce qui est branché, en garde une copie si vous le voulez, et écrit Solite." },
+        { title: "La connecter", body: "À votre réseau depuis votre téléphone, ou par un câble, puis ouvrir ses pages." },
+      ],
+      primary: { label: "Installer depuis votre navigateur", href: withBase("/fr/solite/installer/") },
+      secondary: { label: "Installer depuis un terminal", href: `${SOLITE_REPO}#install-from-a-release` },
+      note: "Un dongle qui fait déjà tourner Solite se met à jour depuis ses propres pages.",
+    },
+    privacy: {
+      title: "Vos données restent chez vous",
+      body: "Pas de cloud Sowel, pas de télémétrie, pas de compte en ligne. À l'extérieur, Solite ne lit que l'heure, et sur GitHub ses nouvelles versions et le catalogue de ses recettes.",
+    },
+    guide: {
+      title: "Le guide de Solite",
+      body: "Un démarrage rapide d'environ vingt minutes, puis une page pour chaque partie de la vie avec le dongle\u00a0: appareils, recettes, sauvegarde, lien avec Sowel, et que faire quand quelque chose ne va pas.",
+      link: { label: "Ouvrir le guide", href: withBase("/fr/solite/guide/") },
+    },
+  },
+  soliteInstaller: {
+    meta: {
+      title: "Installer Solite depuis votre navigateur",
+      description:
+        "Écrivez Solite sur un Sonoff Dongle Max, ou réparez un dongle Solite qui ne répond plus, depuis Chrome ou Edge par USB. Pas de terminal, rien à installer.",
+    },
+    head: {
+      eyebrow: "Installation",
+      title: "Installer ou réparer Solite, depuis votre navigateur",
+      titleAccent: "depuis votre navigateur",
+      lead: "Branchez le dongle à votre ordinateur avec un câble USB. Cette page y écrit Solite, ou le réécrit sur un dongle Solite qui ne répond plus, sans terminal et sans rien installer.",
+    },
+    needs: {
+      title: "Ce qu'il vous faut",
+      items: [
+        "Un Sonoff Dongle Max et un câble USB qui transmet les données",
+        "Chrome, Edge ou Opera, sur un ordinateur (pas un téléphone)",
+        "Quelques minutes : gardez le câble branché jusqu'à ce que la page dise que c'est fini",
+      ],
+    },
+    noSerial: {
+      title: "Ce navigateur ne sait pas parler au dongle",
+      body: "L'installateur utilise Web Serial, que Chrome, Edge et Opera offrent sur ordinateur, et qui demande JavaScript. Ouvrez cette page dans l'un d'eux, ou installez depuis un terminal.",
+      link: { label: "Installer depuis un terminal", href: `${SOLITE_REPO}#install-from-a-release` },
+    },
+    release: {
+      checking: "Vérification de l'image de Solite {version}...",
+      ok: "L'image de Solite {version} est vérifiée.",
+      failed: "L'image de ce site ne correspond pas à sa somme de contrôle : toute écriture est désactivée. Rechargez la page, ou installez depuis un terminal.",
+      fetchFailed: "L'image n'a pas pu être chargée : toute écriture est désactivée. Rechargez la page, ou installez depuis un terminal.",
+    },
+    connect: {
+      title: "Connecter le dongle",
+      lead: "Cliquez, puis choisissez le dongle dans la liste que montre votre navigateur.",
+      button: "Connecter le dongle",
+      busy: "Connexion...",
+      hint: "Pas de dongle dans la liste, ou pas de réponse ? Débranchez-le, maintenez son bouton, rebranchez le câble, relâchez le bouton et réessayez.",
+      failed: "Le dongle n'a pas répondu.",
+      lost: "La connexion au dongle a été perdue. Rebranchez-le et connectez-le de nouveau.",
+    },
+    found: {
+      title: "Ce qui est branché",
+      labels: { chip: "Puce", revision: "Révision", mac: "Adresse MAC", flash: "Mémoire flash", firmware: "Fait tourner" },
+      flashMb: "{n} Mo",
+      firmware: { solite: "Solite {version}", other: "Un autre firmware", empty: "Vide" },
+      fit: "Ce dongle convient à Solite.",
+      unfit: "Ce dongle ne convient pas à Solite, donc rien n'y est écrit : {reasons}.",
+      release: { button: "Déconnecter et redémarrer le dongle", done: "Le dongle fonctionne à nouveau. Vous pouvez le débrancher." },
+      reasons: {
+        notEsp32: "ce n'est pas un ESP32",
+        oldRevision: "la révision de sa puce est antérieure à 3",
+        flashSize: "sa mémoire flash n'est pas de 16 Mo",
+        secureBoot: "le démarrage sécurisé est activé",
+        flashEncryption: "le chiffrement de la flash est activé",
+      },
+    },
+    copy: {
+      title: "Garder une copie",
+      lead: "Une copie, ce sont les 16 Mo entiers du dongle dans un fichier : le chemin du retour vers ce qui y tourne maintenant, son firmware d'origine compris. Gardez ce fichier privé, il peut contenir votre mot de passe Wi-Fi et vos comptes.",
+      button: "Enregistrer une copie (16 Mo)",
+      done: "Copie enregistrée sous le nom {name}.",
+      kept: "Elle ne vaut que pour cette connexion, et ne vaut plus après la prochaine écriture sur le dongle.",
+      notSaved: "La copie n'a pas été enregistrée, elle ne compte donc pas. Cliquez sur le bouton pour l'enregistrer à nouveau.",
+      saveFailed: "La copie n'a pas pu être enregistrée : {error}. Elle ne compte pas. Cliquez sur le bouton pour réessayer.",
+      noPicker: "Ce navigateur n'a pas de fenêtre d'enregistrement, le fichier a donc été téléchargé. Cochez la case ci-dessous quand vous l'avez enregistré : la copie compte alors.",
+      savedTick: "J'ai enregistré le fichier",
+    },
+    act: {
+      title: "Que faire",
+      install: {
+        title: "Installer Solite",
+        body: "Efface toute la mémoire flash et écrit Solite {version}. Une copie enregistrée d'abord est nécessaire.",
+        button: "Installer Solite",
+      },
+      repair: {
+        title: "Réparer, en gardant la maison",
+        body: "Réécrit Solite {version} et garde vos pièces, appareils, recettes, comptes, le Wi-Fi et le réseau Zigbee.",
+        copyTick: "Enregistrer une copie d'abord",
+        noPicker: "Ce navigateur n'a pas de fenêtre d'enregistrement : utilisez « Enregistrer une copie » plus haut, ou réparez sans copie.",
+        button: "Réparer",
+      },
+      reinstall: {
+        title: "Réinstaller, en effaçant la maison",
+        body: "Efface toute la mémoire flash, la maison comprise, et écrit Solite {version}. Une copie enregistrée d'abord est nécessaire.",
+        confirm: "Je comprends que cela efface les pièces, appareils, recettes, comptes et le réseau Zigbee",
+        button: "Réinstaller",
+      },
+      restore: {
+        title: "Remettre une copie",
+        body: "Écrit une copie de 16 Mo sur toute la mémoire flash, le firmware d'origine du dongle compris. Une copie du dongle tel qu'il est maintenant, enregistrée d'abord, est nécessaire : cette copie n'est pas celle que vous remettez.",
+        file: "Fichier de copie",
+        otherDongle: "Cette copie porte le nom d'un autre dongle ({mac}). Je veux l'écrire sur celui-ci.",
+        button: "Remettre la copie",
+      },
+    },
+    refusals: {
+      unfit: "Ce dongle ne convient pas.",
+      noImage: "L'image de Solite n'est pas chargée et vérifiée.",
+      needsCopy: "Enregistrez d'abord une copie du dongle tel qu'il est maintenant. Une copie d'avant une écriture, ou d'une autre connexion, ne compte pas.",
+      needsConfirmation: "Cochez la case pour continuer.",
+      isSolite: "Ce dongle fait déjà tourner Solite : réparez-le, ou réinstallez-le.",
+      notSolite: "Ce dongle ne fait pas tourner Solite.",
+      tableDiffers:
+        "La disposition de ce dongle est plus ancienne que celle de cette version, donc sa maison ne peut pas être gardée ici. S'il répond encore, faites une sauvegarde depuis ses pages. Puis enregistrez une copie, réinstallez, et restaurez la sauvegarde dans la nouvelle installation.",
+      imageOverStorage: "Cette image atteindrait la maison, elle n'est donc pas écrite.",
+      badSize: "Ce fichier n'est pas une copie de 16 Mo.",
+      uniform: "Ce fichier ne contient qu'un octet répété, ce n'est pas une copie.",
+      otherDongle: "Cochez la case pour écrire la copie d'un autre dongle.",
+    },
+    progress: {
+      identify: "Lecture du dongle",
+      read: "Lecture de la mémoire flash",
+      verify: "Vérification de la copie",
+      erase: "Effacement de la mémoire flash",
+      write: "Écriture",
+      check: "Vérification",
+      reset: "Redémarrage du dongle",
+      percent: "{step}, {n} %",
+    },
+    done: {
+      install: {
+        title: "Solite {version} est sur le dongle",
+        body: "Débranchez-le et branchez-le là où il vivra. Il ouvre son propre point d'accès Wi-Fi, ou prend un câble réseau : suivez le premier démarrage, puis ouvrez ses pages.",
+      },
+      repair: {
+        title: "Solite {version} est réécrit",
+        body: "La maison est gardée. Le dongle redémarre dessus : ses pages reviennent en moins d'une minute.",
+      },
+      reinstall: {
+        title: "Solite {version} est de nouveau installé",
+        body: "La maison est vide. Débranchez le dongle et branchez-le là où il vivra, puis suivez le premier démarrage.",
+      },
+      restore: { title: "La copie est de retour sur le dongle", body: "Le dongle redémarre sur ce que la copie contenait." },
+      next: { label: "Le premier démarrage, dans le README de Solite", href: `${SOLITE_REPO}#readme` },
+      failed: "Cela n'a pas marché : {error}.",
+      stalled: "Plus rien n'a bougé depuis {n} secondes, la page s'est donc arrêtée. Débranchez le dongle, rebranchez-le et reconnectez-vous. On peut toujours le réécrire.",
+      errorMd5: "ce que le dongle contient ne correspond pas à ce qui a été écrit",
+      errorNoData: "le dongle n'a pas répondu",
+      again: "On peut toujours réécrire le dongle : débranchez-le, maintenez son bouton, rebranchez-le et connectez-le.",
+    },
+    live: { connected: "Dongle connecté.", copyDone: "Copie enregistrée." },
+    details: { summary: "Détails pour un rapport de bug" },
+  },
   footer: {
     tagline: "Sowel prend soin de votre maison.",
     licence: "Logiciel libre sous licence AGPL-3.0.",
     privacy: "Ce site ne dépose aucun cookie et ne charge rien depuis un autre site.",
     links: [
       { label: "Articles", href: withBase("/fr/articles/") },
+      { label: "Solite", href: withBase("/fr/solite/") },
       { label: "GitHub", href: REPO },
       { label: "Manuel", href: DOCS },
       { label: "Licence", href: `${REPO}/blob/main/LICENSE` },
@@ -359,6 +641,19 @@ export const fr: SiteCopy = {
     callout: { tip: "Astuce", warn: "Attention", note: "Bon à savoir" },
     copy: "Copier",
     copied: "Copié",
+  },
+  guidePage: { eyebrow: "Solite", breadcrumb: "Guide de Solite", toc: "Sur cette page" },
+  guideIndex: {
+    meta: {
+      title: "Guide de Solite | Sowel",
+      description: "Installer et faire vivre Solite, Sowel dans un dongle Zigbee\u00a0: un démarrage rapide d'environ vingt minutes, puis une page pour chaque partie de la vie du boîtier.",
+    },
+    eyebrow: "Guide de Solite",
+    title: "Solite, du dongle à une maison qui tourne",
+    lead: "Écrit pour quelqu'un qui n'est pas développeur. Commencez par le démarrage rapide, puis revenez à la page dont vous avez besoin.",
+    quick: { tag: "Commencez ici", duration: "Environ 20 minutes", cta: "Ouvrir le démarrage rapide" },
+    others: "La suite du guide",
+    read: "Lire la page",
   },
   articlePage: {
     eyebrow: "Article",

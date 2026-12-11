@@ -1,0 +1,16 @@
+{
+  "version": "0.14.4",
+  "tag": "v0.14.4",
+  "files": [
+    {
+      "name": "solite-0.14.4-flash.bin",
+      "sha256": "54d06437d449c7aaeebd669135dec3acd6bab4e06135d75604d3a816bff7c387",
+      "size": 3381152
+    },
+    {
+      "name": "SHA256SUMS",
+      "sha256": "be47046cc761bb80752905d2c9671ba283a167fff522657a497e430bfc83bc7d",
+      "size": 254
+    }
+  ]
+}

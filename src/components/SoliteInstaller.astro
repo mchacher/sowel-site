@@ -1,0 +1,405 @@
+---
+// The installer's steps (spec 007): connect, what is plugged in, a copy, the action, done. The words come from
+// SiteCopy.soliteInstaller; the script (src/components/solite-installer.ts, bundled by Astro) wires the buttons to the
+// flasher's logic. Without Web Serial or without script, only the « this browser cannot » block shows (R1).
+import type { SiteCopy } from "../content/types";
+import Icon from "./Icon.astro";
+import release from "../../solite-release.json";
+import { withBase } from "../lib/url";
+
+interface Props {
+  copy: SiteCopy;
+}
+const { copy } = Astro.props;
+const t = copy.soliteInstaller;
+const image = release.files[0]!;
+// The release's version and the hash of its image, from the pin, at build time (R14).
+const imageUrl = withBase(`/solite/${release.version}/${image.name}`);
+const reasons = Object.keys(t.found.reasons);
+---
+
+<div class="inst" data-installer data-version={release.version} data-sha256={image.sha256} data-size={image.size} data-image-url={imageUrl}>
+  <section class="inst__card inst__card--warn" data-no-serial aria-labelledby="inst-noserial">
+    <span class="inst__tile"><Icon name="usb" class="icon" /></span>
+    <div>
+      <h2 id="inst-noserial" class="inst__h">{t.noSerial.title}</h2>
+      <p>{t.noSerial.body}</p>
+      <a class="inst__more" href={t.noSerial.link.href}>
+        {t.noSerial.link.label}
+        <Icon name="arrow-right" class="icon" />
+      </a>
+    </div>
+  </section>
+
+  <div data-wizard hidden>
+    <p class="inst__release" data-release aria-live="polite">{t.release.checking.replace("{version}", release.version)}</p>
+
+    <ol class="inst__steps">
+      <li class="inst__card" aria-labelledby="inst-connect">
+        <span class="inst__num" aria-hidden="true">1</span>
+        <div class="inst__body">
+          <h2 id="inst-connect" class="inst__h">{t.connect.title}</h2>
+          <p>{t.connect.lead}</p>
+          <p class="inst__hint">{t.connect.hint}</p>
+          <div class="inst__row">
+            <button type="button" class="btn btn--fill" data-connect>{t.connect.button}</button>
+            <p class="inst__status" data-connect-status aria-live="polite"></p>
+          </div>
+        </div>
+      </li>
+
+      <li class="inst__card" data-found hidden aria-labelledby="inst-found">
+        <span class="inst__num" aria-hidden="true">2</span>
+        <div class="inst__body">
+          <h2 id="inst-found" class="inst__h">{t.found.title}</h2>
+          <dl class="inst__facts">
+            <div><dt>{t.found.labels.chip}</dt><dd data-f="chip"></dd></div>
+            <div><dt>{t.found.labels.revision}</dt><dd data-f="revision"></dd></div>
+            <div><dt>{t.found.labels.mac}</dt><dd data-f="mac"></dd></div>
+            <div><dt>{t.found.labels.flash}</dt><dd data-f="flash"></dd></div>
+            <div><dt>{t.found.labels.firmware}</dt><dd data-f="firmware"></dd></div>
+          </dl>
+          <p class="inst__verdict" data-verdict aria-live="polite"></p>
+          <div class="inst__row">
+            <button type="button" class="btn btn--ghost" data-release-dongle>{t.found.release.button}</button>
+          </div>
+        </div>
+      </li>
+
+      <li class="inst__card" data-copy-step hidden aria-labelledby="inst-copy">
+        <span class="inst__num" aria-hidden="true">3</span>
+        <div class="inst__body">
+          <h2 id="inst-copy" class="inst__h">{t.copy.title}</h2>
+          <p>{t.copy.lead}</p>
+          <div class="inst__row">
+            <button type="button" class="btn btn--ghost" data-copy>{t.copy.button}</button>
+            <p class="inst__status" data-copy-status aria-live="polite"></p>
+          </div>
+          <label class="inst__check" data-saved-row hidden><input type="checkbox" autocomplete="off" data-tick="saved" />{t.copy.savedTick}</label>
+        </div>
+      </li>
+
+      <li class="inst__card" data-act hidden aria-labelledby="inst-act">
+        <span class="inst__num" aria-hidden="true">4</span>
+        <div class="inst__body">
+          <h2 id="inst-act" class="inst__h">{t.act.title}</h2>
+          <div class="inst__actions">
+            <section class="inst__action" data-action="install" hidden>
+              <h3>{t.act.install.title}</h3>
+              <p>{t.act.install.body.replace("{version}", release.version)}</p>
+              <button type="button" class="btn btn--fill" data-run="install">{t.act.install.button}</button>
+              <p class="inst__why" data-why></p>
+            </section>
+            <section class="inst__action" data-action="repair" hidden>
+              <h3>{t.act.repair.title}</h3>
+              <p>{t.act.repair.body.replace("{version}", release.version)}</p>
+              <label class="inst__check"><input type="checkbox" autocomplete="off" data-tick="repairCopy" checked />{t.act.repair.copyTick}</label>
+              <p class="inst__why" data-repair-note></p>
+              <button type="button" class="btn btn--fill" data-run="repair">{t.act.repair.button}</button>
+              <p class="inst__why" data-why></p>
+            </section>
+            <section class="inst__action" data-action="reinstall" hidden>
+              <h3>{t.act.reinstall.title}</h3>
+              <p>{t.act.reinstall.body.replace("{version}", release.version)}</p>
+              <label class="inst__check"><input type="checkbox" autocomplete="off" data-tick="reinstallConfirm" />{t.act.reinstall.confirm}</label>
+              <button type="button" class="btn btn--ghost" data-run="reinstall">{t.act.reinstall.button}</button>
+              <p class="inst__why" data-why></p>
+            </section>
+            <section class="inst__action" data-action="restore" hidden>
+              <h3>{t.act.restore.title}</h3>
+              <p>{t.act.restore.body}</p>
+              <label class="inst__file">{t.act.restore.file}<input type="file" accept=".bin" autocomplete="off" data-file /></label>
+              <label class="inst__check" data-other hidden><input type="checkbox" autocomplete="off" data-tick="otherDongle" /><span data-other-text></span></label>
+              <button type="button" class="btn btn--ghost" data-run="restore">{t.act.restore.button}</button>
+              <p class="inst__why" data-why></p>
+            </section>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="inst__progress" data-progress hidden>
+      <label id="inst-progress-label" for="inst-progress" data-step></label>
+      <progress id="inst-progress" max="100" value="0" aria-labelledby="inst-progress-label"></progress>
+    </div>
+
+    <div class="inst__result" data-result hidden role="status" aria-live="polite">
+      <h2 class="inst__h" data-result-title></h2>
+      <p data-result-body></p>
+      <p data-result-again hidden></p>
+      <a class="inst__more" data-result-next href={t.done.next.href}>
+        {t.done.next.label}
+        <Icon name="arrow-right" class="icon" />
+      </a>
+    </div>
+
+    <details class="inst__details" data-details hidden>
+      <summary>{t.details.summary}</summary>
+      <pre data-details-log></pre>
+    </details>
+  </div>
+
+  <script type="application/json" data-installer-copy set:html={JSON.stringify({ ...t, reasonKeys: reasons })} />
+</div>
+
+<script>
+  import { init } from "./solite-installer.ts";
+  init();
+</script>
+
+<style>
+  .inst [hidden] {
+    display: none !important;
+  }
+  .inst__release {
+    margin: 0 0 20px;
+    font-size: 14.5px;
+    color: var(--text-3);
+  }
+  .inst__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  .inst__card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 24px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .inst__card--warn {
+    max-width: 760px;
+    border-style: dashed;
+    border-color: var(--border-strong);
+  }
+  .inst__tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--accent-mark) 16%, var(--surface));
+    color: var(--accent-ink);
+  }
+  .inst__num {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--p-fill);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .inst__body {
+    flex: 1;
+    min-width: 0;
+  }
+  .inst__h {
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    color: var(--text-strong);
+  }
+  .inst p {
+    margin: 8px 0 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .inst__hint {
+    font-size: 14.5px !important;
+    color: var(--text-3) !important;
+  }
+  .inst__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .inst__row .inst__status {
+    margin: 0;
+  }
+  .inst__status {
+    font-size: 15px;
+    color: var(--text-2);
+  }
+  .inst__status a,
+  .inst__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  .inst__more {
+    margin-top: 14px;
+  }
+  .inst__more :global(.icon) {
+    width: 18px;
+    height: 18px;
+  }
+  .inst__facts {
+    margin: 14px 0 0;
+    display: grid;
+    gap: 1px;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  .inst__facts > div {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) 2fr;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+  }
+  .inst__facts dt {
+    font-size: 14.5px;
+    color: var(--text-3);
+  }
+  .inst__facts dd {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+  }
+  .inst__verdict {
+    font-weight: 600;
+  }
+  .inst__verdict[data-state="fit"] {
+    color: var(--accent-ink);
+  }
+  .inst__verdict[data-state="unfit"] {
+    color: var(--text-strong);
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-strong);
+    background: var(--surface-sunk);
+  }
+  .inst__actions {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  @media (min-width: 900px) {
+    .inst__actions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .inst__action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border);
+    background: var(--surface-sunk);
+  }
+  .inst__action h3 {
+    font-size: 17px;
+    font-weight: 650;
+    color: var(--text-strong);
+  }
+  .inst__action p {
+    margin: 0;
+  }
+  .inst__check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .inst__check input {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--p-fill);
+  }
+  .inst__file {
+    display: grid;
+    gap: 6px;
+    font-size: 15px;
+    color: var(--text);
+    max-width: 100%;
+  }
+  .inst__file input {
+    width: 100%;
+    max-width: 100%;
+    font: inherit;
+    color: var(--text-2);
+  }
+  .inst__why {
+    font-size: 14.5px !important;
+    color: var(--text-3) !important;
+  }
+  .inst .btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .inst__progress {
+    margin-top: 20px;
+    padding: 18px 24px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .inst__progress label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .inst__progress progress {
+    width: 100%;
+    height: 14px;
+    accent-color: var(--p-fill);
+  }
+  .inst__details {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+  }
+  .inst__details pre {
+    max-height: 16rem;
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .inst__result {
+    margin-top: 20px;
+    padding: 24px;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    border: 1px solid var(--accent-mark);
+  }
+  .inst__result[data-state="failed"] {
+    border-color: var(--border-strong);
+    border-style: dashed;
+  }
+  @media (max-width: 560px) {
+    .inst__card {
+      padding: 18px;
+      gap: 14px;
+    }
+    .inst__facts > div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+</style>

@@ -35,3 +35,10 @@ test("same-origin loads are fine", () => {
     [],
   );
 });
+
+test("a built script that names another host is reported, and one that does not passes", () => {
+  assert.deepEqual(findExternalLoads('fetch("https://cdn.example.com/stub.json")', "js"), [
+    "https://cdn.example.com/stub.json",
+  ]);
+  assert.deepEqual(findExternalLoads("const a = 1; // a comment\nimport('./esp32.js')", "js"), []);
+});
