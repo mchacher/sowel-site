@@ -257,6 +257,14 @@ export const en: Article = {
       ]
     },
     {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "If you only connected the dongle to look at it, press « Disconnect and restart the dongle » in the step « What is plugged in »: the page then restarts the dongle into Solite, and you can unplug it. Closing the page or losing the connection does the same."
+        }
+      ]
+    },
+    {
       "kind": "h2",
       "text": "Repair, keeping the home"
     },

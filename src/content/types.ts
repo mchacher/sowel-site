@@ -307,6 +307,8 @@ export interface SoliteInstallerPage {
     firmware: { solite: string; other: string; empty: string };
     fit: string;
     unfit: string;
+    /** R19: releases the dongle and restarts it into its firmware. */
+    release: { button: string; done: string };
     reasons: { notEsp32: string; oldRevision: string; flashSize: string; secureBoot: string; flashEncryption: string };
   };
   copy: { title: string; lead: string; button: string; done: string; kept: string; notSaved: string; saveFailed: string; noPicker: string; savedTick: string };

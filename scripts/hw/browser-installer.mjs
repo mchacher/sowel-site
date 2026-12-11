@@ -18,6 +18,7 @@ if (!out) throw new Error("--out <dir> is required");
 const bridge = value("--bridge", "ws://127.0.0.1:47213");
 const doRepair = flag("--repair");
 const doRestore = flag("--restore-same-copy");
+const doRelease = flag("--release"); // read-only: connect, identify, then « Disconnect and restart the dongle »
 if ((doRepair || doRestore) && !flag("--yes-write")) throw new Error("--repair needs --yes-write");
 const shots = join(out, "shots-browser-run");
 await mkdir(shots, { recursive: true });
@@ -182,7 +183,15 @@ try {
   );
   await shot("identified");
 
-  if (!flag("--skip-copy")) {
+  if (doRelease) {
+    await page.getByRole("button", { name: "Disconnect and restart the dongle" }).click();
+    await page
+      .locator("[data-connect-status]")
+      .filter({ hasText: /runs again/ })
+      .waitFor({ timeout: 30000 });
+    log(`release: ${await page.locator("[data-connect-status]").textContent()}`);
+    await shot("released");
+  } else if (!flag("--skip-copy")) {
     const copyBtn = page.getByRole("button", { name: "Save a copy (16 MB)" });
     await copyBtn.waitFor({ state: "visible" });
     await copyBtn.click();

@@ -56,6 +56,7 @@ export function init(): void {
     release: $("[data-release]"),
     connect: $<HTMLButtonElement>("[data-connect]"),
     connectStatus: $("[data-connect-status]"),
+    releaseBtn: $<HTMLButtonElement>("[data-release-dongle]"),
     found: $("[data-found]"),
     verdict: $("[data-verdict]"),
     copyStep: $("[data-copy-step]"),
@@ -97,6 +98,7 @@ export function init(): void {
     tick("repairCopy").disabled = !hasPicker;
     el.repairNote.textContent = hasPicker ? "" : t.act.repair.noPicker;
     el.connect.disabled = busy || dongle !== null;
+    el.releaseBtn.disabled = busy || dongle === null;
     const fit = identity !== null && identity.unfit.length === 0;
     el.found.hidden = identity === null;
     el.copyStep.hidden = !fit;
@@ -219,10 +221,26 @@ export function init(): void {
     $<HTMLAnchorElement>("[data-result-next]").hidden = kind === "failed";
   }
 
+  /** R19: a best-effort reset raced against 1 s; errors ignored (the port may be gone). */
+  async function restartQuickly(d: EsptoolDongle | null): Promise<void> {
+    if (!d) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<void>((resolve) => (timer = setTimeout(resolve, 1000)));
+    try {
+      await Promise.race([d.reset().catch(() => {}), late]);
+    } catch {
+      // ignored
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   /** Closes the dongle the caller was given; does nothing when the page has moved on to another one (S8). */
   async function closeDongle(d: EsptoolDongle | null = dongle): Promise<void> {
     if (d !== dongle) return;
     try {
+      // R19: a dongle left in download mode does not run Solite; restart it, best effort, within 1 s.
+      await restartQuickly(d);
       await d?.close();
     } catch {
       // the port is gone already
@@ -354,6 +372,19 @@ export function init(): void {
       return;
     }
     void closeDongle().then(() => (el.connectStatus.textContent = t.connect.lost));
+  });
+
+  el.releaseBtn.addEventListener("click", async () => {
+    if (busy || dongle === null) return;
+    await closeDongle();
+    el.connectStatus.textContent = t.found.release.done;
+  });
+
+  // R19: leaving the page restarts the dongle; no await is possible, so reset then close are fired and left.
+  window.addEventListener("pagehide", () => {
+    const d = dongle;
+    if (!d) return;
+    void restartQuickly(d).then(() => d.close().catch(() => {}));
   });
 
   el.copyBtn.addEventListener("click", () => {

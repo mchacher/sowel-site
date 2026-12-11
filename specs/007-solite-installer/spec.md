@@ -104,6 +104,7 @@ leads to this page first, the terminal way second.
   in a closed « Details » block, so a failure can be reported.
 - R18. Every tick and confirmation is cleared when a dongle is connected, and none is restored by the browser on a
   reload (`autocomplete="off"`).
+- R19. The page never leaves a dongle in download mode: releasing it (the button, a lost connection, leaving the page) restarts it into its firmware.
 - R16. Every state is text, not color alone; buttons are real `<button>`s; the progress is a `<progress>` with a
   label; status changes are announced (`aria-live="polite"`).
 

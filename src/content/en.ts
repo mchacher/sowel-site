@@ -526,6 +526,7 @@ export const en: SiteCopy = {
       firmware: { solite: "Solite {version}", other: "Another firmware", empty: "Empty" },
       fit: "This dongle is fit for Solite.",
       unfit: "This dongle is not fit for Solite, so nothing is written to it: {reasons}.",
+      release: { button: "Disconnect and restart the dongle", done: "The dongle runs again. You can unplug it." },
       reasons: {
         notEsp32: "it is not an ESP32",
         oldRevision: "its chip revision is older than 3",

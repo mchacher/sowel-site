@@ -257,6 +257,14 @@ export const fr: Article = {
       ]
     },
     {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Si vous avez seulement connecté le dongle pour le regarder, appuyez sur « Déconnecter et redémarrer le dongle » dans l'étape « Ce qui est branché » : la page redémarre alors le dongle sur Solite, et vous pouvez le débrancher. Fermer la page ou perdre la connexion fait la même chose."
+        }
+      ]
+    },
+    {
       "kind": "h2",
       "text": "Réparer en gardant la maison"
     },

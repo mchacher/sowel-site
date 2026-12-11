@@ -526,6 +526,7 @@ export const fr: SiteCopy = {
       firmware: { solite: "Solite {version}", other: "Un autre firmware", empty: "Vide" },
       fit: "Ce dongle convient à Solite.",
       unfit: "Ce dongle ne convient pas à Solite, donc rien n'y est écrit : {reasons}.",
+      release: { button: "Déconnecter et redémarrer le dongle", done: "Le dongle fonctionne à nouveau. Vous pouvez le débrancher." },
       reasons: {
         notEsp32: "ce n'est pas un ESP32",
         oldRevision: "la révision de sa puce est antérieure à 3",
