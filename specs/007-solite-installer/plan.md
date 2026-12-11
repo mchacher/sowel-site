@@ -42,4 +42,13 @@ Read-only part, 2026-12-11, debug dongle (`/dev/cu.usbserial-20130`):
 - `--copy`: one 16 MB read at 921600 baud (about 3 minutes), the read matched the stub's MD5, saved outside the
   repository. Its partition table equals the release image's, so « Repair, keeping the home » is allowed.
 
-The write sequence (repair, reinstall, put back) is run separately; its result goes here.
+Write part, 2026-12-11, same dongle:
+
+- `--repair --yes-write`: the image written at 0x0, MD5 checked, boot check passed; the dongle then ran Solite 0.14.4
+  from `ota_0` (otadata rewritten blank by the image), its home kept.
+- `--with-copy <copy> --reinstall --restore <copy> --yes-write`: the whole flash erased, the image written, boot check
+  passed (a blank Solite); then the 16 MB copy written back, and identify read Solite 0.14.4 from `ota_1` again.
+- After the put back, the serial log: `storage: /data, 600 KB used`, the Wi-Fi settings read, `serving:`, attached to
+  Sowel (`mdns: ... attached 1`); `GET /api/v1/health` answered `ok`. The dongle is as it was before the run.
+- Not covered by this run: the Web Serial path of the browser itself (the same actions and esptool layer ran through a
+  Node shim of the Web Serial API).
