@@ -34,7 +34,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "A Raspberry Pi 4 with at least 4 GB of memory"
+            "text": "A Raspberry Pi 4 with at least 4 GB of memory"
           },
           {
             "text": ", or a Raspberry Pi 5. A Pi 3 is too tight for Sowel and its history database."
@@ -42,7 +42,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "Its official power supply."
+            "text": "Its official power supply."
           },
           {
             "text": " A weak supply causes random reboots that are hard to track down."
@@ -50,7 +50,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "A small SSD in a USB 3 enclosure"
+            "text": "A small SSD in a USB 3 enclosure"
           },
           {
             "text": ", see the tip below."
@@ -58,7 +58,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "An Ethernet cable"
+            "text": "An Ethernet cable"
           },
           {
             "text": " to your router, steadier than Wi-Fi for a device that runs day and night."
@@ -66,7 +66,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "A computer"
+            "text": "A computer"
           },
           {
             "text": " on the same network, to prepare the disk and then control the Pi."
@@ -408,7 +408,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "\"cannot reach the Docker daemon\""
+            "text": "\"cannot reach the Docker daemon\""
           },
           {
             "text": ": you did not reconnect after step 3. Type "
@@ -422,7 +422,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "The page doesn't load"
+            "text": "The page doesn't load"
           },
           {
             "text": ": see what Sowel says with "
@@ -436,7 +436,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "The Pi reboots on its own"
+            "text": "The Pi reboots on its own"
           },
           {
             "text": ": it is nearly always the power supply. Use the official one."

@@ -16,12 +16,12 @@ export const fr: Article = {
   thumbnail: { src: withBase("/img/fr/living-room.webp"), alt: "La page du séjour dans Sowel, avec ses équipements, ses modes et la recette Lumière dimmable sur mouvement.", width: 2200, height: 1238 },
   byline: "Marc Chachereau, créateur de Sowel.",
   blocks: [
-    { kind: "p", runs: [{ text: "Permettre à chacun d'optimiser son confort et sa consommation d'énergie selon ses besoins, et de le faire simplement, c'est le défi de la domotique. Sowel y apporte une réponse originale, avec une approche différente." }] },
-    { kind: "p", runs: [{ text: "Le confort est une notion intime, propre à chacun. Une pleine lumière en rentrant, une lumière douce le soir, aucune la nuit pour ne réveiller personne\u00a0: les attentes varient d'une personne à l'autre et d'un moment à l'autre de la journée. Il faut aussi éviter le gaspillage\u00a0: ne pas éclairer une pièce vide, ne pas chauffer quand personne n'est là. Chaque cas est différent." }] },
+    { kind: "p", runs: [{ text: "Permettre à chacun d'optimiser son confort et sa consommation d'énergie selon ses besoins, et de le faire simplement, c'est le défi de la domotique. Sowel y répond autrement." }] },
+    { kind: "p", runs: [{ text: "Le confort est une notion intime, propre à chacun. Une pleine lumière en rentrant, une lumière douce le soir, aucune la nuit pour ne réveiller personne\u00a0: les attentes varient d'une personne à l'autre et d'un moment à l'autre de la journée. Il faut aussi éviter le gaspillage\u00a0: ne pas éclairer une pièce vide, ne pas chauffer quand personne n'est là." }] },
     { kind: "p", runs: [{ text: "La plupart des solutions domotiques confient cette gestion complexe à des scénarios, des règles du type «\u00a0si un mouvement est détecté, alors allumer la lampe\u00a0», ou à des fichiers de configuration YAML. Ces outils agissent appareil par appareil, au niveau des données brutes\u00a0: un capteur, un seuil, une heure. Or gérer finement les usages est complexe, et les plateformes du marché n'offrent pas de solution réellement efficace. La complexité reste à la charge de l'utilisateur." }] },
     {
       kind: "highlight",
-      text: "Sowel s'y prend autrement. La plateforme organise la connaissance de la maison, et chaque usage est confié à une recette, un automatisme éprouvé qui encapsule la complexité et que vous configurez selon votre besoin.",
+      text: "Dans Sowel, la plateforme organise la connaissance de la maison, et chaque usage est confié à une recette, un automatisme éprouvé qui encapsule la complexité et que vous configurez selon votre besoin.",
       accent: "organise la connaissance de la maison",
     },
     { kind: "h2", text: "Pourquoi c'est difficile" },
@@ -134,7 +134,7 @@ export const fr: Article = {
         { name: "L'arbitre", body: "L'énergie de toute la maison. Il répartit le surplus solaire entre les recettes qui le demandent.", note: "Optimiser votre production photovoltaïque", icon: "scale" },
       ],
     },
-    { kind: "p", runs: [{ text: "Vous gardez la main sur ce qui compte, votre besoin. Sowel vous aide à le satisfaire au mieux\u00a0: il encapsule la complexité, maîtrise la performance et fait les bons compromis." }] },
+    { kind: "p", runs: [{ text: "Vous gardez la main sur ce qui compte, votre besoin. Sowel encapsule la complexité et maîtrise la performance." }] },
     { kind: "links", items: [
       { label: "Installer Sowel", href: withBase("/fr/#install") },
       { label: "Lire l'article sur la connaissance de la maison", href: withBase("/fr/articles/organiser-la-connaissance-de-votre-maison/") },

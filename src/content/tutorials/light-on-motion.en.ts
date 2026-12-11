@@ -65,7 +65,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "A USB Zigbee dongle"
+            "text": "A USB Zigbee dongle"
           },
           {
             "text": ", the coordinator of the network. The SONOFF ZBDongle-E is cheap and very well supported by Zigbee2MQTT. The Supported Adapters page on zigbee2mqtt.io lists the other recommended models."
@@ -73,7 +73,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "A USB extension cable"
+            "text": "A USB extension cable"
           },
           {
             "text": " about a metre long, see the tip below."
@@ -81,7 +81,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "A dimmable lamp and a Zigbee motion sensor."
+            "text": "A dimmable lamp and a Zigbee motion sensor."
           },
           {
             "text": " This tutorial uses a Philips Hue bulb and an Aqara sensor, which also measures light level. Before buying, check that a device is in the Supported Devices list on zigbee2mqtt.io: it holds thousands of them."
@@ -160,7 +160,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Find the dongle."
+          "text": "Find the dongle."
         },
         {
           "text": " Plug it in, then ask the Pi for its list of serial devices:"
@@ -196,7 +196,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Create the configuration file."
+          "text": "Create the configuration file."
         },
         {
           "text": " Make a folder for Zigbee2MQTT and open a new file:"
@@ -276,7 +276,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Start Zigbee2MQTT:"
+          "text": "Start Zigbee2MQTT:"
         }
       ]
     },
@@ -288,7 +288,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Answer the setup wizard's three questions."
+          "text": "Answer the setup wizard's three questions."
         },
         {
           "text": " Open "
@@ -307,7 +307,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "The dongle's port"
+            "text": "The dongle's port"
           },
           {
             "text": ": "
@@ -327,7 +327,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "The adapter type"
+            "text": "The adapter type"
           },
           {
             "text": ": it depends on your dongle, see the table below."
@@ -335,7 +335,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "The MQTT server"
+            "text": "The MQTT server"
           },
           {
             "text": ": "
@@ -632,7 +632,7 @@ export const en: Article = {
           "bold": "Devices"
         },
         {
-          "text": ": the lamp and the sensor are there, with their make and model. Sowel found them on its own."
+          "text": ": the lamp and the sensor are there, with their make and model."
         }
       ]
     },
@@ -1020,7 +1020,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "The integration stays disconnected"
+            "text": "The integration stays disconnected"
           },
           {
             "text": ": check the broker address. If Mosquitto runs on the Pi, it must listen on the network and not only locally, see "
@@ -1035,7 +1035,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "A device is missing"
+            "text": "A device is missing"
           },
           {
             "text": ": check that it shows in the Zigbee2MQTT interface. Sowel only sees what Zigbee2MQTT publishes."
@@ -1043,7 +1043,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "The light doesn't come on"
+            "text": "The light doesn't come on"
           },
           {
             "text": ": look at the light level shown at the top of the room. If it is above the threshold, the recipe considers the room bright enough."
@@ -1051,7 +1051,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "The recipe isn't in the list"
+            "text": "The recipe isn't in the list"
           },
           {
             "text": ": your lamp may only do on and off. Create it with the type Light (On/Off) and use the recipe "

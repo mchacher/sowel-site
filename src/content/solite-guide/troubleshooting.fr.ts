@@ -19,7 +19,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La plupart des problèmes avec Solite se ramènent au réseau, aux 10 minutes qui suivent la mise sous tension, ou à un appareil devenu muet. Cette page va du plus courant au plus rare, et se termine par la réparation de la page d'installation."
+          "text": "La plupart des problèmes avec Solite viennent du réseau, des 10 minutes qui suivent la mise sous tension, ou d'un appareil devenu muet. Les causes ci-dessous vont de la plus courante à la plus rare, et la dernière section traite de la réparation de la page d'installation."
         }
       ]
     },
@@ -247,13 +247,13 @@ export const fr: Article = {
     },
     {
       "kind": "h2",
-      "text": "Le mode sûr, en clair"
+      "text": "Le mode sûr"
     },
     {
       "kind": "p",
       "runs": [
         {
-          "text": "Un bandeau en haut de chaque page dit : « Mode sûr : Solite a redémarré trop souvent, ses automatisations sont donc arrêtées. L'interface et les mises à jour fonctionnent toujours, et Solite réessaie de lui-même. Le redémarrer ou installer une mise à jour y met aussi fin. » Cela veut dire : le dongle a redémarré trois fois en une heure, ou six fois en un jour, alors Solite a arrêté la partie qui fait tourner votre maison (la radio, les recettes) pour garder l'accès ouvert. Vous pouvez toujours vous connecter, lire les pages et installer une mise à jour. Les ordres et les changements sont refusés pour l'instant."
+          "text": "Un bandeau en haut de chaque page dit : « Mode sûr : Solite a redémarré trop souvent, ses automatisations sont donc arrêtées. L'interface et les mises à jour fonctionnent toujours, et Solite réessaie de lui-même. Le redémarrer ou installer une mise à jour y met aussi fin. » Le dongle a redémarré trois fois en une heure, ou six fois en un jour, alors Solite a arrêté la partie qui fait tourner votre maison (la radio, les recettes) pour garder l'accès ouvert. Vous pouvez toujours vous connecter, lire les pages et installer une mise à jour. Les ordres et les changements sont refusés pour l'instant."
         }
       ]
     },
@@ -263,7 +263,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "Pour en sortir"
+            "text": "Pour en sortir"
           },
           {
             "text": " : redémarrez le dongle depuis "
@@ -289,7 +289,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Pour comprendre pourquoi"
+            "text": "Pour comprendre pourquoi"
           },
           {
             "text": " : la carte "

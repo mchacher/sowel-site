@@ -19,7 +19,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Solite keeps the ideas of Sowel: a device is the real object, an equipment is what it does in a room, and a room is a place of your home. This page shows how to pair a device, name it and put it in its room."
+          "text": "Solite keeps the ideas of Sowel: a device is the real object, an equipment is what it does in a room, and a room is a place of your home."
         }
       ]
     },
@@ -31,7 +31,7 @@ export const en: Article = {
       "kind": "table",
       "head": [
         "Word",
-        "What it is"
+        "Meaning"
       ],
       "rows": [
         [

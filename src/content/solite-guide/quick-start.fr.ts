@@ -34,7 +34,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "Un Sonoff Dongle Max"
+            "text": "Un Sonoff Dongle Max"
           },
           {
             "text": ", environ 43 $ (prix de la boutique Sonoff, décembre 2026)."
@@ -42,7 +42,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un ordinateur avec Chrome, Edge ou Opera"
+            "text": "Un ordinateur avec Chrome, Edge ou Opera"
           },
           {
             "text": ", et un câble USB qui transporte des données (certains câbles de charge n'en transportent pas)."
@@ -50,7 +50,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un accès à votre réseau"
+            "text": "Un accès à votre réseau"
           },
           {
             "text": " : votre Wi-Fi à la maison (en 2,4 GHz), ou un câble réseau depuis votre box."
@@ -58,7 +58,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un téléphone ou un ordinateur sur ce réseau"
+            "text": "Un téléphone ou un ordinateur sur ce réseau"
           },
           {
             "text": ", pour ouvrir Solite une fois installé."
@@ -66,7 +66,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un ou deux appareils Zigbee"
+            "text": "Un ou deux appareils Zigbee"
           },
           {
             "text": " pour commencer. Un détecteur de mouvement et une lampe sur un relais font un bon début. Solite fonctionne tel quel avec 18 appareils, listés dans "
@@ -106,7 +106,7 @@ export const fr: Article = {
           "href": withBase("/fr/solite/installer/")
         },
         {
-          "text": " dans Chrome, Edge ou Opera. Appuyez sur « Connecter le dongle » et choisissez le dongle dans la liste. La page montre ce qui est branché. Appuyez sur « Enregistrer une copie (16 Mo) » et choisissez où mettre le fichier : cette copie est toujours nécessaire avant « Installer Solite », puis appuyez sur « Installer Solite ». Comptez environ cinq minutes. Chaque étape est expliquée dans "
+          "text": " dans Chrome, Edge ou Opera. Appuyez sur « Connecter le dongle » et choisissez le dongle dans la liste. La page montre ce qui est branché. Appuyez sur « Enregistrer une copie (16 Mo) » et choisissez où mettre le fichier : vous avez toujours besoin de cette copie avant « Installer Solite ». Appuyez ensuite sur « Installer Solite ». Comptez environ cinq minutes. Chaque étape est expliquée dans "
         },
         {
           "link": "Installer et réparer",
@@ -142,7 +142,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Débranchez le dongle de votre ordinateur et branchez-le là où il travaillera, sur un port USB ou un chargeur USB. Solite démarre tout seul. Deux choses dépendent maintenant de la façon dont vous le connectez :"
+          "text": "Débranchez le dongle de votre ordinateur et branchez-le là où il travaillera, sur un port USB ou un chargeur USB. Solite démarre tout seul. La suite dépend de la façon dont vous le connectez :"
         }
       ]
     },

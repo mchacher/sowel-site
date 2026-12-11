@@ -40,7 +40,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "Un ordinateur avec Chrome, Edge ou Opera."
+            "text": "Un ordinateur avec Chrome, Edge ou Opera."
           },
           {
             "text": " Firefox, Safari et les téléphones ne savent pas parler au dongle de cette façon."
@@ -48,7 +48,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un câble USB qui transporte des données"
+            "text": "Un câble USB qui transporte des données"
           },
           {
             "text": ", et le dongle."
@@ -56,7 +56,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Quelques minutes"
+            "text": "Quelques minutes"
           },
           {
             "text": ", et rien d'autre en cours sur le dongle : ne le débranchez pas pendant que la page écrit."
@@ -98,7 +98,7 @@ export const fr: Article = {
     },
     {
       "kind": "h2",
-      "text": "Ce que la page vous dit"
+      "text": "Vérifier le dongle"
     },
     {
       "kind": "p",
@@ -120,7 +120,7 @@ export const fr: Article = {
       "kind": "table",
       "head": [
         "Raison",
-        "Ce que cela veut dire"
+        "Signification"
       ],
       "rows": [
         [
@@ -207,7 +207,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La copie ne compte que lorsque le fichier est enregistré sur votre disque : si vous annulez la fenêtre, rien n'est compté et vous pouvez appuyer à nouveau sur le bouton. Elle ne vaut que pour cette connexion, et ne vaut plus après la prochaine écriture sur le dongle ou quand vous vous reconnectez. Gardez le fichier."
+          "text": "La copie ne compte que lorsque le fichier est enregistré sur votre disque : si vous annulez la fenêtre, rien n'est compté et vous pouvez appuyer à nouveau sur le bouton. Elle ne vaut que pour cette connexion, et ne vaut plus après la prochaine écriture sur le dongle ou quand vous vous reconnectez."
         }
       ]
     },
@@ -337,7 +337,7 @@ export const fr: Article = {
         ],
         [
           {
-            "text": "Installez Solite sur la page d'installation."
+            "text": "Appuyez sur « Réinstaller » sur la page d'installation."
           }
         ],
         [

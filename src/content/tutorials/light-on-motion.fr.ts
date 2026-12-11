@@ -65,7 +65,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "Un dongle Zigbee USB"
+            "text": "Un dongle Zigbee USB"
           },
           {
             "text": ", qui sert de coordinateur au réseau. Le SONOFF ZBDongle-E est peu coûteux et très bien pris en charge par Zigbee2MQTT. La page Supported Adapters de zigbee2mqtt.io liste les autres modèles recommandés."
@@ -73,7 +73,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Une rallonge USB"
+            "text": "Une rallonge USB"
           },
           {
             "text": " d'un mètre environ, voir l'astuce ci-dessous."
@@ -81,7 +81,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Une lampe à intensité variable et un détecteur de mouvement Zigbee."
+            "text": "Une lampe à intensité variable et un détecteur de mouvement Zigbee."
           },
           {
             "text": " Ce tutoriel utilise une ampoule Philips Hue et un détecteur Aqara, qui mesure aussi la luminosité. Avant d'acheter, vérifiez qu'un appareil figure dans la liste Supported Devices de zigbee2mqtt.io : elle en compte des milliers."
@@ -160,7 +160,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Trouver le dongle."
+          "text": "Trouver le dongle."
         },
         {
           "text": " Branchez-le, puis demandez au Pi la liste des périphériques série :"
@@ -196,7 +196,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Créer le fichier de configuration."
+          "text": "Créer le fichier de configuration."
         },
         {
           "text": " Créez un dossier pour Zigbee2MQTT et ouvrez un nouveau fichier :"
@@ -276,7 +276,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Démarrer Zigbee2MQTT :"
+          "text": "Démarrer Zigbee2MQTT :"
         }
       ]
     },
@@ -288,7 +288,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "bold": "Répondre aux trois questions du premier lancement."
+          "text": "Répondre aux trois questions du premier lancement."
         },
         {
           "text": " Ouvrez "
@@ -307,7 +307,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "Le port du dongle"
+            "text": "Le port du dongle"
           },
           {
             "text": " : "
@@ -327,7 +327,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Le type d'adaptateur"
+            "text": "Le type d'adaptateur"
           },
           {
             "text": " : il dépend de votre dongle, voir le tableau ci-dessous."
@@ -335,7 +335,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Le serveur MQTT"
+            "text": "Le serveur MQTT"
           },
           {
             "text": " : "
@@ -632,7 +632,7 @@ export const fr: Article = {
           "bold": "Appareils"
         },
         {
-          "text": " : la lampe et le détecteur sont là, avec leur marque et leur modèle. Sowel les a trouvés seul."
+          "text": " : la lampe et le détecteur sont là, avec leur marque et leur modèle."
         }
       ]
     },
@@ -1020,7 +1020,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "L'intégration reste déconnectée"
+            "text": "L'intégration reste déconnectée"
           },
           {
             "text": " : vérifiez l'adresse du broker. Si Mosquitto tourne sur le Pi, il doit écouter sur le réseau et pas seulement en local, voir "
@@ -1035,7 +1035,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un appareil manque"
+            "text": "Un appareil manque"
           },
           {
             "text": " : vérifiez qu'il apparaît dans l'interface de Zigbee2MQTT. Sowel ne voit que ce que Zigbee2MQTT publie."
@@ -1043,7 +1043,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "La lumière ne s'allume pas"
+            "text": "La lumière ne s'allume pas"
           },
           {
             "text": " : regardez la luminosité affichée en haut de la pièce. Si elle dépasse le seuil, la recette considère qu'il fait assez clair."
@@ -1051,7 +1051,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "La recette n'apparaît pas dans la liste"
+            "text": "La recette n'apparaît pas dans la liste"
           },
           {
             "text": " : votre lampe ne fait peut-être que marche et arrêt. Créez-la avec le type Lumière (marche/arrêt) et utilisez la recette "

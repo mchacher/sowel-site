@@ -16,12 +16,12 @@ export const en: Article = {
   thumbnail: { src: withBase("/img/en/living-room.webp"), alt: "The living room page in Sowel, with its equipment, its modes and the Motion Light (Dimmable) recipe.", width: 2200, height: 1238 },
   byline: "Marc Chachereau, creator of Sowel.",
   blocks: [
-    { kind: "p", runs: [{ text: "Letting everyone optimise their comfort and energy use to suit their needs, and do it simply, is the challenge of home automation. Sowel brings an original answer to it, with a different approach." }] },
-    { kind: "p", runs: [{ text: "Comfort is personal, and different for everyone. Full light when you come home, soft light in the evening, none at night so nobody wakes up: expectations vary from one person to the next and from one moment of the day to another. Waste has to be avoided too, so no light in an empty room and no heating when nobody is home. Every case is different." }] },
+    { kind: "p", runs: [{ text: "Letting everyone optimise their comfort and energy use to suit their needs, and do it simply, is the challenge of home automation. Sowel answers it differently." }] },
+    { kind: "p", runs: [{ text: "Comfort is personal, and different for everyone. Full light when you come home, soft light in the evening, none at night so nobody wakes up: expectations vary from one person to the next and from one moment of the day to another. Waste has to be avoided too, so no light in an empty room and no heating when nobody is home." }] },
     { kind: "p", runs: [{ text: "Most home automation solutions hand this complex job to scenarios, rules such as \"if motion is detected, then turn on the lamp\", or to YAML configuration files. These tools work device by device, on raw data: a sensor, a threshold, a time. Yet managing real-life use finely is complex, and the platforms on the market offer no truly effective solution. The complexity is left to the user." }] },
     {
       kind: "highlight",
-      text: "Sowel works differently. The platform organises knowledge of the home, and each use is handed to a recipe, a proven automation that wraps up the complexity and that you set up for your own needs.",
+      text: "In Sowel, the platform organises knowledge of the home, and each use is handed to a recipe, a proven automation that wraps up the complexity and that you set up for your own needs.",
       accent: "organises knowledge of the home",
     },
     { kind: "h2", text: "Why it is hard" },
@@ -134,7 +134,7 @@ export const en: Article = {
         { name: "The arbiter", body: "Energy for the whole home. It shares the solar surplus between the recipes that ask for it.", note: "Optimise your solar power production", icon: "scale" },
       ],
     },
-    { kind: "p", runs: [{ text: "You stay in control of what matters, your needs. Sowel helps you meet them as well as possible: it wraps up the complexity, keeps performance in check and makes the right trade-offs." }] },
+    { kind: "p", runs: [{ text: "You stay in control of what matters, your needs. Sowel wraps up the complexity and keeps performance in check." }] },
     { kind: "links", items: [
       { label: "Install Sowel", href: withBase("/en/#install") },
       { label: "Read the article on the knowledge of the home", href: withBase("/en/articles/organise-the-knowledge-of-your-home/") },

@@ -19,7 +19,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Trois choses protègent votre maison au fil des années : un fichier de sauvegarde que vous avez fait, des mises à jour qui viennent du dongle lui-même, et la réinitialisation d'usine pour le jour où vous voulez repartir de zéro. Les trois se trouvent dans le menu Administration."
+          "text": "Solite a un fichier de sauvegarde que vous faites vous-même, des mises à jour qui viennent du dongle lui-même, et une réinitialisation d'usine pour le jour où vous voulez repartir de zéro. Les trois se trouvent dans le menu Administration."
         }
       ]
     },

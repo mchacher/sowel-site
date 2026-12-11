@@ -171,7 +171,7 @@ export const fr: SiteCopy = {
       width: 1420,
       height: 250,
     },
-    stripCaption: "Calculé par la zone, pas configuré",
+    stripCaption: "Calculé par chaque zone",
     activity: {
       caption: "Et l'historique de ce qui s'y passe",
       image: {
@@ -185,9 +185,9 @@ export const fr: SiteCopy = {
   dashboard: {
     id: "dashboard",
     eyebrow: "Tableau de bord",
-    title: "Tout à portée de main",
-    titleAccent: "à portée de main",
-    lead: "Une vue tableau de bord met sous vos doigts les commandes de tous les jours : le portail, la porte de garage, les volets de chaque étage, le chauffage.",
+    title: "Vos commandes de tous les jours, en un geste",
+    titleAccent: "en un geste",
+    lead: "Une vue tableau de bord réunit ce que vous utilisez chaque jour : le portail, la porte de garage, les volets de chaque étage, le chauffage.",
     items: [
       { icon: "zap", title: "Un geste", body: "Ouvrir le portail, fermer les volets, lancer la pompe de la piscine." },
       { icon: "layers", title: "Vos tuiles", body: "Vous choisissez ce qui s'affiche, pièce par pièce ou pour toute la maison." },
@@ -205,7 +205,7 @@ export const fr: SiteCopy = {
     eyebrow: "Recettes",
     title: "Des automatismes prêts à l'emploi, posés sur une pièce",
     titleAccent: "prêts à l'emploi",
-    lead: "Une recette est un vrai programme, livré validé. Vous la posez sur une pièce, vous répondez à quelques questions, et elle tourne.",
+    lead: "Une recette est un programme, livré validé. Vous la posez sur une pièce, vous répondez à quelques questions, et elle tourne.",
     placedOn: "Posée sur",
     asks: "Demande",
     running: "En cours",
@@ -399,7 +399,7 @@ export const fr: SiteCopy = {
       eyebrow: "Solite",
       title: "Sowel dans un dongle Zigbee",
       titleAccent: "dongle Zigbee",
-      lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: un dongle, alimenté en USB ou en PoE, et c'est tout.",
+      lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: un dongle, alimenté en USB ou en PoE.",
       dongle: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
       note: "Solite fonctionne aujourd'hui. Installez-le depuis votre navigateur par USB, ou depuis un terminal si vous préférez.",
       quickStart: { label: "Démarrage rapide, en 20 minutes environ", href: withBase("/fr/solite/guide/demarrage-rapide/") },
@@ -412,8 +412,8 @@ export const fr: SiteCopy = {
       windowTitle: "Solite",
     },
     does: {
-      eyebrow: "Ce qu'il fait",
-      title: "Ce que Solite fait aujourd'hui",
+      eyebrow: "Fonctions",
+      title: "Solite aujourd'hui",
       titleAccent: "aujourd'hui",
       items: [
         { icon: "wifi", title: "Sur votre réseau en quelques minutes", body: "Il rejoint votre Wi-Fi depuis votre téléphone, ou se branche sur un câble Ethernet." },

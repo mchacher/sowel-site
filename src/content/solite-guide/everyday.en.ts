@@ -19,7 +19,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Once your devices and recipes are in, Solite mostly looks after itself. This page covers what you use every day: the dashboard, the accounts, the language, the home's settings, and the page that tells you whether the dongle is in good shape."
+          "text": "Once your devices and recipes are in, Solite mostly looks after itself. This page covers the dashboard, the accounts, the language, the home's settings and the page that shows whether the dongle is in good shape."
         }
       ]
     },
@@ -98,7 +98,7 @@ export const en: Article = {
       "kind": "table",
       "head": [
         "Role",
-        "What the person can do"
+        "Permissions"
       ],
       "rows": [
         [
@@ -212,7 +212,7 @@ export const en: Article = {
     },
     {
       "kind": "h2",
-      "text": "Resources: is the dongle in good shape?"
+      "text": "Resources: the dongle's health"
     },
     {
       "kind": "p",
@@ -233,7 +233,7 @@ export const en: Article = {
           "bold": "Ressources"
         },
         {
-          "text": ") answers one question: is the dongle healthy? A badge at the top gives the answer in one word: "
+          "text": ") shows whether the dongle is healthy. A badge at the top reads: "
         },
         {
           "bold": "All good"
@@ -261,7 +261,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "The network line"
+            "text": "The network line"
           },
           {
             "text": ": « Network: Ethernet, 100 Mbit/s » or « Network: Wi-Fi »."
@@ -269,7 +269,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "The Zigbee line"
+            "text": "The Zigbee line"
           },
           {
             "text": ", which tells how fresh the radio is: « Zigbee: last message 12 s ago, 85 in the last hour ». It reads « no message since the start » when nothing has been heard yet, and « no device paired » on a dongle with no device. It turns orange when the radio has gone silent although devices are paired."
@@ -277,7 +277,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "Four lines over 24 hours or 30 days"
+            "text": "Four lines over 24 hours or 30 days"
           },
           {
             "text": " (the switch is at the right): fast memory, memory, responsiveness and the Wi-Fi signal. Each shows its worst value of the period. Press "
@@ -291,7 +291,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "Two bars"
+            "text": "Two bars"
           },
           {
             "text": ": "
@@ -321,7 +321,7 @@ export const en: Article = {
           "bold": "Health"
         },
         {
-          "text": " card sits below. It says how Solite runs: its mode, why it last started, the last incident and the restarts in the last hour and the last day. A dongle that restarts too often is put in safe mode: "
+          "text": " card below shows how Solite runs: its mode, why it last started, the last incident and the restarts in the last hour and the last day. A dongle that restarts too often is put in safe mode: "
         },
         {
           "link": "Troubleshooting",
