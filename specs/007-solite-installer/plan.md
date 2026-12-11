@@ -62,3 +62,4 @@ written again » in 258 s. It found one real bug: after a repair the dongle stay
 reset only releases RTS and expects the chip already held; `EsptoolDongle.reset()` now pulses EN low then high first.
 With the fix, a second browser repair ended with `/api/v1/health` `ok` 13 s after the page's « done ». The Node run's
 boot check had hidden this by reopening the port, which restarts the chip.
+Browser run after the risk review, 2026-12-11 (same bridge and dongle, `showSaveFilePicker` mocked to write into the scratchpad): connect, « Save a copy » wrote 16 777 216 bytes through the dialog and counted only after `close()` (225 s), « Repair » ended « Solite 0.14.4 is written again » in 34 s more, the « Details » block held 4 517 characters of esptool log, closed; `/api/v1/health` was `ok` (uptime 1 m 33 s) within 90 s of the page's « done ». Install, Reinstall, Put back and erase were not run.

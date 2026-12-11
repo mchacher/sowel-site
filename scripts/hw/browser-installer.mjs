@@ -6,7 +6,7 @@
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, statSync, writeFileSync, appendFileSync } from "node:fs";
 import { join, extname } from "node:path";
 import { homedir } from "node:os";
 
@@ -111,6 +111,28 @@ const fakeSerial = (url) => {
   Object.defineProperty(navigator, "serial", { value: serial, configurable: true });
 };
 
+// `showSaveFilePicker` (R6): the file the page writes goes to <out>, in chunks through an exposed function.
+const fakePicker = () => {
+  window.showSaveFilePicker = async ({ suggestedName }) => ({
+    createWritable: async () => {
+      let first = true;
+      return {
+        write: async (data) => {
+          const bytes = new Uint8Array(data.buffer ?? data, data.byteOffset ?? 0, data.byteLength);
+          for (let at = 0; at < bytes.length; at += 1 << 20) {
+            let bin = "";
+            for (const b of bytes.subarray(at, at + (1 << 20))) bin += String.fromCharCode(b);
+            await window.__saveChunk(suggestedName, btoa(bin), first);
+            first = false;
+          }
+        },
+        close: async () => {},
+        abort: async () => {},
+      };
+    },
+  });
+};
+
 const t0 = Date.now();
 const log = (m) => console.log(`[${((Date.now() - t0) / 1000).toFixed(0).padStart(4)} s] ${m}`);
 const exe = join(
@@ -128,14 +150,20 @@ const shot = async (name) =>
 let code = 0;
 try {
   const ctx = await browser.newContext({
-    acceptDownloads: true,
     bypassCSP: true, // the page CSP (connect-src self) would block the test bridge socket
     viewport: { width: 1100, height: 1500 },
   });
   page = await ctx.newPage();
   page.on("pageerror", (e) => log(`pageerror: ${e.message}`));
   page.on("console", (m) => m.type() === "error" && log(`console.error: ${m.text()}`));
+  let savedAs = null;
+  await page.exposeFunction("__saveChunk", (name, b64, first) => {
+    savedAs = join(out, name);
+    if (first) writeFileSync(savedAs, "");
+    appendFileSync(savedAs, Buffer.from(b64, "base64"));
+  });
   await page.addInitScript(fakeSerial, bridge);
+  await page.addInitScript(fakePicker);
   await page.goto(`${base}/en/solite/install/`);
   await page
     .locator("[data-release]")
@@ -156,9 +184,8 @@ try {
   if (!flag("--skip-copy")) {
     const copyBtn = page.getByRole("button", { name: "Save a copy (16 MB)" });
     await copyBtn.waitFor({ state: "visible" });
-    const dl = page.waitForEvent("download", { timeout: 600000 });
     await copyBtn.click();
-    log("copy started");
+    log("copy started (the save dialog is the mock: it writes to --out)");
     await shot("copy-started");
     const tick = setInterval(
       async () =>
@@ -170,11 +197,15 @@ try {
         ),
       15000,
     );
-    const d = await dl;
+    await page
+      .locator("[data-copy-status]")
+      .filter({ hasText: /Copy saved|not saved|could not/ })
+      .waitFor({ timeout: 600000 });
     clearInterval(tick);
-    const file = join(out, d.suggestedFilename());
-    await d.saveAs(file);
-    log(`copy downloaded: ${file} (${statSync(file).size} bytes)`);
+    log(`copy status: ${await page.locator("[data-copy-status]").textContent()}`);
+    if (!savedAs || statSync(savedAs).size !== 16777216)
+      throw new Error("the saved copy is not 16 MB");
+    log(`copy written by the page: ${savedAs} (${statSync(savedAs).size} bytes)`);
     await shot("copy-done");
   }
 
@@ -189,6 +220,9 @@ try {
     await page.locator("[data-result]").waitFor({ state: "visible", timeout: 600000 });
     const title = await page.locator("[data-result-title]").textContent();
     const state = await page.locator("[data-result]").getAttribute("data-state");
+    log(
+      `details block: ${(await page.locator("[data-details-log]").textContent()).length} characters, open: ${await page.locator("[data-details]").evaluate((d) => d.open)}`,
+    );
     log(`result (${state}): ${title} / ${await page.locator("[data-result-body]").textContent()}`);
     await shot("repair-result");
     if (state !== "ok") code = 2;
