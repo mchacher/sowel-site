@@ -373,7 +373,7 @@ export const fr: SiteCopy = {
        
         title: "Une dépendance, dans un dongle Zigbee",
         who: "Pour un garage, un atelier, un pool house ou une petite maison, sans serveur.",
-        facts: ["Le Sonoff Dongle Max, environ 43\u00a0$", "Pas de serveur, pas de Docker, pas de cloud", "Il propose lui-même les recettes de chaque pièce"],
+        facts: ["Le Sonoff Dongle Max, environ 43\u00a0$\u00a0: un petit boîtier avec une radio Zigbee", "Pas de serveur, pas de Docker, pas de cloud", "Il propose lui-même les recettes de chaque pièce"],
         link: { label: "Découvrir Solite", href: withBase("/fr/solite/") },
         drawing: "Un dongle Zigbee qui fait tourner Solite",
       },
@@ -401,6 +401,11 @@ export const fr: SiteCopy = {
       titleAccent: "dongle Zigbee",
       lead: "Solite s'occupe seul d'un garage, d'un atelier, d'un pool house ou d'une petite maison. Pas de serveur, pas de Docker, pas de cloud\u00a0: un dongle, alimenté en USB ou en PoE.",
       dongle: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
+      explain: {
+        text: "Un dongle est un petit boîtier que l'on branche sur un chargeur USB ou sur un câble réseau. Le Zigbee est le langage sans fil que parlent de nombreux capteurs, prises et ampoules. Ce dongle contient la radio Zigbee et le petit ordinateur sur lequel tourne Solite.",
+        image: { src: withBase("/img/dongle-max.webp"), alt: "Le Sonoff Dongle Max\u00a0: un petit boîtier en métal gris avec deux antennes noires.", width: 763, height: 800 },
+        credit: "Photo\u00a0: SONOFF (sonoff.tech), page produit, consultée le 11 décembre 2026",
+      },
       note: "Solite fonctionne aujourd'hui. Installez-le depuis votre navigateur par USB, ou depuis un terminal si vous préférez.",
       quickStart: { label: "Démarrage rapide, en 20 minutes environ", href: withBase("/fr/solite/guide/demarrage-rapide/") },
       image: {

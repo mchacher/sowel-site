@@ -373,7 +373,7 @@ export const en: SiteCopy = {
        
         title: "An annex, in a Zigbee dongle",
         who: "For a garage, a workshop, a pool house or a small home, with no server.",
-        facts: ["The Sonoff Dongle Max, about 43 $", "No server, no Docker, no cloud", "It proposes the recipes of each room itself"],
+        facts: ["The Sonoff Dongle Max, about 43 $: a small box with a Zigbee radio", "No server, no Docker, no cloud", "It proposes the recipes of each room itself"],
         link: { label: "Discover Solite", href: withBase("/en/solite/") },
         drawing: "A Zigbee dongle running Solite",
       },
@@ -401,6 +401,11 @@ export const en: SiteCopy = {
       titleAccent: "Zigbee dongle",
       lead: "Solite looks after a garage, a workshop, a pool house or a small home on its own. No server, no Docker, no cloud: one dongle, powered over USB or PoE.",
       dongle: { name: "Sonoff Dongle Max", price: "about 43 $", source: "Sonoff store price, December 2026" },
+      explain: {
+        text: "A dongle is a small box you plug into a USB charger or a network cable. Zigbee is the wireless language that many sensors, plugs and bulbs speak. This dongle holds the Zigbee radio and the small computer Solite runs on.",
+        image: { src: withBase("/img/dongle-max.webp"), alt: "The Sonoff Dongle Max: a small grey metal box with two black antennas.", width: 763, height: 800 },
+        credit: "Photo: SONOFF (sonoff.tech), product page, read on December 11, 2026",
+      },
       note: "Solite works today. Install it from your browser over USB, or from a terminal if you prefer.",
       quickStart: { label: "Quick start, in about 20 minutes", href: withBase("/en/solite/guide/quick-start/") },
       image: {
