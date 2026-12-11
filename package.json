@@ -29,10 +29,12 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^24.19.2",
+    "@types/w3c-web-serial": "^1.0.9",
     "husky": "^9.1.7",
     "lint-staged": "^17.4.1",
     "lucide-static": "^1.77.0",
     "prettier": "^3.9.6",
+    "serialport": "^13.0.0",
     "typescript": "^6.0.3"
   },
   "lint-staged": {
