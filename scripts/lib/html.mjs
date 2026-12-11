@@ -19,6 +19,7 @@ export function checkPage(
     tutorial = false,
     product = null,
     alternates = null,
+    guide = false,
   },
 ) {
   const p = [];
@@ -65,8 +66,9 @@ export function checkPage(
         p.push("a figure scheme has no name");
       if (!/<figcaption\b/i.test(m[0])) p.push("a figure has no caption");
     }
-    // A tutorial (spec 005) teaches steps: it has no exergue.
-    if (!tutorial && !/<blockquote\b[^>]*class="[^"]*\bpull\b/i.test(html)) p.push("no pull quote");
+    // A tutorial (spec 005) and a page of the Solite guide (spec 008) teach steps: no exergue.
+    if (!tutorial && !guide && !/<blockquote\b[^>]*class="[^"]*\bpull\b/i.test(html))
+      p.push("no pull quote");
     // A diagram (the highlight's, spec 002) is an image named by its title and described by its desc.
     const pageIds = new Set([...html.matchAll(/\bid="([^"]+)"/gi)].map((m) => m[1]));
     for (const m of html.matchAll(/<svg\b([^>]*\brole="img"[^>]*)>([\s\S]*?)<\/svg>/gi)) {
@@ -82,11 +84,17 @@ export function checkPage(
     ];
     for (const [, l, href] of alt)
       if (
-        !(tutorial ? /^https?:\/\/.+\/(tutoriels|tutorials)\// : /^https?:\/\/.+\/articles\//).test(
-          href,
-        )
+        !(
+          guide
+            ? /^https?:\/\/.+\/solite\/guide\/[a-z0-9-]+\/$/
+            : tutorial
+              ? /^https?:\/\/.+\/(tutoriels|tutorials)\//
+              : /^https?:\/\/.+\/articles\//
+        ).test(href)
       )
-        p.push(`hreflang ${l} does not point at ${tutorial ? "a tutorial" : "an article"}`);
+        p.push(
+          `hreflang ${l} does not point at ${guide ? "a guide page" : tutorial ? "a tutorial" : "an article"}`,
+        );
     // The reading interface (spec 002, layout pass): ids on headings, a contents, a reading time.
     const h2 = [...html.matchAll(/<h2\b([^>]*)>/gi)];
     if (!h2.length) p.push("no h2 in the article");
@@ -182,7 +190,10 @@ export function checkSitemap(xml, pairs) {
  * marked aria-current="page", then always a last « All articles » row leading to the index (`index`), marked when the
  * page is the index, then the manual's links, in order, every one on docs.sowel.org under the prefix of the language.
  */
-export function checkDocsMenu(html, { lang, articles, index, manual, current, tutorials = [] }) {
+export function checkDocsMenu(
+  html,
+  { lang, articles, index, manual, current, tutorials = [], guide = [] },
+) {
   const p = [];
   const det = /<details\b[^>]*\bdata-docs\b[^>]*>([\s\S]*?)<\/details>/i.exec(html);
   if (!det) return ["no Docs menu in the header"];
@@ -205,7 +216,8 @@ export function checkDocsMenu(html, { lang, articles, index, manual, current, tu
     ...body.matchAll(/<p\b[^>]*class="[^"]*\bdocs__group\b[^"]*"[^>]*>([\s\S]*?)<\/p>/gi),
   ];
   // Articles and the manual, plus the tutorials when there are some (spec 005).
-  const want = tutorials.length ? 3 : 2;
+  // The Solite guide's group when there are pages (spec 008).
+  const want = 2 + (tutorials.length ? 1 : 0) + (guide.length ? 1 : 0);
   if (groups.length !== want || groups.some((g) => !strip(g[1])))
     p.push(`the Docs panel has ${groups.length} named groups, not ${want}`);
   const links = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
@@ -237,6 +249,21 @@ export function checkDocsMenu(html, { lang, articles, index, manual, current, tu
     const marked = attr(a, "aria-current") === "page";
     if (isCurrent && !marked)
       p.push(`the current tutorial is not marked in the Docs menu: ${current}`);
+    if (!isCurrent && marked) p.push(`a Docs entry is marked current wrongly: ${attr(a, "href")}`);
+  }
+  // The Solite guide (spec 008): its index first, then its pages, each once; the current one is marked.
+  const guides = links.filter((m) => /\bdata-docs-guide\b/.test(m[1]));
+  for (const path of guide) {
+    const hits = guides.filter((m) => (attr(m[1], "href") ?? "").endsWith(path));
+    if (hits.length !== 1) p.push(`the Docs menu links ${hits.length} times to ${path}`);
+  }
+  if (guides.length !== guide.length)
+    p.push(`the Docs menu has ${guides.length} Solite guide entries for ${guide.length}`);
+  for (const [, a] of guides) {
+    const isCurrent = !!current && (attr(a, "href") ?? "").endsWith(current);
+    const marked = attr(a, "aria-current") === "page";
+    if (isCurrent && !marked)
+      p.push(`the current Solite guide page is not marked in the Docs menu: ${current}`);
     if (!isCurrent && marked) p.push(`a Docs entry is marked current wrongly: ${attr(a, "href")}`);
   }
   const allIdx = links.findIndex((m) => /\bdata-docs-all\b/.test(m[1]));
@@ -468,5 +495,43 @@ export function checkInstaller(html, pin) {
   if (!/aria-live="polite"/i.test(html)) p.push("no live region");
   if (/<(a|button)\b[^>]*\bdata-run\b[^>]*>/i.test(html) && /<a\b[^>]*\bdata-run\b/i.test(html))
     p.push("an action is a link, not a button");
+  return p;
+}
+
+/**
+ * The index of the Solite guide (spec 008): a link to each of the pages, once, in reading order, the first (the quick
+ * start) in a card of its own, and a breadcrumb back to the Solite page.
+ */
+export function checkGuideIndex(html, { pages, index }) {
+  const p = [];
+  const quick = [...html.matchAll(/<a\b([^>]*\bdata-guide-quick\b[^>]*)>/gi)].map((m) =>
+    attr(m[1], "data-guide-quick"),
+  );
+  if (quick.length !== 1 || quick[0] !== pages[0])
+    p.push(`the quick start card is not one link to ${pages[0]}: ${quick.join(" ")}`);
+  const entries = [...html.matchAll(/<a\b([^>]*\bdata-guide-entry\b[^>]*)>/gi)].map((m) =>
+    attr(m[1], "data-guide-entry"),
+  );
+  if (JSON.stringify(entries) !== JSON.stringify(pages.slice(1)))
+    p.push(`the guide entries are not the pages in order: ${entries.join(" ")}`);
+  for (const path of pages) {
+    const hits = [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/gi)].filter((m) =>
+      m[1].endsWith(path),
+    );
+    if (!hits.length) p.push(`the guide index does not link to ${path}`);
+  }
+  const lang = index.split("/")[1];
+  if (!new RegExp(`<a\\b[^>]*href="[^"]*/${lang}/solite/"`, "i").test(html))
+    p.push("the guide index has no link back to the Solite page");
+  return p;
+}
+
+/** A page of the Solite guide: a breadcrumb leading to the index, and the page tagged « Solite ». */
+export function checkGuidePage(html, { index }) {
+  const p = [];
+  const crumb = /<a\b([^>]*\bdata-crumb-guide\b[^>]*)>/i.exec(html);
+  if (!crumb) p.push("no breadcrumb link to the guide index");
+  else if (!(attr(crumb[1], "href") ?? "").endsWith(index))
+    p.push(`the breadcrumb does not lead to ${index}: ${attr(crumb[1], "href")}`);
   return p;
 }

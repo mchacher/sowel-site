@@ -56,3 +56,25 @@ on its own:
 | Developer docs (build, specs) | Solite's repository                                   |
 | Sowel's side of the link      | Sowel's manual (`docs.sowel.org`, « Solite »), linked |
 | Search inside the guide       | Later, if the guide grows                             |
+
+## Review notes (build, 2026-12-10)
+
+- The guide pages are articles of a new `type: "guide"` (the tutorials' blocks, no exergue, tag « Solite », a breadcrumb
+  to the guide index). The Docs menu gets a fourth rail entry « Solite » after « Manual »: the index row, then the eight
+  pages.
+- Each step of the quick start is an `h2` (« Step 1. ... »), so the page's contents lists the ten steps and a screenshot
+  can sit between two of them; a numbered list cannot be cut that way.
+- The spec's « Settings (network, Resources...) » has no network page behind it: Solite 0.14.4 chooses its link by itself
+  (a cable at start means Ethernet, else Wi-Fi) and has no network setting in its interface. `everyday` says so under
+  « How the dongle is connected » and sends to `troubleshooting` for a changed router or password.
+- Screenshots: four per language (pairing, recipe form, room, link with Sowel); the Mac sim cannot install from the
+  catalogue, so the « Set up » dialog's recipe step is described, not shown. The dialog of 0.14.4 also prints a raw key
+  (`equipments.type.sensor`) in its first sentence: a Solite bug, not shown nor worked around.
+- Names on the Solite side are Solite's (« Administration > Sowel > Link with Sowel »), not Sowel's annexes page, which
+  still says « Settings > Link with Sowel ». Sowel's side uses Sowel's English and French strings (« Rattacher un Solite »).
+- The refusal « Unplug Solite and plug it back in, then try again within 10 minutes » is quoted in English only: the
+  French text of that server message is not in Solite's sources.
+- The installer's button names come from spec 007's text, and the install page itself is built apart: check them against
+  the built page before the merge.
+- The guide links the install routes `/en/solite/install/` and `/fr/solite/installer/`: `check-links` fails on them until
+  spec 007 is merged.

@@ -34,10 +34,12 @@ export const en: SiteCopy = {
     github: { label: "GitHub", href: REPO },
     docs: {
       label: "Docs",
-      menu: "Articles, tutorials and manual",
+      menu: "Articles, tutorials, Solite and manual",
       articles: "Articles",
       all: "All articles",
       tutorials: "Tutorials",
+      solite: "Solite",
+      guideAll: "Solite guide",
       manual: "Manual",
       links: [
         { icon: "rocket", title: "Getting started", body: "Install Sowel and add your first devices", href: `${DOCS}user/getting-started/` },
@@ -400,6 +402,7 @@ export const en: SiteCopy = {
       lead: "Solite looks after a garage, a workshop, a pool house or a small home on its own. No server, no Docker, no cloud: one dongle, powered over USB or PoE, and that is all.",
       dongle: { name: "Sonoff Dongle Max", price: "about 43 $", source: "Sonoff store price, December 2026" },
       note: "Solite works today. Install it from your browser over USB, or from a terminal if you prefer.",
+      quickStart: { label: "Quick start, in about 20 minutes", href: withBase("/en/solite/guide/quick-start/") },
       image: {
         src: withBase("/img/en/solite/home.webp"),
         alt: "Solite's dashboard in the browser: the equipments of a garage and a workshop, and their live state.",
@@ -469,6 +472,11 @@ export const en: SiteCopy = {
     privacy: {
       title: "Your data stays at home",
       body: "No Sowel cloud, no telemetry, no online account. Outside your home, Solite reads only the time, and from GitHub its new releases and its recipe catalogue.",
+    },
+    guide: {
+      title: "The Solite guide",
+      body: "A quick start of about twenty minutes, then one page for each part of life with the dongle: devices, recipes, backup, the link with Sowel, and what to do when something is wrong.",
+      link: { label: "Open the guide", href: withBase("/en/solite/guide/") },
     },
   },
   soliteInstaller: {
@@ -625,6 +633,19 @@ export const en: SiteCopy = {
     callout: { tip: "Tip", warn: "Warning", note: "Good to know" },
     copy: "Copy",
     copied: "Copied",
+  },
+  guidePage: { eyebrow: "Solite", breadcrumb: "Solite guide", toc: "On this page" },
+  guideIndex: {
+    meta: {
+      title: "Solite guide | Sowel",
+      description: "Set up and run Solite, Sowel in a Zigbee dongle: a quick start of about twenty minutes, then one page for each part of the daily life of the box.",
+    },
+    eyebrow: "Solite guide",
+    title: "Solite, from the dongle to a home that runs",
+    lead: "Written for someone who is not a developer. Start with the quick start, then come back to the page you need.",
+    quick: { tag: "Start here", duration: "About 20 minutes", cta: "Open the quick start" },
+    others: "The rest of the guide",
+    read: "Read the page",
   },
   articlePage: {
     eyebrow: "Article",
