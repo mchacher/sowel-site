@@ -1,6 +1,6 @@
 ---
 // The Solite page (spec 006): Sowel in a Zigbee dongle. What it does today, what it does not, how it joins a Sowel, and
-// how to install it while it is a preview.
+// how to install it (from the browser first, from a terminal second: spec 007).
 import Base from "../layouts/Base.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
@@ -41,10 +41,7 @@ const jsonLd = {
     <section class="section sol__head">
       <div class="container sol__split">
         <div>
-          <div class="sol__tagrow">
-            <SectionTag text={s.head.eyebrow} icon="usb" />
-            <p class="sol__badge" data-solite-badge>{s.badge}</p>
-          </div>
+          <SectionTag text={s.head.eyebrow} icon="usb" />
           <h1 class="sol__title"><Accent text={s.head.title} accent={s.head.titleAccent} /></h1>
           <p class="lead">{s.head.lead}</p>
           <p class="sol__key">
@@ -118,10 +115,7 @@ const jsonLd = {
     <section class="section section--band">
       <div class="container">
         <div class="section-head">
-          <div class="sol__tagrow">
-            <SectionTag text={s.install.eyebrow} icon="hard-drive-download" />
-            <p class="sol__badge">{s.badge}</p>
-          </div>
+          <SectionTag text={s.install.eyebrow} icon="hard-drive-download" />
           <h2 class="h2"><Accent text={s.install.title} accent={s.install.titleAccent} /></h2>
           <p class="lead">{s.install.lead}</p>
         </div>
@@ -184,28 +178,6 @@ const jsonLd = {
     letter-spacing: -0.038em;
     color: var(--text-strong);
     text-wrap: balance;
-  }
-  /* The section's name and the Preview badge on one line; the row keeps the name's distance to the title. */
-  .sol__tagrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 30px;
-  }
-  .sol__tagrow :global(.section-tag) {
-    margin-bottom: 0;
-  }
-  .sol__badge {
-    display: inline-block;
-    margin: 0;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--text-2);
-    vertical-align: middle;
   }
   .sol__key {
     display: flex;

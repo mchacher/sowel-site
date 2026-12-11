@@ -41,7 +41,6 @@ const PIECES: Record<WayCard["kind"], ("server" | "usb")[]> = {
                 </>
               ))}
             </div>
-            {c.badge && <span class="way__badge" data-way-badge>{c.badge}</span>}
             </div>
             <h3 class="way__title">{c.title}</h3>
             <p class="way__who">{c.who}</p>
@@ -121,16 +120,6 @@ const PIECES: Record<WayCard["kind"], ("server" | "usb")[]> = {
     display: inline-grid;
     place-items: center;
     color: var(--text-3);
-  }
-  .way__badge {
-    align-self: flex-start;
-    margin-left: auto;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border-strong);
-    font-size: 13px;
-    font-weight: 650;
-    color: var(--text-2);
   }
   .way__title {
     margin-top: 18px;

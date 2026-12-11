@@ -93,7 +93,7 @@ export interface SiteCopy {
     /** The two ways in, at the top of the page (spec 006): Sowel on a server, Solite in a dongle. */
     choices: {
       label: string;
-      items: { kind: "server" | "dongle"; title: string; body: string; badge?: string; link: Link }[];
+      items: { kind: "server" | "dongle"; title: string; body: string; link: Link }[];
     };
     /** The Docker install, shown by the Install section. */
     install: { label: string; command: string; copy: string; copied: string; note: string };
@@ -216,6 +216,8 @@ export interface SiteCopy {
   };
   /** The Solite page (spec 006): /{lang}/solite/. */
   solite: SolitePage;
+  /** The installer page (spec 007). */
+  soliteInstaller: SoliteInstallerPage;
   footer: { tagline: string; licence: string; privacy: string; links: Link[] };
   /** The interface around a tutorial (spec 005), where it differs from an article's. */
   tutorialPage: {
@@ -265,17 +267,69 @@ export interface WayCard {
   title: string;
   who: string;
   facts: string[];
-  /** « Preview » while Solite needs a terminal to install. */
-  badge?: string;
   link: Link;
   /** The accessible name of the drawing. */
   drawing: string;
 }
 
+/** The words of the installer page (spec 007): /{lang}/solite/install/ and /fr/solite/installer/. `{x}` marks a value the page fills in. */
+export interface SoliteInstallerPage {
+  meta: { title: string; description: string };
+  head: { eyebrow: string; title: string; titleAccent: string; lead: string };
+  needs: { title: string; items: string[] };
+  /** R1: a browser without Web Serial, and a page without script. */
+  noSerial: { title: string; body: string; link: Link };
+  release: { checking: string; ok: string; failed: string; fetchFailed: string };
+  connect: { title: string; lead: string; button: string; busy: string; hint: string; failed: string; lost: string };
+  found: {
+    title: string;
+    labels: { chip: string; revision: string; mac: string; flash: string; firmware: string };
+    flashMb: string;
+    firmware: { solite: string; other: string; empty: string };
+    fit: string;
+    unfit: string;
+    reasons: { notEsp32: string; oldRevision: string; flashSize: string; secureBoot: string; flashEncryption: string };
+  };
+  copy: { title: string; lead: string; button: string; done: string; kept: string };
+  act: {
+    title: string;
+    install: { title: string; body: string; tick: string; button: string };
+    repair: { title: string; body: string; copyTick: string; button: string };
+    reinstall: { title: string; body: string; confirm: string; button: string };
+    restore: { title: string; body: string; file: string; otherDongle: string; button: string };
+  };
+  /** Why an action is off, and the way when there is one. */
+  refusals: {
+    unfit: string;
+    noImage: string;
+    needsCopy: string;
+    needsTick: string;
+    needsConfirmation: string;
+    isSolite: string;
+    notSolite: string;
+    tableDiffers: string;
+    imageOverStorage: string;
+    badSize: string;
+    uniform: string;
+    otherDongle: string;
+  };
+  progress: { identify: string; read: string; verify: string; erase: string; write: string; check: string; reset: string; percent: string };
+  done: {
+    install: { title: string; body: string };
+    repair: { title: string; body: string };
+    reinstall: { title: string; body: string };
+    restore: { title: string; body: string };
+    next: Link;
+    failed: string;
+    again: string;
+  };
+  /** Every sentence a screen reader hears when the page changes state. */
+  live: { connected: string; copyDone: string };
+}
+
 /** The words of the Solite page (spec 006). */
 export interface SolitePage {
   meta: { title: string; description: string };
-  badge: string;
   head: {
     eyebrow: string;
     title: string;

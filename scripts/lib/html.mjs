@@ -12,7 +12,14 @@ const attr = (tag, name) => new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i").exec
 /** `figures`: how many figures an article page must carry (its figure and scheme blocks). */
 export function checkPage(
   html,
-  { lang, type = "SoftwareApplication", figures = 2, tutorial = false, product = null },
+  {
+    lang,
+    type = "SoftwareApplication",
+    figures = 2,
+    tutorial = false,
+    product = null,
+    alternates = null,
+  },
 ) {
   const p = [];
   if (!new RegExp(`<html[^>]*\\blang="${lang}"`, "i").test(html))
@@ -102,6 +109,13 @@ export function checkPage(
     for (const [, l, href] of alt)
       if (!new RegExp(`^https?://.+/${l}/${product}/$`).test(href))
         p.push(`hreflang ${l} does not point at the ${product} page`);
+  }
+  // A page whose twin has another path (the installer): each hreflang points at its own route.
+  if (alternates) {
+    for (const [, l, href] of html.matchAll(
+      /<link[^>]*rel="alternate"[^>]*hreflang="(en|fr)"[^>]*href="([^"]*)"/gi,
+    ))
+      if (!href.endsWith(alternates[l])) p.push(`hreflang ${l} is not ${alternates[l]}`);
   }
   // Every in-page anchor resolves to an element of the page.
   {
@@ -377,7 +391,7 @@ export function checkNoArticlesZone(html) {
 
 /**
  * The three ways (spec 006): a section `#ways` with three cards (a server, a dongle, both), each with one link and a
- * named drawing; the dongle's card, and only it, carries the « Preview » badge.
+ * named drawing; no card carries a badge (Solite's « Preview » label went with spec 007).
  */
 export function checkWays(html) {
   const p = [];
@@ -397,15 +411,9 @@ export function checkWays(html) {
     const links = body.match(/\bdata-way-link\b/g)?.length ?? 0;
     if (links !== 1) p.push(`the ${kind} card has ${links} links, not one`);
     const badge = /\bdata-way-badge\b/.test(body);
-    if (kind === "dongle" && !badge) p.push("the dongle card has no Preview badge");
-    if (kind !== "dongle" && badge) p.push(`the ${kind} card carries a badge`);
+    if (badge) p.push(`the ${kind} card carries a badge`);
     const drawing = /<div\b[^>]*\brole="img"[^>]*\baria-label="([^"]+)"/i.exec(body);
     if (!drawing) p.push(`the ${kind} card's drawing has no name`);
-    // The badge must be read: inside the drawing (role="img") a screen reader never reaches it.
-    // The drawing holds spans only, so its first closing div is its own.
-    const art = /<div\b[^>]*\brole="img"[^>]*>([\s\S]*?)<\/div>/i.exec(body);
-    if (art && /\bdata-way-badge\b/.test(art[1]))
-      p.push(`the ${kind} card's badge is inside its drawing`);
   }
   return p;
 }
@@ -433,4 +441,32 @@ export function checkHeroChoices(html) {
   return kinds === "server,dongle"
     ? []
     : [`expected the hero choices server,dongle, found ${kinds || "none"}`];
+}
+
+/**
+ * The installer page (spec 007): the « this browser cannot » block, the connect button, the four actions, a labelled
+ * progress, a live region, and the pinned release's version, size and SHA-256.
+ */
+export function checkInstaller(html, pin) {
+  const p = [];
+  const root = /<div\b[^>]*\bdata-installer\b[^>]*>/i.exec(html);
+  if (!root) return ["no installer"];
+  const image = pin.files[0];
+  if (attr(root[0], "data-version") !== pin.version)
+    p.push("the installer's version is not the pin's");
+  if (attr(root[0], "data-sha256") !== image.sha256)
+    p.push("the installer's SHA-256 is not the pin's");
+  if (attr(root[0], "data-size") !== String(image.size))
+    p.push("the installer's size is not the pin's");
+  if (!attr(root[0], "data-image-url")?.endsWith(`/solite/${pin.version}/${image.name}`))
+    p.push("the installer's image is not the site's own copy of the release");
+  if (!/\bdata-no-serial\b/.test(html)) p.push("no « browser cannot » block");
+  if (!/<button\b[^>]*\bdata-connect\b/i.test(html)) p.push("no connect button");
+  for (const a of ["install", "repair", "reinstall", "restore"])
+    if (!new RegExp(`data-action="${a}"`).test(html)) p.push(`no ${a} action`);
+  if (!/<progress\b[^>]*aria-labelledby=/i.test(html)) p.push("the progress has no label");
+  if (!/aria-live="polite"/i.test(html)) p.push("no live region");
+  if (/<(a|button)\b[^>]*\bdata-run\b[^>]*>/i.test(html) && /<a\b[^>]*\bdata-run\b/i.test(html))
+    p.push("an action is a link, not a button");
+  return p;
 }

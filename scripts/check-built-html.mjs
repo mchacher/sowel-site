@@ -22,6 +22,7 @@ import {
   checkPathStep,
   checkSitemap,
   checkHeroChoices,
+  checkInstaller,
   checkSoliteLink,
   checkWays,
 } from "./lib/html.mjs";
@@ -88,6 +89,16 @@ for (const lang of ["en", "fr"]) {
   report(file, checkPage(html, { lang, product: "solite" }));
   common(file, html, lang, soliteHref(lang));
 }
+// The installer (spec 007): its pair, its controls, the pinned release's version and hash.
+const INSTALLER = { en: "/en/solite/install/", fr: "/fr/solite/installer/" };
+const pin = JSON.parse(readFileSync("solite-release.json", "utf8"));
+for (const lang of ["en", "fr"]) {
+  const file = join(dist, INSTALLER[lang], "index.html");
+  const html = readFileSync(file, "utf8");
+  report(file, checkPage(html, { lang, alternates: INSTALLER }));
+  report(file, checkInstaller(html, pin));
+  common(file, html, lang, soliteHref(lang));
+}
 for (const lang of ["en", "fr"]) {
   const file = join(dist, indexPath(lang), "index.html");
   const html = readFileSync(file, "utf8");
@@ -125,6 +136,7 @@ report(
     { en: "/en/", fr: "/fr/" },
     { en: indexPath("en"), fr: indexPath("fr") },
     { en: soliteHref("en"), fr: soliteHref("fr") },
+    { en: INSTALLER.en, fr: INSTALLER.fr },
     ...articles.map((a) => ({ en: a.en.path, fr: a.fr.path })),
     ...tutorials.map((t) => ({ en: t.en.path, fr: t.fr.path })),
   ]),

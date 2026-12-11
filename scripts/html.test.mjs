@@ -519,7 +519,7 @@ test("a Docs menu missing a tutorial, or its group, or the current mark: each is
 
 // Spec 006: the three ways and the Solite page.
 
-const card = (kind, { badge = kind === "dongle", links = 1, named = true } = {}) =>
+const card = (kind, { badge = false, links = 1, named = true } = {}) =>
   `<li class="way" data-way="${kind}"><div class="way__drawing" role="img"${named ? ' aria-label="A drawing"' : ""}></div>` +
   (badge ? '<p class="way__badge" data-way-badge>Preview</p>' : "") +
   `<h3>T</h3><ul class="way__facts"><li>a</li><li>b</li></ul>` +
@@ -528,7 +528,7 @@ const card = (kind, { badge = kind === "dongle", links = 1, named = true } = {})
 const ways = (cards) =>
   `<section class="section" id="ways"><ul class="ways" data-ways>${cards.join("")}</ul></section>`;
 
-test("three ways with one link each and the badge on the dongle pass", () => {
+test("three ways with one link each and no badge pass", () => {
   assert.deepEqual(checkWays(ways([card("server"), card("dongle"), card("both")])), []);
 });
 
@@ -537,14 +537,9 @@ test("a missing way is reported", () => {
   assert.ok(p.some((m) => m.includes("expected the cards server,dongle,both")));
 });
 
-test("a dongle card without its badge is reported", () => {
-  const p = checkWays(ways([card("server"), card("dongle", { badge: false }), card("both")]));
-  assert.ok(p.some((m) => m.includes("no Preview badge")));
-});
-
-test("a badge on the server card is reported", () => {
-  const p = checkWays(ways([card("server", { badge: true }), card("dongle"), card("both")]));
-  assert.ok(p.some((m) => m.includes("server card carries a badge")));
+test("a badge on a card is reported", () => {
+  const p = checkWays(ways([card("server"), card("dongle", { badge: true }), card("both")]));
+  assert.ok(p.some((m) => m.includes("dongle card carries a badge")));
 });
 
 test("a card with two links or an unnamed drawing is reported", () => {
@@ -553,15 +548,6 @@ test("a card with two links or an unnamed drawing is reported", () => {
   );
   assert.ok(p.some((m) => m.includes("server card has 2 links")));
   assert.ok(p.some((m) => m.includes("dongle card's drawing has no name")));
-});
-
-test("a badge inside the drawing, out of a screen reader's reach, is reported", () => {
-  const hidden = card("dongle").replace(
-    '<div class="way__drawing" role="img" aria-label="A drawing"></div><p class="way__badge" data-way-badge>Preview</p>',
-    '<div class="way__drawing" role="img" aria-label="A drawing"><span data-way-badge>Preview</span></div>',
-  );
-  const p = checkWays(ways([card("server"), hidden, card("both")]));
-  assert.ok(p.some((m) => m.includes("dongle card's badge is inside its drawing")));
 });
 
 test("a home page without the section is reported", () => {

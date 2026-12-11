@@ -31,7 +31,6 @@ const { hero } = Astro.props.copy;
                 <span class="choice__text">
                   <span class="choice__title">
                     {c.title}
-                    {c.badge && <span class="choice__badge">{c.badge}</span>}
                   </span>
                   <span class="choice__body">{c.body}</span>
                   <span class="choice__go">
@@ -224,14 +223,6 @@ const { hero } = Astro.props.copy;
     font-size: 18px;
     font-weight: 650;
     color: var(--text-strong);
-  }
-  .choice__badge {
-    padding: 2px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(127, 184, 212, 0.35);
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-2);
   }
   .choice__body {
     font-size: 15px;
