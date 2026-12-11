@@ -16,7 +16,7 @@ export const en: Article = {
   thumbnail: { src: withBase("/img/en/knowledge-map.webp"), alt: "The diagram of the knowledge of the home: from devices to standardised data, to equipment, then to zones.", width: 1600, height: 900 },
   byline: "Marc Chachereau, creator of Sowel.",
   blocks: [
-    { kind: "p", runs: [{ text: "Setting up home automation well is still hard: hundreds of data points to name, link and combine. Sowel makes this work simpler by organising the knowledge of the home on its own. This article explains how." }] },
+    { kind: "p", runs: [{ text: "Setting up home automation well is still hard: hundreds of data points to name, link and combine. Sowel makes this work simpler by organising the knowledge of the home on its own." }] },
     { kind: "p", runs: [{ text: "When you walk into the living room, you know at once where you are, whether it is warm enough, whether someone is already there and which lamps are on. A home automation system knows none of this. It receives messages: a detector saw movement, a plug draws 40\u00a0W, a thermometer reads 21.3\u00a0°C. On their own, these messages say neither where the device is, nor what it is for, nor what they mean for the room." }] },
     { kind: "p", runs: [{ text: "In most home automation solutions, this work falls to the user. Each data point has to be named, put in a room and combined with others in hand-written rules, and everything has to be redone at the slightest change. This is where many users struggle. Yet everything depends on it: the screen that sums up the home, the automations that turn on the light, the modes that get the house ready for the night, the handling of solar surplus." }] },
     {
@@ -74,7 +74,7 @@ export const en: Article = {
       { lead: "What you recognise does not exist.", text: "The garage door is made of two devices: a relay that drives the motor and a sensor that tells whether it is open. To the platform, these are two unrelated lines, and it is up to you to pair them in every rule." },
       { lead: "Replacing a sensor breaks the rules.", text: "The new sensor arrives with another name. Every rule and every dashboard that referred to the old one has to be reworked, and its history starts again from zero." },
     ] },
-    { kind: "p", runs: [{ text: "This list suits the machine, not you. It is up to you to know which sensors are in the living room and how to combine their readings, then to put that into every rule." }] },
+    { kind: "p", runs: [{ text: "This list is built for the machine. It is up to you to know which sensors are in the living room and how to combine their readings, then to put that into every rule." }] },
     {
       kind: "pipeline",
       label: "Diagram. On the left, six raw data points from an ordinary home automation system: two presence detectors, a light level, a lamp brightness, a lamp state, a shutter position. On the right, the living room as Sowel computes it: motion, 0\u00a0lx, 2 of 3 lights on, 3 of 3 shutters open.",
@@ -180,7 +180,7 @@ export const en: Article = {
     { kind: "p", runs: [{ text: "These calculations take special cases into account. An offline sensor is left out of the average, and the room shows which equipment is missing. A pool pump whose state looks like a lamp's is not counted among the lights. Sowel also knows the sunrise and sunset times, computed for where the home is." }] },
     { kind: "p", runs: [{ text: "Zones are also used to give orders to many pieces of equipment at once: turn off all the lights upstairs, close all the shutters on the ground floor, set all the thermostats in the home. An order given to a zone reaches every piece of equipment concerned, in the zone and in all its sub-zones." }] },
     { kind: "figure", id: "room", image: { src: withBase("/img/en/living-room.webp"), alt: "The living room page in Sowel: 2 lights on, all shutters open, 0\u00a0lx, motion 5\u00a0minutes ago, then the room-wide commands, the equipment grouped by family, the modes, the recipe and the room's activity.", width: 2200, height: 1238 }, caption: "The living room page of the demo home. At the top, what Sowel has computed: 2 of 3 lights on, all shutters open, 0\u00a0lx, motion 5\u00a0minutes ago. Below, the room-wide commands, then its equipment grouped by family." },
-    { kind: "h2", text: "Living knowledge" },
+    { kind: "h2", text: "How the knowledge stays up to date" },
     { kind: "p", runs: [{ text: "This knowledge is kept up to date continuously. When the living room sensor sees someone, the information climbs at once: the device updates the equipment, the equipment updates the room, and the room updates the floor, then the home. The app, the recipes and the modes are notified at each step and react straight away." }] },
     {
       kind: "chain",
@@ -221,7 +221,7 @@ export const en: Article = {
       ],
     },
     { kind: "p", runs: [{ text: "Setting up your home then comes down to describing it: its rooms, and what is in them. Everything else follows from this organisation, and it is what then makes it possible to optimise comfort and energy simply." }] },
-    { kind: "p", runs: [{ text: "This organisation also prepares what comes next. Sowel will soon offer an MCP server, the protocol that lets an AI assistant talk to an application. Because the knowledge of the home is already organised, an assistant will be able to reach it easily, understand what is happening in each room and bring ever more value to the people who live there." }] },
+    { kind: "p", runs: [{ text: "This organisation also prepares what comes next. Sowel will soon offer an MCP server, the protocol that lets an AI assistant talk to an application. Because the knowledge of the home is already organised, an assistant will be able to reach it easily and understand what is happening in each room." }] },
     { kind: "links", items: [
       { label: "Install Sowel", href: withBase("/en/#install") },
       { label: "Read the article on the energy arbiter", href: withBase("/en/articles/optimise-your-solar-power-production/") },

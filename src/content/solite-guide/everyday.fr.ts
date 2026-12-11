@@ -19,7 +19,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Une fois vos appareils et vos recettes en place, Solite se débrouille presque seul. Cette page couvre ce que vous utilisez chaque jour : le tableau de bord, les comptes, la langue, les réglages de la maison, et la page qui vous dit si le dongle est en bonne forme."
+          "text": "Une fois vos appareils et vos recettes en place, Solite se débrouille presque seul. Cette page couvre le tableau de bord, les comptes, la langue, les réglages de la maison et la page qui indique si le dongle est en bonne forme."
         }
       ]
     },
@@ -98,7 +98,7 @@ export const fr: Article = {
       "kind": "table",
       "head": [
         "Rôle",
-        "Ce que la personne peut faire"
+        "Droits"
       ],
       "rows": [
         [
@@ -212,7 +212,7 @@ export const fr: Article = {
     },
     {
       "kind": "h2",
-      "text": "Ressources : le dongle est-il en bonne forme ?"
+      "text": "Ressources : la santé du dongle"
     },
     {
       "kind": "p",
@@ -233,7 +233,7 @@ export const fr: Article = {
           "bold": "Resources"
         },
         {
-          "text": ") répond à une question : le dongle est-il en bonne santé ? Un badge en haut donne la réponse en un mot : "
+          "text": ") indique si le dongle est en bonne santé. Un badge en haut affiche : "
         },
         {
           "bold": "Tout va bien"
@@ -261,7 +261,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "La ligne du réseau"
+            "text": "La ligne du réseau"
           },
           {
             "text": " : « Réseau : Ethernet, 100 Mbit/s » ou « Réseau : Wi-Fi »."
@@ -269,7 +269,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "La ligne Zigbee"
+            "text": "La ligne Zigbee"
           },
           {
             "text": ", qui dit la fraîcheur de la radio : « Zigbee : dernier message il y a 12 s, 85 sur la dernière heure ». Elle indique « aucun message depuis le démarrage » quand rien n'a encore été entendu, et « aucun appareil appairé » sur un dongle sans appareil. Elle devient orange quand la radio est devenue muette alors que des appareils sont appairés."
@@ -277,7 +277,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Quatre courbes sur 24 heures ou 30 jours"
+            "text": "Quatre courbes sur 24 heures ou 30 jours"
           },
           {
             "text": " (le sélecteur est à droite) : mémoire rapide, mémoire, réactivité et signal Wi-Fi. Chacune montre sa pire valeur de la période. Appuyez sur "
@@ -291,7 +291,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Deux barres"
+            "text": "Deux barres"
           },
           {
             "text": " : "
@@ -321,7 +321,7 @@ export const fr: Article = {
           "bold": "Santé"
         },
         {
-          "text": " se trouve dessous. Elle dit comment Solite tourne : son mode, pourquoi il a démarré en dernier, le dernier incident et les redémarrages de la dernière heure et du dernier jour. Un dongle qui redémarre trop souvent est mis en mode sûr : "
+          "text": " dessous montre comment Solite tourne : son mode, pourquoi il a démarré en dernier, le dernier incident et les redémarrages de la dernière heure et du dernier jour. Un dongle qui redémarre trop souvent est mis en mode sûr : "
         },
         {
           "link": "En cas de souci",

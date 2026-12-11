@@ -16,7 +16,7 @@ export const fr: Article = {
   thumbnail: { src: withBase("/img/fr/knowledge-map.webp"), alt: "Le schéma de la connaissance de la maison\u00a0: des appareils aux données standardisées, aux équipements, puis aux zones.", width: 1600, height: 900 },
   byline: "Marc Chachereau, créateur de Sowel.",
   blocks: [
-    { kind: "p", runs: [{ text: "Bien configurer sa domotique reste difficile\u00a0: des centaines de données à nommer, à relier et à combiner. Sowel simplifie ce travail en organisant lui-même la connaissance de la maison. Cet article explique comment." }] },
+    { kind: "p", runs: [{ text: "Bien configurer sa domotique reste difficile\u00a0: des centaines de données à nommer, à relier et à combiner. Sowel simplifie ce travail en organisant lui-même la connaissance de la maison." }] },
     { kind: "p", runs: [{ text: "En entrant dans le séjour, vous savez tout de suite où vous êtes, s'il y fait bon, si quelqu'un est déjà là et quelles lampes sont allumées. Une domotique ne sait rien de tout cela. Elle reçoit des messages\u00a0: un détecteur a vu un mouvement, une prise consomme 40\u00a0W, un thermomètre indique 21,3\u00a0°C. À eux seuls, ces messages ne disent ni où se trouve l'appareil, ni à quoi il sert, ni ce qu'ils signifient pour la pièce." }] },
     { kind: "p", runs: [{ text: "Dans la plupart des solutions domotiques, ce travail revient à l'utilisateur. Il faut nommer chaque donnée, la ranger dans une pièce, la combiner avec d'autres dans des règles écrites à la main, et tout reprendre au moindre changement. C'est là que beaucoup d'utilisateurs peinent. Pourtant, tout en dépend\u00a0: l'écran qui résume la maison, les automatismes qui allument la lumière, les modes qui préparent la nuit, la gestion du surplus solaire." }] },
     {
@@ -74,7 +74,7 @@ export const fr: Article = {
       { lead: "Ce que vous reconnaissez n'existe pas.", text: "La porte du garage est faite de deux appareils\u00a0: un relais qui actionne le moteur et un capteur qui dit si elle est ouverte. Pour la plateforme, ce sont deux lignes sans lien entre elles, et c'est à vous de les associer dans chaque règle." },
       { lead: "Changer un capteur casse les règles.", text: "Le nouveau capteur arrive avec un autre nom. Chaque règle et chaque tableau de bord qui citait l'ancien est à reprendre, et son historique repart de zéro." },
     ] },
-    { kind: "p", runs: [{ text: "Cette liste convient à la machine, pas à vous. C'est à vous de savoir quels capteurs se trouvent dans le séjour et comment combiner leurs mesures, puis de le traduire dans chaque règle." }] },
+    { kind: "p", runs: [{ text: "Cette liste est faite pour la machine. C'est à vous de savoir quels capteurs se trouvent dans le séjour et comment combiner leurs mesures, puis de le traduire dans chaque règle." }] },
     {
       kind: "pipeline",
       label: "Schéma. À gauche, six données brutes d'une domotique ordinaire\u00a0: deux détecteurs de présence, une luminosité, une luminosité de lampe, un état de lampe, une position de volet. À droite, le séjour tel que Sowel le calcule\u00a0: mouvement, 0\u00a0lx, 2 lumières allumées sur 3, 3 volets ouverts sur 3.",
@@ -180,7 +180,7 @@ export const fr: Article = {
     { kind: "p", runs: [{ text: "Ces calculs tiennent compte des cas particuliers. Un capteur hors ligne est retiré de la moyenne, et la pièce signale l'équipement qui manque. Une pompe de piscine dont l'état ressemble à celui d'une lampe n'est pas comptée parmi les lumières. Sowel connaît aussi les heures de lever et de coucher du soleil, calculées pour l'emplacement de la maison." }] },
     { kind: "p", runs: [{ text: "Les zones servent aussi à donner des ordres d'ensemble\u00a0: éteindre toutes les lumières de l'étage, fermer tous les volets du rez-de-chaussée, régler tous les thermostats de la maison. Un ordre donné à une zone atteint chaque équipement concerné, dans la zone et dans toutes ses sous-zones." }] },
     { kind: "figure", id: "room", image: { src: withBase("/img/fr/living-room.webp"), alt: "La page du séjour dans Sowel\u00a0: 2 lumières allumées, tous les volets ouverts, 0\u00a0lx, un mouvement il y a 5\u00a0minutes, puis les commandes d'ensemble, les équipements rangés par famille, les modes, la recette et l'activité de la pièce.", width: 2200, height: 1238 }, caption: "La page du séjour dans la maison de démonstration. En tête, ce que Sowel a calculé\u00a0: 2 lumières allumées sur 3, tous les volets ouverts, 0\u00a0lx, un mouvement il y a 5\u00a0minutes. En dessous, les commandes d'ensemble de la pièce, puis ses équipements rangés par famille." },
-    { kind: "h2", text: "Une connaissance vivante" },
+    { kind: "h2", text: "Comment la connaissance reste à jour" },
     { kind: "p", runs: [{ text: "Cette connaissance est tenue à jour en continu. Quand le capteur du séjour voit quelqu'un, l'information remonte aussitôt\u00a0: l'appareil met à jour l'équipement, l'équipement met à jour la pièce, et la pièce met à jour l'étage puis la maison. L'application, les recettes et les modes sont prévenus à chaque étape et réagissent sans attendre." }] },
     {
       kind: "chain",
@@ -221,7 +221,7 @@ export const fr: Article = {
       ],
     },
     { kind: "p", runs: [{ text: "Configurer sa maison revient alors à la décrire\u00a0: ses pièces, et ce qui s'y trouve. Tout le reste découle de cette organisation, et c'est elle qui permet ensuite d'optimiser simplement le confort et l'énergie." }] },
-    { kind: "p", runs: [{ text: "Cette organisation prépare aussi la suite. Sowel proposera prochainement un serveur MCP, le protocole qui permet à un assistant d'IA de dialoguer avec une application. Comme la connaissance de la maison est déjà organisée, un assistant pourra y accéder facilement, comprendre ce qui se passe dans chaque pièce et apporter toujours plus de valeur aux occupants." }] },
+    { kind: "p", runs: [{ text: "Cette organisation prépare aussi la suite. Sowel proposera prochainement un serveur MCP, le protocole qui permet à un assistant d'IA de dialoguer avec une application. Comme la connaissance de la maison est déjà organisée, un assistant pourra y accéder facilement et comprendre ce qui se passe dans chaque pièce." }] },
     { kind: "links", items: [
       { label: "Installer Sowel", href: withBase("/fr/#install") },
       { label: "Lire l'article sur l'arbitre énergétique", href: withBase("/fr/articles/optimiser-votre-production-photovoltaique/") },

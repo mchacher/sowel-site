@@ -185,7 +185,7 @@ export const en: Article = {
     },
     {
       "kind": "h2",
-      "text": "What Sowel shows"
+      "text": "In Sowel"
     },
     {
       "kind": "p",

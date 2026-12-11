@@ -34,7 +34,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "Un Raspberry Pi 4 avec au moins 4 Go de mémoire"
+            "text": "Un Raspberry Pi 4 avec au moins 4 Go de mémoire"
           },
           {
             "text": ", ou un Raspberry Pi 5. Un Pi 3 est trop juste pour Sowel et sa base d'historique."
@@ -42,7 +42,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Son alimentation officielle."
+            "text": "Son alimentation officielle."
           },
           {
             "text": " Une alimentation trop faible provoque des redémarrages au hasard, difficiles à diagnostiquer."
@@ -50,7 +50,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un petit SSD dans un boîtier USB 3"
+            "text": "Un petit SSD dans un boîtier USB 3"
           },
           {
             "text": ", voir l'astuce ci-dessous."
@@ -58,7 +58,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un câble Ethernet"
+            "text": "Un câble Ethernet"
           },
           {
             "text": " relié à votre box, plus stable que le Wi-Fi pour un appareil qui tourne jour et nuit."
@@ -66,7 +66,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Un ordinateur"
+            "text": "Un ordinateur"
           },
           {
             "text": " sur le même réseau, pour préparer le disque puis piloter le Pi."
@@ -408,7 +408,7 @@ export const fr: Article = {
       "items": [
         [
           {
-            "bold": "« cannot reach the Docker daemon »"
+            "text": "« cannot reach the Docker daemon »"
           },
           {
             "text": " : vous ne vous êtes pas reconnecté après l'étape 3. Tapez "
@@ -422,7 +422,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "La page ne s'affiche pas"
+            "text": "La page ne s'affiche pas"
           },
           {
             "text": " : regardez ce que dit Sowel avec "
@@ -436,7 +436,7 @@ export const fr: Article = {
         ],
         [
           {
-            "bold": "Le Pi redémarre tout seul"
+            "text": "Le Pi redémarre tout seul"
           },
           {
             "text": " : c'est presque toujours l'alimentation. Utilisez l'alimentation officielle."

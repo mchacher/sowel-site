@@ -40,7 +40,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "A computer with Chrome, Edge or Opera."
+            "text": "A computer with Chrome, Edge or Opera."
           },
           {
             "text": " Firefox, Safari and phones cannot talk to the dongle this way."
@@ -48,7 +48,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "A USB cable that carries data"
+            "text": "A USB cable that carries data"
           },
           {
             "text": ", and the dongle."
@@ -56,7 +56,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "A few minutes"
+            "text": "A few minutes"
           },
           {
             "text": ", and nothing else running on the dongle: do not unplug it while the page writes."
@@ -98,7 +98,7 @@ export const en: Article = {
     },
     {
       "kind": "h2",
-      "text": "What the page tells you"
+      "text": "Check the dongle"
     },
     {
       "kind": "p",
@@ -120,7 +120,7 @@ export const en: Article = {
       "kind": "table",
       "head": [
         "Reason",
-        "What it means"
+        "Meaning"
       ],
       "rows": [
         [
@@ -207,7 +207,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The copy counts only once the file is saved on your disk: if you cancel the dialog, nothing is counted and you can press the button again. It counts for this connection only, and stops counting after the next write to the dongle or when you connect again. Keep the file."
+          "text": "The copy counts only once the file is saved on your disk: if you cancel the dialog, nothing is counted and you can press the button again. It counts for this connection only, and stops counting after the next write to the dongle or when you connect again."
         }
       ]
     },

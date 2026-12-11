@@ -19,7 +19,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Three things keep your home safe over the years: a backup file you made, updates that come from the dongle itself, and the factory reset for the day you want to start again. All three are in the Administration menu."
+          "text": "Solite has a backup file you make yourself, updates that come from the dongle itself, and a factory reset for the day you want to start again. All three are in the Administration menu."
         }
       ]
     },

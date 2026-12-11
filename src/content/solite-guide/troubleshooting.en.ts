@@ -19,7 +19,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Most problems with Solite come down to the network, to the 10 minutes after power-on, or to a device that went quiet. This page goes from the most common to the rarest, and ends with the repair of the install page."
+          "text": "Most problems with Solite come from the network, the 10 minutes after power-on, or a device that went quiet. The causes below run from the most common to the rarest, and the last section covers the repair of the install page."
         }
       ]
     },
@@ -247,13 +247,13 @@ export const en: Article = {
     },
     {
       "kind": "h2",
-      "text": "The safe mode, said plainly"
+      "text": "Safe mode"
     },
     {
       "kind": "p",
       "runs": [
         {
-          "text": "A banner at the top of every page says: « Safe mode: Solite restarted too often, so its automations are stopped. The interface and the updates still work, and Solite tries again by itself. Restarting it or installing an update also ends it. » It means this: the dongle restarted three times within an hour, or six times within a day, so Solite stopped the part that runs your home (the radio, the recipes) to keep the way in open. You can still log in, read the pages and install an update. Orders and changes are refused for now."
+          "text": "A banner at the top of every page says: « Safe mode: Solite restarted too often, so its automations are stopped. The interface and the updates still work, and Solite tries again by itself. Restarting it or installing an update also ends it. » The dongle restarted three times within an hour, or six times within a day, so Solite stopped the part that runs your home (the radio, the recipes) to keep the way in open. You can still log in, read the pages and install an update. Orders and changes are refused for now."
         }
       ]
     },
@@ -263,7 +263,7 @@ export const en: Article = {
       "items": [
         [
           {
-            "bold": "To get out"
+            "text": "To get out"
           },
           {
             "text": ": restart the dongle from "
@@ -289,7 +289,7 @@ export const en: Article = {
         ],
         [
           {
-            "bold": "To find out why"
+            "text": "To find out why"
           },
           {
             "text": ": the "

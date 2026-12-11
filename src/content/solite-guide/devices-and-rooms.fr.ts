@@ -19,7 +19,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Solite garde les idées de Sowel : un appareil est l'objet réel, un équipement est ce qu'il fait dans une pièce, et une pièce est un endroit de votre maison. Cette page montre comment appairer un appareil, le nommer et le mettre dans sa pièce."
+          "text": "Solite garde les idées de Sowel : un appareil est l'objet réel, un équipement est ce qu'il fait dans une pièce, et une pièce est un endroit de votre maison."
         }
       ]
     },
@@ -31,7 +31,7 @@ export const fr: Article = {
       "kind": "table",
       "head": [
         "Mot",
-        "Ce que c'est"
+        "Sens"
       ],
       "rows": [
         [
