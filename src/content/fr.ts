@@ -61,7 +61,7 @@ export const fr: SiteCopy = {
       label: "Deux façons de l'installer",
       items: [
         { kind: "server", title: "Sowel, sur votre serveur", body: "Toute la maison, avec Docker, en une ligne de commande.", link: { label: "Installer Sowel", href: "#install" } },
-        { kind: "dongle", title: "Solite, dans un dongle", body: "Un appartement ou une maison, sans serveur, dans un dongle Zigbee.", link: { label: "Découvrir Solite", href: withBase("/fr/solite/") } },
+        { kind: "dongle", title: "Solite, dans un dongle", body: "Une petite installation, sans serveur, dans un dongle Zigbee.", link: { label: "Découvrir Solite", href: withBase("/fr/solite/") } },
       ],
     },
     install: {
@@ -358,7 +358,7 @@ export const fr: SiteCopy = {
     eyebrow: "Trois façons",
     title: "Sowel sur un serveur, Solite dans un dongle, ou les deux",
     titleAccent: "ou les deux",
-    lead: "Un seul modèle de maison, sous deux formes. Sowel tourne sur votre serveur et prend soin de toute la maison. Solite tient dans un dongle Zigbee et s'occupe seul d'un appartement ou d'une maison. Reliés, Solite prend en charge une annexe de votre maison Sowel.",
+    lead: "Un seul modèle de maison, sous deux formes. Sowel tourne sur votre serveur et prend soin de toute la maison. Solite tient dans un dongle Zigbee et s'occupe seul d'une petite installation. Reliés, Solite prend en charge une annexe de votre maison Sowel.",
     cards: [
       {
         kind: "server",
@@ -372,7 +372,7 @@ export const fr: SiteCopy = {
         kind: "dongle",
        
         title: "Solite, dans un dongle Zigbee",
-        who: "Pour un appartement ou une maison, avec quelques appareils Zigbee et sans serveur.",
+        who: "Pour une petite installation, quelques appareils Zigbee, sans serveur.",
         facts: ["Le Sonoff Dongle Max, environ 43\u00a0$\u00a0: un petit boîtier avec une radio Zigbee", "Pas de serveur, pas de Docker, pas de cloud", "Il propose lui-même les recettes de chaque pièce"],
         link: { label: "Découvrir Solite", href: withBase("/fr/solite/") },
         drawing: "Un dongle Zigbee qui fait tourner Solite",
@@ -390,15 +390,15 @@ export const fr: SiteCopy = {
   },
   solite: {
     meta: {
-      title: "Solite\u00a0: la domotique de votre appartement, dans un dongle",
+      title: "Solite\u00a0: la domotique sans souci, pour les petites installations",
       description:
-        "Solite fait tourner Sowel dans un dongle Zigbee du commerce, le Sonoff Dongle Max. Une domotique simple pour un appartement ou une maison, sans serveur ni cloud. Avec Sowel, il s'occupe d'une annexe ou d'un garage.",
+        "Solite fait tourner Sowel dans un dongle Zigbee du commerce, le Sonoff Dongle Max. Une domotique sans souci pour une petite installation, sans serveur ni cloud. Avec Sowel, il s'occupe d'une annexe ou d'un garage.",
     },
    
     head: {
-      title: "La domotique de votre appartement, dans un dongle",
-      titleAccent: "dans un dongle",
-      lead: "Un appartement ou une maison, quelques capteurs, prises et ampoules Zigbee, et une domotique simple qui tourne toute seule\u00a0: Solite est là pour vous. Pas de serveur, pas de Docker, pas de cloud.",
+      title: "La domotique sans souci, pour les petites installations",
+      titleAccent: "sans souci",
+      lead: "Quelques capteurs, prises et ampoules Zigbee, dans un appartement par exemple, et une domotique qui tourne sans qu'on y pense. Solite se met en place en une vingtaine de minutes, réagit tout de suite et ne dépend de rien d'autre\u00a0: pas de serveur, pas de Docker, pas de cloud.",
       dongle: { name: "Sonoff Dongle Max", price: "environ 43\u00a0$", source: "prix de la boutique Sonoff, décembre 2026" },
       explain: {
         text: "Un dongle est un petit boîtier que l'on branche sur un chargeur USB ou sur un câble réseau. Celui-ci contient la radio Zigbee, le langage sans fil de nombreux capteurs, prises et ampoules, et le petit ordinateur sur lequel tourne Solite.",
