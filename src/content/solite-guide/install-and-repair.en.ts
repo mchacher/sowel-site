@@ -72,7 +72,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Plug the dongle into your computer, open the install page and press the button that connects it. Your browser asks which device to use: pick the dongle. The page then connects by itself."
+          "text": "Plug the dongle into your computer, open the install page and press « Connect the dongle ». Your browser shows a list: choose the dongle in it. The page does not connect before you choose."
         }
       ]
     },
@@ -82,9 +82,19 @@ export const en: Article = {
       "title": "If the dongle does not answer",
       "runs": [
         {
-          "text": "The dongle usually enters its download mode on its own. If the page cannot reach it, unplug the cable, hold the button of the dongle, and plug the cable back in while you hold it."
+          "text": "If there is no dongle in the list, or the page says « The dongle did not answer. », unplug it, hold its button, plug the cable back in, release the button and try again."
         }
       ]
+    },
+    {
+      "kind": "shot",
+      "image": {
+        "src": withBase("/img/en/solite/guide/installer.webp"),
+        "alt": "The install page before the dongle is connected: the list of what you need, then step 1, Connect the dongle, with its button.",
+        "width": 1280,
+        "height": 1070
+      },
+      "caption": "The install page at the start: press « Connect the dongle »."
     },
     {
       "kind": "h2",
@@ -94,7 +104,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Once connected, the page shows what the dongle is: its chip and the revision of the chip, its MAC address (its serial number on a network), the size of its flash memory, and what it runs now. It says whether the dongle is fit for Solite. What it runs is one of three things: Solite and its version, another firmware, or nothing at all (empty)."
+          "text": "Once connected, the page shows a step « What is plugged in », with five lines: Chip, Revision, MAC address (the dongle's serial number on a network), Flash (the size of its memory) and Runs. « Runs » says one of three things: « Solite » and its version, « Another firmware », or « Empty ». Below, the page says « This dongle is fit for Solite. » or that it is not."
         }
       ]
     },
@@ -102,7 +112,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The page refuses to write, and says why, when the dongle is not one Solite can run on:"
+          "text": "When the dongle is not fit, the page says « This dongle is not fit for Solite, so nothing is written to it: » followed by the reasons, which are these:"
         }
       ]
     },
@@ -116,7 +126,7 @@ export const en: Article = {
         [
           [
             {
-              "text": "The chip is not an ESP32"
+              "text": "It is not an ESP32"
             }
           ],
           [
@@ -128,7 +138,7 @@ export const en: Article = {
         [
           [
             {
-              "text": "The chip revision is below 3"
+              "text": "Its chip revision is older than 3"
             }
           ],
           [
@@ -140,7 +150,7 @@ export const en: Article = {
         [
           [
             {
-              "text": "The flash is not 16 MB"
+              "text": "Its flash is not 16 MB"
             }
           ],
           [
@@ -177,19 +187,19 @@ export const en: Article = {
     },
     {
       "kind": "h2",
-      "text": "Keep a copy of the dongle"
+      "text": "Keep a copy"
     },
     {
       "kind": "p",
       "runs": [
         {
-          "text": "The copy is a file of the whole memory of the dongle, 16 MB. The page reads it, checks the read against the dongle's own checksum, and offers the file for download under a name such as "
+          "text": "The next step is « Keep a copy ». A copy is the whole 16 MB of the dongle in one file. Press « Save a copy (16 MB) »: the page reads the memory, checks the read against the dongle's own checksum, says « Copy saved as ... » and offers the file under a name such as "
         },
         {
           "code": "dongle-<MAC>-<date>.bin"
         },
         {
-          "text": ". Save it: it is your way back to what the dongle ran before, its original firmware included."
+          "text": ". It is your way back to what the dongle ran before, its original firmware included. Keep the file private: it may hold your Wi-Fi password and your accounts."
         }
       ]
     },
@@ -197,7 +207,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The page keeps the copy in memory for this visit only. Closing the tab forgets it, so save the file first."
+          "text": "The page keeps the copy in memory until you leave it. Closing the tab forgets it, so keep the downloaded file."
         }
       ]
     },
@@ -209,7 +219,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "This is for a dongle that does not run Solite yet. The page needs a copy taken first. If the dongle is empty or runs another firmware, you can instead tick the box « I do not need a way back to this firmware »."
+          "text": "In the step « What to do », the panel « Install Solite » is for a dongle that does not run Solite yet. Its button stays off, with the line « Save a copy first. », until you have saved a copy or ticked the box « I do not need a way back to this firmware »."
         }
       ]
     },
@@ -217,7 +227,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Then the page erases the whole memory of the dongle, writes the current release of Solite, checks what it wrote and restarts the dongle. Before writing, it checks in your browser that the release file is the expected one. A progress bar shows the step and the percentage. Do not close the tab and do not unplug the dongle."
+          "text": "Press « Install Solite ». The page erases the whole flash and writes the current release of Solite, then checks what it wrote and restarts the dongle. Above the steps, the page says « The image of Solite ... is checked. » once it has checked in your browser that the release file is the expected one; without that line, every write is off. A progress bar shows the step (« Erasing the flash », « Writing », « Checking », « Restarting the dongle ») and the percentage. Do not close the tab and do not unplug the dongle."
         }
       ]
     },
@@ -235,7 +245,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "When it is done, the page says what comes next: the dongle opens its Wi-Fi hotspot, or uses a network cable. Carry on with "
+          "text": "When it is done, the page says « Solite ... is on the dongle ». Unplug the dongle and plug it where it will live: it opens its own Wi-Fi hotspot, or takes a network cable. Carry on with "
         },
         {
           "link": "step 2 of the quick start",
@@ -254,7 +264,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Use this on a dongle that runs Solite but does not answer on your network any more. The page writes the release again and keeps your home: rooms, devices, recipes, accounts, Wi-Fi settings and the Zigbee network. It restarts the dongle when it is done."
+          "text": "On a dongle that runs Solite, the page offers « Repair, keeping the home », for a dongle that does not answer on your network any more. Press « Repair »: the page writes the release again and keeps your rooms, devices, recipes, accounts, Wi-Fi and Zigbee network. It restarts the dongle, and says « Solite ... is written again »: its pages are back within a minute."
         }
       ]
     },
@@ -262,7 +272,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The page proposes a copy first, ticked by default. You may untick it, but a copy costs a minute and gives you a way back."
+          "text": "The box « Save a copy first » is ticked by default: the page then saves a copy before it writes. You may untick it, but a copy costs a minute and gives you a way back."
         }
       ]
     },
@@ -274,7 +284,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "The repair is allowed only when the dongle's memory is laid out like the release's. A box installed before Solite moved to its 5 MB slots has an older layout, and the page refuses to keep its home. It then says the way:"
+          "text": "The repair is allowed only when the dongle's memory is laid out like the release's. A box installed before Solite moved to its 5 MB slots has an older layout, and the page says « This dongle's layout is older than this release's, so its home cannot be kept here. » It then gives the way:"
         }
       ]
     },
@@ -314,12 +324,12 @@ export const en: Article = {
         ],
         [
           {
-            "text": "Take the copy of the dongle on the install page."
+            "text": "Save a copy on the install page."
           }
         ],
         [
           {
-            "text": "Install Solite on the install page."
+            "text": "Press « Reinstall » on the install page."
           }
         ],
         [
@@ -337,7 +347,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "On a dongle that runs Solite, this erases the whole memory and installs the release as on a new dongle. The page offers it only behind a copy and a confirmation that names what is lost: the rooms, the devices, the recipes, the accounts and the Zigbee network. Every device has to be paired again."
+          "text": "On a dongle that runs Solite, the panel « Reinstall, erasing the home » erases the whole flash, the home included, and installs the release as on a new dongle. Its button « Reinstall » stays off until a copy is saved and you have ticked « I understand this erases the rooms, devices, recipes, accounts and the Zigbee network ». Every device has to be paired again."
         }
       ]
     },
@@ -349,7 +359,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "To go back to a state you saved, choose a copy file. It must be exactly 16 MB (16,777,216 bytes): the page refuses anything else. The name of the file carries the MAC address of the dongle it came from. If it is not the dongle you connected, the page says so and asks you to confirm. It then writes the whole memory, checks it and restarts the dongle."
+          "text": "To go back to a state you saved, use the panel « Put a copy back », which is always there. In « Copy file », choose the copy, then press « Put the copy back ». The file must be exactly 16 MB (16,777,216 bytes): the page says « This file is not a copy of 16 MB. » for any other size. The name of the file carries the MAC address of the dongle it came from. If it is another dongle's, the page asks you to tick « This copy is named after another dongle (...). I want to write it to this one. » It then writes the whole flash, checks it and restarts the dongle."
         }
       ]
     },

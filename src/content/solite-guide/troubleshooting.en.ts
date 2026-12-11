@@ -330,7 +330,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Use the repair of the "
+          "text": "Use « Repair, keeping the home » on the "
         },
         {
           "link": "install page",
@@ -344,7 +344,7 @@ export const en: Article = {
           "href": withBase("/en/solite/guide/install-and-repair/")
         },
         {
-          "text": ". Take the copy first: it costs a minute."
+          "text": ". Press « Repair » and leave « Save a copy first » ticked: it costs a minute."
         }
       ]
     }

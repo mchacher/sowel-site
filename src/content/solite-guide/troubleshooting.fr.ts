@@ -330,7 +330,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Utilisez la réparation de la "
+          "text": "Utilisez « Réparer, en gardant la maison » sur la "
         },
         {
           "link": "page d'installation",
@@ -344,7 +344,7 @@ export const fr: Article = {
           "href": withBase("/fr/solite/guide/installer-et-reparer/")
         },
         {
-          "text": ". Faites d'abord la copie : cela coûte une minute."
+          "text": ". Appuyez sur « Réparer » et laissez cochée « Enregistrer une copie d'abord » : cela coûte une minute."
         }
       ]
     }

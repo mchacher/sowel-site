@@ -106,7 +106,7 @@ export const en: Article = {
           "href": withBase("/en/solite/install/")
         },
         {
-          "text": " in Chrome, Edge or Opera. The page connects to the dongle, keeps a copy of what is on it, then writes Solite. It takes about five minutes. Each screen is explained in "
+          "text": " in Chrome, Edge or Opera. Press « Connect the dongle » and choose the dongle in the list. The page shows what is plugged in. Press « Save a copy (16 MB) », then « Install Solite » (if the dongle already runs another firmware, you can instead tick « I do not need a way back to this firmware »). It takes about five minutes. Each step is explained in "
         },
         {
           "link": "Install and repair",

@@ -72,7 +72,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Branchez le dongle sur votre ordinateur, ouvrez la page d'installation et appuyez sur le bouton qui le connecte. Votre navigateur demande quel appareil utiliser : choisissez le dongle. La page se connecte ensuite toute seule."
+          "text": "Branchez le dongle sur votre ordinateur, ouvrez la page d'installation et appuyez sur « Connecter le dongle ». Votre navigateur montre une liste : choisissez-y le dongle. La page ne se connecte pas avant que vous ayez choisi."
         }
       ]
     },
@@ -82,9 +82,19 @@ export const fr: Article = {
       "title": "Si le dongle ne répond pas",
       "runs": [
         {
-          "text": "Le dongle entre en général tout seul dans son mode de téléchargement. Si la page ne l'atteint pas, débranchez le câble, maintenez le bouton du dongle enfoncé et rebranchez le câble sans le relâcher."
+          "text": "S'il n'y a pas de dongle dans la liste, ou si la page dit « Le dongle n'a pas répondu. », débranchez-le, maintenez son bouton, rebranchez le câble, relâchez le bouton et réessayez."
         }
       ]
+    },
+    {
+      "kind": "shot",
+      "image": {
+        "src": withBase("/img/fr/solite/guide/installer.webp"),
+        "alt": "La page d'installation avant la connexion du dongle : ce qu'il vous faut, puis l'étape 1, Connecter le dongle, avec son bouton.",
+        "width": 1280,
+        "height": 1070
+      },
+      "caption": "La page d'installation au départ : appuyez sur « Connecter le dongle »."
     },
     {
       "kind": "h2",
@@ -94,7 +104,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Une fois connectée, la page montre ce qu'est le dongle : sa puce et la révision de la puce, son adresse MAC (son numéro de série sur un réseau), la taille de sa mémoire flash, et ce qu'il fait tourner maintenant. Elle dit si le dongle convient à Solite. Ce qu'il fait tourner est l'une de trois choses : Solite et sa version, un autre firmware, ou rien du tout (vide)."
+          "text": "Une fois connectée, la page montre une étape « Ce qui est branché », avec cinq lignes : Puce, Révision, Adresse MAC (le numéro de série du dongle sur un réseau), Mémoire flash (la taille de sa mémoire) et Fait tourner. « Fait tourner » dit l'une de trois choses : « Solite » et sa version, « Un autre firmware », ou « Vide ». Dessous, la page dit « Ce dongle convient à Solite. » ou qu'il ne convient pas."
         }
       ]
     },
@@ -102,7 +112,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La page refuse d'écrire, en disant pourquoi, quand le dongle n'en est pas un sur lequel Solite peut tourner :"
+          "text": "Quand le dongle ne convient pas, la page dit « Ce dongle ne convient pas à Solite, donc rien n'y est écrit : » suivi des raisons, qui sont celles-ci :"
         }
       ]
     },
@@ -116,7 +126,7 @@ export const fr: Article = {
         [
           [
             {
-              "text": "La puce n'est pas un ESP32"
+              "text": "Ce n'est pas un ESP32"
             }
           ],
           [
@@ -128,7 +138,7 @@ export const fr: Article = {
         [
           [
             {
-              "text": "La révision de la puce est inférieure à 3"
+              "text": "La révision de sa puce est antérieure à 3"
             }
           ],
           [
@@ -140,7 +150,7 @@ export const fr: Article = {
         [
           [
             {
-              "text": "La flash ne fait pas 16 Mo"
+              "text": "Sa mémoire flash n'est pas de 16 Mo"
             }
           ],
           [
@@ -177,19 +187,19 @@ export const fr: Article = {
     },
     {
       "kind": "h2",
-      "text": "Garder une copie du dongle"
+      "text": "Garder une copie"
     },
     {
       "kind": "p",
       "runs": [
         {
-          "text": "La copie est un fichier de toute la mémoire du dongle, 16 Mo. La page la lit, vérifie la lecture avec la somme de contrôle du dongle lui-même, et propose le fichier au téléchargement sous un nom comme "
+          "text": "L'étape suivante est « Garder une copie ». Une copie, ce sont les 16 Mo entiers du dongle dans un fichier. Appuyez sur « Enregistrer une copie (16 Mo) » : la page lit la mémoire, vérifie la lecture avec la somme de contrôle du dongle lui-même, dit « Copie enregistrée sous le nom ... » et propose le fichier sous un nom comme "
         },
         {
           "code": "dongle-<MAC>-<date>.bin"
         },
         {
-          "text": ". Enregistrez-le : c'est votre chemin de retour vers ce que le dongle faisait avant, son firmware d'origine compris."
+          "text": ". C'est votre chemin de retour vers ce que le dongle faisait avant, son firmware d'origine compris. Gardez ce fichier privé : il peut contenir votre mot de passe Wi-Fi et vos comptes."
         }
       ]
     },
@@ -197,7 +207,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La page garde la copie en mémoire pour cette visite seulement. Fermer l'onglet l'oublie : enregistrez donc d'abord le fichier."
+          "text": "La page garde la copie en mémoire jusqu'à ce que vous la quittiez. Fermer l'onglet l'oublie : gardez donc le fichier téléchargé."
         }
       ]
     },
@@ -209,7 +219,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "C'est pour un dongle qui ne fait pas encore tourner Solite. La page exige d'abord une copie. Si le dongle est vide ou fait tourner un autre firmware, vous pouvez à la place cocher la case « I do not need a way back to this firmware » (je n'ai pas besoin de revenir à ce firmware)."
+          "text": "Dans l'étape « Que faire », le volet « Installer Solite » est pour un dongle qui ne fait pas encore tourner Solite. Son bouton reste éteint, avec la ligne « Enregistrez d'abord une copie. », tant que vous n'avez pas enregistré une copie ou coché la case « Je n'ai pas besoin de revenir à ce firmware »."
         }
       ]
     },
@@ -217,7 +227,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La page efface alors toute la mémoire du dongle, écrit la version actuelle de Solite, vérifie ce qu'elle a écrit et redémarre le dongle. Avant d'écrire, elle vérifie dans votre navigateur que le fichier de la version est bien celui attendu. Une barre de progression montre l'étape et le pourcentage. Ne fermez pas l'onglet et ne débranchez pas le dongle."
+          "text": "Appuyez sur « Installer Solite ». La page efface toute la mémoire flash et écrit la version actuelle de Solite, puis vérifie ce qu'elle a écrit et redémarre le dongle. Au-dessus des étapes, la page dit « L'image de Solite ... est vérifiée. » quand elle a vérifié dans votre navigateur que le fichier de la version est bien celui attendu ; sans cette ligne, toute écriture est désactivée. Une barre de progression montre l'étape (« Effacement de la mémoire flash », « Écriture », « Vérification », « Redémarrage du dongle ») et le pourcentage. Ne fermez pas l'onglet et ne débranchez pas le dongle."
         }
       ]
     },
@@ -235,7 +245,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Quand c'est terminé, la page dit la suite : le dongle ouvre son point d'accès Wi-Fi, ou utilise un câble réseau. Continuez avec l'"
+          "text": "Quand c'est terminé, la page dit « Solite ... est sur le dongle ». Débranchez le dongle et branchez-le là où il vivra : il ouvre son propre point d'accès Wi-Fi, ou prend un câble réseau. Continuez avec l'"
         },
         {
           "link": "étape 2 du démarrage rapide",
@@ -254,7 +264,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Utilisez ceci sur un dongle qui fait tourner Solite mais ne répond plus sur votre réseau. La page écrit de nouveau la version et garde votre maison : pièces, appareils, recettes, comptes, réglages Wi-Fi et réseau Zigbee. Elle redémarre le dongle à la fin."
+          "text": "Sur un dongle qui fait tourner Solite, la page propose « Réparer, en gardant la maison », pour un dongle qui ne répond plus sur votre réseau. Appuyez sur « Réparer » : la page réécrit la version et garde vos pièces, appareils, recettes, comptes, le Wi-Fi et le réseau Zigbee. Elle redémarre le dongle et dit « Solite ... est réécrit » : ses pages reviennent en moins d'une minute."
         }
       ]
     },
@@ -262,7 +272,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La page propose d'abord une copie, cochée par défaut. Vous pouvez la décocher, mais une copie coûte une minute et vous donne un chemin de retour."
+          "text": "La case « Enregistrer une copie d'abord » est cochée par défaut : la page enregistre alors une copie avant d'écrire. Vous pouvez la décocher, mais une copie coûte une minute et vous donne un chemin de retour."
         }
       ]
     },
@@ -274,7 +284,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "La réparation n'est permise que si la mémoire du dongle est organisée comme celle de la version. Un boîtier installé avant que Solite passe aux emplacements de 5 Mo a une organisation plus ancienne, et la page refuse de garder sa maison. Elle indique alors la marche à suivre :"
+          "text": "La réparation n'est permise que si la mémoire du dongle est organisée comme celle de la version. Un boîtier installé avant que Solite passe aux emplacements de 5 Mo a une organisation plus ancienne, et la page refuse de garder sa maison. Elle dit alors « La disposition de ce dongle est plus ancienne que celle de cette version, donc sa maison ne peut pas être gardée ici. » puis donne la marche à suivre :"
         }
       ]
     },
@@ -314,7 +324,7 @@ export const fr: Article = {
         ],
         [
           {
-            "text": "Faites la copie du dongle sur la page d'installation."
+            "text": "Enregistrez une copie sur la page d'installation."
           }
         ],
         [
@@ -337,7 +347,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Sur un dongle qui fait tourner Solite, cela efface toute la mémoire et installe la version comme sur un dongle neuf. La page ne le propose qu'après une copie et une confirmation qui nomme ce qui est perdu : les pièces, les appareils, les recettes, les comptes et le réseau Zigbee. Chaque appareil doit être appairé de nouveau."
+          "text": "Sur un dongle qui fait tourner Solite, le volet « Réinstaller, en effaçant la maison » efface toute la mémoire flash, la maison comprise, et installe la version comme sur un dongle neuf. Son bouton « Réinstaller » reste éteint tant qu'une copie n'est pas enregistrée et que vous n'avez pas coché « Je comprends que cela efface les pièces, appareils, recettes, comptes et le réseau Zigbee ». Chaque appareil doit être appairé de nouveau."
         }
       ]
     },
@@ -349,7 +359,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Pour revenir à un état que vous avez enregistré, choisissez un fichier de copie. Il doit faire exactement 16 Mo (16 777 216 octets) : la page refuse tout autre fichier. Le nom du fichier porte l'adresse MAC du dongle d'où il vient. Si ce n'est pas le dongle que vous avez connecté, la page le dit et vous demande de confirmer. Elle écrit alors toute la mémoire, la vérifie et redémarre le dongle."
+          "text": "Pour revenir à un état que vous avez enregistré, utilisez le volet « Remettre une copie », toujours présent. Dans « Fichier de copie », choisissez la copie, puis appuyez sur « Remettre la copie ». Le fichier doit faire exactement 16 Mo (16 777 216 octets) : la page dit « Ce fichier n'est pas une copie de 16 Mo. » pour toute autre taille. Le nom du fichier porte l'adresse MAC du dongle d'où il vient. Si c'est celle d'un autre dongle, la page vous demande de cocher « Cette copie porte le nom d'un autre dongle (...). Je veux l'écrire sur celui-ci. » Elle écrit alors toute la mémoire flash, la vérifie et redémarre le dongle."
         }
       ]
     },
