@@ -77,7 +77,7 @@ removed; a « Docs » menu in the header gives access to the articles and the ma
 - The panel is a named `nav` with two groups: « Articles » (one entry per article of the registry, title and reading
   time, `aria-current="page"` on the article being read) and « Manuel » / « Manual », five entries of
   docs.sowel.org in the page's language (`/fr/` in French), in this order: Getting started (`user/getting-started/`),
-  User guide (`user/`), Energy (`deep-dives/energy-tour/`), Technical guide (`technical/`), Release notes
+  User guide (`user/`), Energy (`user/energy/`), Technical guide (`technical/`), Release notes
   (`release-notes/`), each with an icon and a one-line description. The manual opens in the same tab.
 - It is a `<details>` element, so it opens and closes without script; a small inline script adds `aria-expanded` and
   closes it on Escape (focus back on the button), on a click outside and when focus leaves it.
