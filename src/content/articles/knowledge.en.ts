@@ -226,6 +226,7 @@ export const en: Article = {
       { label: "Install Sowel", href: withBase("/en/#install") },
       { label: "Read the article on the energy arbiter", href: withBase("/en/articles/optimise-your-solar-power-production/") },
       { label: "Read the manual's chapter on zones", href: "https://docs.sowel.org/user/zones/" },
+      { label: "See what each type of equipment carries, in the technical guide", href: "https://docs.sowel.org/technical/data-model/contracts/" },
     ] },
   ],
 };

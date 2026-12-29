@@ -138,7 +138,7 @@ export const fr: Article = {
     { kind: "links", items: [
       { label: "Installer Sowel", href: withBase("/fr/#install") },
       { label: "Lire l'article sur la connaissance de la maison", href: withBase("/fr/articles/organiser-la-connaissance-de-votre-maison/") },
-      { label: "Lire le chapitre du manuel sur les recettes (en anglais)", href: "https://docs.sowel.org/user/recipes/" },
+      { label: "Lire le chapitre du manuel sur les recettes", href: "https://docs.sowel.org/fr/user/recipes/" },
     ] },
   ],
 };

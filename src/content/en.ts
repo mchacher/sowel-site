@@ -44,8 +44,8 @@ export const en: SiteCopy = {
       links: [
         { icon: "rocket", title: "Getting started", body: "Install Sowel and add your first devices", href: `${DOCS}user/getting-started/` },
         { icon: "book-open", title: "User guide", body: "Devices, zones, modes, recipes, plugins", href: `${DOCS}user/` },
-        { icon: "zap", title: "Energy", body: "Where the energy goes, the surplus arbiter", href: `${DOCS}deep-dives/energy-tour/` },
-        { icon: "code-xml", title: "Technical guide", body: "Architecture, API, writing a plugin", href: `${DOCS}technical/` },
+        { icon: "zap", title: "Energy", body: "Consumption, costs, solar and the surplus arbiter", href: `${DOCS}user/energy/` },
+        { icon: "code-xml", title: "Technical guide", body: "Architecture, data model, API, writing a plugin", href: `${DOCS}technical/` },
         { icon: "scroll-text", title: "Release notes", body: "What changed in each version", href: `${DOCS}release-notes/` },
       ],
     },
@@ -276,7 +276,7 @@ export const en: SiteCopy = {
       { title: "Open Sowel", body: "Go to port 3000 of that machine and create your account." },
       { title: "Describe your home", body: "Add your rooms, connect an integration, place your equipment." },
     ],
-    manual: { label: "Full installation guide", href: `${DOCS}` },
+    manual: { label: "Full installation guide", href: `${DOCS}user/getting-started/` },
   },
   energy: {
     id: "energy",
