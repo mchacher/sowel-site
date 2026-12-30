@@ -192,6 +192,26 @@ export const en: Article = {
       ]
     },
     {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "A relay or a plug is proposed as "
+        },
+        {
+          "bold": "Plug or relay"
+        },
+        {
+          "text": ", because nothing tells Solite what is wired to it. If it drives a lamp, an electric heater or a water heater, pick that in the "
+        },
+        {
+          "bold": "Type"
+        },
+        {
+          "text": " list before you create the equipment: the recipes for lights only see the lights."
+        }
+      ]
+    },
+    {
       "kind": "callout",
       "tone": "note",
       "title": "The window says « automations »",
@@ -305,6 +325,14 @@ export const en: Article = {
       ]
     },
     {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "The page also draws a year of history: pick a measure (temperature, humidity, power, battery...) and a range of 6 hours, 24 hours, 7 days, 30 days or a year. Solite keeps up to 32 measures this way. The curves survive a restart; a power cut loses the last hour or so."
+        }
+      ]
+    },
+    {
       "kind": "h2",
       "text": "Last seen and deleting a device"
     },
@@ -389,7 +417,7 @@ export const en: Article = {
           ],
           [
             {
-              "text": "Light (On/Off)"
+              "text": "Plug or relay"
             }
           ]
         ],
@@ -440,7 +468,7 @@ export const en: Article = {
           ],
           [
             {
-              "text": "Light (On/Off)"
+              "text": "Plug or relay"
             }
           ]
         ],
@@ -491,7 +519,7 @@ export const en: Article = {
           ],
           [
             {
-              "text": "Light (On/Off)"
+              "text": "Plug or relay"
             }
           ]
         ],

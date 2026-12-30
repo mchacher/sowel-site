@@ -199,7 +199,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Solite uses one network link at a time. If a cable is plugged in when it starts, it uses Ethernet. Otherwise it uses Wi-Fi. It decides once, at start. If the cable is unplugged for 60 seconds in a row and Wi-Fi settings are stored, Solite restarts by itself onto Wi-Fi. To change the Wi-Fi network, see "
+          "text": "Solite uses one network link at a time. If a cable is plugged in when it starts, it uses Ethernet. Otherwise it uses Wi-Fi. It decides once, at start. If the cable is unplugged for 60 seconds in a row and Wi-Fi settings are stored, Solite restarts by itself onto Wi-Fi. A dongle that has never been given a Wi-Fi network stays on its cable, even when the router starts after it. To change the Wi-Fi network, see "
         },
         {
           "link": "Troubleshooting",
