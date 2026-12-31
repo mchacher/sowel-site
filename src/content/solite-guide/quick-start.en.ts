@@ -84,10 +84,10 @@ export const en: Article = {
     {
       "kind": "callout",
       "tone": "note",
-      "title": "Written for Solite 0.14.4",
+      "title": "Written for Solite 0.15.0",
       "runs": [
         {
-          "text": "The screens and the names of the buttons below are those of release 0.14.4, in English and in French. The first time you add a recipe, the dongle downloads it from the recipe catalogue, so your network must reach the internet at that moment."
+          "text": "The screens and the names of the buttons below are those of release 0.15.0, in English and in French. The first time you add a recipe, the dongle downloads it from the recipe catalogue, so your network must reach the internet at that moment."
         }
       ]
     },
@@ -392,7 +392,7 @@ export const en: Article = {
           "bold": "Set up"
         },
         {
-          "text": " on a device that has just appeared. Solite reads it and proposes an equipment: the sort of thing it is (a light, a sensor, a plug...), with its data already connected. Check the name, pick the room you made, and press "
+          "text": " on a device that has just appeared. Solite reads it and proposes an equipment: the sort of thing it is (a light, a sensor, a plug...), with its data already connected. A relay or a plug is proposed as « Plug or relay »: if it drives your lamp, pick « Light (On/Off) » in the Type list, or the light recipes of step 8 will not see it. Check the name, pick the room you made, and press "
         },
         {
           "bold": "Create the equipment"

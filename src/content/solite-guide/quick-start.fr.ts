@@ -84,10 +84,10 @@ export const fr: Article = {
     {
       "kind": "callout",
       "tone": "note",
-      "title": "Écrit pour Solite 0.14.4",
+      "title": "Écrit pour Solite 0.15.0",
       "runs": [
         {
-          "text": "Les écrans et les noms de boutons ci-dessous sont ceux de la version 0.14.4, en anglais et en français. La première fois que vous ajoutez une recette, le dongle la télécharge depuis le catalogue de recettes : votre réseau doit alors accéder à internet."
+          "text": "Les écrans et les noms de boutons ci-dessous sont ceux de la version 0.15.0, en anglais et en français. La première fois que vous ajoutez une recette, le dongle la télécharge depuis le catalogue de recettes : votre réseau doit alors accéder à internet."
         }
       ]
     },
@@ -392,7 +392,7 @@ export const fr: Article = {
           "bold": "Configurer"
         },
         {
-          "text": " sur un appareil qui vient d'apparaître. Solite le lit et propose un équipement : le genre d'objet qu'il est (une lumière, un capteur, une prise...), avec ses données déjà reliées. Vérifiez le nom, choisissez la pièce que vous avez créée et appuyez sur "
+          "text": " sur un appareil qui vient d'apparaître. Solite le lit et propose un équipement : le genre d'objet qu'il est (une lumière, un capteur, une prise...), avec ses données déjà reliées. Un relais ou une prise est proposé comme « Prise ou relais » : s'il commande votre lampe, choisissez « Lumière (marche/arrêt) » dans la liste Type, sinon les recettes de lumière de l'étape 8 ne le verront pas. Vérifiez le nom, choisissez la pièce que vous avez créée et appuyez sur "
         },
         {
           "bold": "Créer l'équipement"

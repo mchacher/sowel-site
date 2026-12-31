@@ -199,7 +199,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Solite utilise un seul lien réseau à la fois. Si un câble est branché au démarrage, il utilise Ethernet. Sinon il utilise le Wi-Fi. Il décide une fois, au démarrage. Si le câble reste débranché 60 secondes d'affilée et que des réglages Wi-Fi sont enregistrés, Solite redémarre tout seul sur le Wi-Fi. Pour changer de réseau Wi-Fi, voir "
+          "text": "Solite utilise un seul lien réseau à la fois. Si un câble est branché au démarrage, il utilise Ethernet. Sinon il utilise le Wi-Fi. Il décide une fois, au démarrage. Si le câble reste débranché 60 secondes d'affilée et que des réglages Wi-Fi sont enregistrés, Solite redémarre tout seul sur le Wi-Fi. Un dongle à qui l'on n'a jamais donné de réseau Wi-Fi reste sur son câble, même quand le routeur démarre après lui. Pour changer de réseau Wi-Fi, voir "
         },
         {
           "link": "En cas de souci",

@@ -84,7 +84,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Deux choses ne sont pas dans le fichier : le lien avec un Sowel (rattachez-le de nouveau, voir "
+          "text": "Trois choses ne sont pas dans le fichier : les courbes de vos équipements, le lien avec un Sowel (rattachez-le de nouveau, voir "
         },
         {
           "link": "Solite avec Sowel",
@@ -210,7 +210,7 @@ export const fr: Article = {
             "text": "La version de Solite s'affiche dans un badge comme "
           },
           {
-            "code": "v0.14.4"
+            "code": "v0.15.0"
           },
           {
             "text": ". Appuyez sur le bouton de vérification, ou "
@@ -384,7 +384,7 @@ export const fr: Article = {
           "bold": "Réinitialisation d'usine"
         },
         {
-          "text": " efface les pièces, les appareils, les équipements, les recettes, les réglages et le mot de passe. Appuyez sur "
+          "text": " efface les pièces, les appareils, les équipements, les recettes, les réglages, les courbes et le mot de passe. Appuyez sur "
         },
         {
           "bold": "Tout effacer"

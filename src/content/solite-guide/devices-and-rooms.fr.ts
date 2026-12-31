@@ -192,6 +192,26 @@ export const fr: Article = {
       ]
     },
     {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "Un relais ou une prise est proposé comme "
+        },
+        {
+          "bold": "Prise ou relais"
+        },
+        {
+          "text": ", car rien ne dit à Solite ce qui y est branché. S'il commande une lampe, un radiateur électrique ou un chauffe-eau, choisissez-le dans la liste "
+        },
+        {
+          "bold": "Type"
+        },
+        {
+          "text": " avant de créer l'équipement : les recettes pour les lumières ne voient que les lumières."
+        }
+      ]
+    },
+    {
       "kind": "callout",
       "tone": "note",
       "title": "La fenêtre dit « automatisations »",
@@ -305,6 +325,14 @@ export const fr: Article = {
       ]
     },
     {
+      "kind": "p",
+      "runs": [
+        {
+          "text": "La page trace aussi un an d'historique : choisissez une mesure (température, humidité, puissance, batterie...) et une période de 6 heures, 24 heures, 7 jours, 30 jours ou un an. Solite garde ainsi jusqu'à 32 mesures. Les courbes survivent à un redémarrage ; une coupure de courant perd environ la dernière heure."
+        }
+      ]
+    },
+    {
       "kind": "h2",
       "text": "Dernière activité et suppression d'un appareil"
     },
@@ -389,7 +417,7 @@ export const fr: Article = {
           ],
           [
             {
-              "text": "Lumière (marche/arrêt)"
+              "text": "Prise ou relais"
             }
           ]
         ],
@@ -440,7 +468,7 @@ export const fr: Article = {
           ],
           [
             {
-              "text": "Lumière (marche/arrêt)"
+              "text": "Prise ou relais"
             }
           ]
         ],
@@ -491,7 +519,7 @@ export const fr: Article = {
           ],
           [
             {
-              "text": "Lumière (marche/arrêt)"
+              "text": "Prise ou relais"
             }
           ]
         ],

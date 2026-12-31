@@ -84,7 +84,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Two things are not in the file: the link with a Sowel (attach it again, see "
+          "text": "Three things are not in the file: the curves of your equipments, the link with a Sowel (attach it again, see "
         },
         {
           "link": "Solite with Sowel",
@@ -210,7 +210,7 @@ export const en: Article = {
             "text": "The version of Solite shows as a badge such as "
           },
           {
-            "code": "v0.14.4"
+            "code": "v0.15.0"
           },
           {
             "text": ". Press the check button, or "
@@ -384,7 +384,7 @@ export const en: Article = {
           "bold": "Factory reset"
         },
         {
-          "text": " card erases the rooms, the devices, the equipments, the recipes, the settings and the password. Press "
+          "text": " card erases the rooms, the devices, the equipments, the recipes, the settings, the curves and the password. Press "
         },
         {
           "bold": "Erase everything"
