@@ -31,7 +31,7 @@ export const en: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Only an administrator can attach a Solite, on both sides. You need Solite and Sowel open at the same time, on the same network. Solite 0.15.0 needs Sowel 1.109.0 or later: update Sowel first."
+          "text": "Only an administrator can attach a Solite, on both sides. You need Solite and Sowel open at the same time, on the same network. Since release 0.15.0, Solite needs Sowel 1.109.0 or later: update Sowel first."
         }
       ]
     },

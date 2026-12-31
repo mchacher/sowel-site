@@ -84,10 +84,10 @@ export const en: Article = {
     {
       "kind": "callout",
       "tone": "note",
-      "title": "Written for Solite 0.15.0",
+      "title": "Written for Solite 0.15.1",
       "runs": [
         {
-          "text": "The screens and the names of the buttons below are those of release 0.15.0, in English and in French. The first time you add a recipe, the dongle downloads it from the recipe catalogue, so your network must reach the internet at that moment."
+          "text": "The screens and the names of the buttons below are those of release 0.15.1, in English and in French. The first time you add a recipe, the dongle downloads it from the recipe catalogue, so your network must reach the internet at that moment."
         }
       ]
     },
