@@ -31,7 +31,7 @@ export const fr: Article = {
       "kind": "p",
       "runs": [
         {
-          "text": "Seul un administrateur peut rattacher un Solite, des deux côtés. Il vous faut Solite et Sowel ouverts en même temps, sur le même réseau. Solite 0.15.0 demande Sowel 1.109.0 ou plus récent : mettez Sowel à jour d'abord."
+          "text": "Seul un administrateur peut rattacher un Solite, des deux côtés. Il vous faut Solite et Sowel ouverts en même temps, sur le même réseau. Depuis la version 0.15.0, Solite demande Sowel 1.109.0 ou plus récent : mettez Sowel à jour d'abord."
         }
       ]
     },
