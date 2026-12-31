@@ -210,7 +210,7 @@ export const fr: Article = {
             "text": "La version de Solite s'affiche dans un badge comme "
           },
           {
-            "code": "v0.15.1"
+            "code": "v0.15.2"
           },
           {
             "text": ". Appuyez sur le bouton de vérification, ou "

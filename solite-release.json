@@ -1,15 +1,15 @@
 {
-  "version": "0.15.1",
-  "tag": "v0.15.1",
+  "version": "0.15.2",
+  "tag": "v0.15.2",
   "files": [
     {
-      "name": "solite-0.15.1-flash.bin",
-      "sha256": "d1d8ae074fae588ebeb37243ef83a6276d8a00e8d461db5c5e7c04fd7bf31997",
-      "size": 3549296
+      "name": "solite-0.15.2-flash.bin",
+      "sha256": "f53bc80f76d3bc78743e808bdc59c2c02679a8839d05e802615435e46a824ee7",
+      "size": 3550240
     },
     {
       "name": "SHA256SUMS",
-      "sha256": "74b324fbf1a019149eac1cf9c0aac28e68c09bffa8a0c9101205d3e75a988235",
+      "sha256": "e2fab633f5362404c03a597db6d437f21288e78d3dba5bd04050ab5ac0563532",
       "size": 254
     }
   ]
